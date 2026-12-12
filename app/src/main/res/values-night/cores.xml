@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Modo escuro: só mudam as cores de fundo e de texto; as cores de destaque mantêm-se. -->
+<resources>
+    <color name="azul_suave">#1D3557</color>
+    <color name="azul_texto">#A9CBFF</color>
+
+    <color name="fundo">#121212</color>
+    <color name="superficie">#1E1E1E</color>
+    <color name="superficie_2">#2A2A2A</color>
+    <color name="borda">#3A3A3A</color>
+    <color name="texto">#EDEDED</color>
+    <color name="texto_2">#B5B0A8</color>
+
+    <color name="menta">#1E3A2B</color>
+    <color name="menta_texto">#9ADBB7</color>
+    <color name="lilas">#2E2750</color>
+    <color name="lilas_texto">#C9BFFF</color>
+    <color name="manteiga">#3D3317</color>
+    <color name="manteiga_texto">#F2D27A</color>
+    <color name="neutro">#2A2A2A</color>
+    <color name="neutro_texto">#B5B0A8</color>
+
+    <color name="barra_navegacao">#2C2C2C</color>
+
+    <color name="erro_suave">#4A1F1C</color>
+</resources>

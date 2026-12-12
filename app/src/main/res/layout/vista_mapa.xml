@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mapa dos lugares guardados (OpenStreetMap), no topo da lista de Lugares -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Cartao"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/altura_mapa"
+    android:layout_marginHorizontal="@dimen/margem_ecra"
+    android:layout_marginTop="@dimen/espaco_medio"
+    app:cardCornerRadius="@dimen/raio_cartao_grande">
+
+    <org.osmdroid.views.MapView
+        android:id="@+id/mapa"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/descricao_mapa_lugares" />
+
+    <TextView
+        android:id="@+id/texto_creditos"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="6dp"
+        android:background="@drawable/fundo_etiqueta"
+        android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
+        android:text="@string/creditos_mapa"
+        android:textColor="@color/azul_escuro_texto"
+        android:textSize="10sp" />
+</com.google.android.material.card.MaterialCardView>

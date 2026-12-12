@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ecrã de alarme no estilo do despertador do telemóvel -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/fundo_alarme"
+    android:fitsSystemWindows="true"
+    android:padding="@dimen/espaco_grande">
+
+    <LinearLayout
+        android:id="@+id/bloco_topo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaco_grande"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_max="@dimen/largura_max_conteudo">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:text="@string/alarme_titulo_app"
+            android:textColor="@color/alarme_texto_secundario"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/ic_notificacao"
+            app:drawableTint="@color/alarme_texto_secundario" />
+
+        <TextView
+            android:id="@+id/texto_hora"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-light"
+            android:textColor="@color/alarme_texto"
+            android:textSize="96sp"
+            tools:text="14:00" />
+
+        <TextView
+            android:id="@+id/texto_data"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="@color/alarme_texto_secundario"
+            android:textSize="18sp"
+            tools:text="sábado, 21 de novembro" />
+
+        <TextView
+            android:id="@+id/texto_titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="48dp"
+            android:gravity="center"
+            android:textColor="@color/alarme_texto"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            tools:text="Tomar Brufen 400 mg" />
+
+        <TextView
+            android:id="@+id/texto_descricao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_pequeno"
+            android:gravity="center"
+            android:textColor="@color/alarme_texto_secundario"
+            android:textSize="18sp"
+            tools:text="Depois do almoço, com um copo de água" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botao_ler_voz"
+            style="@style/Widget.Material3.Button.TonalButton.Icon"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_medio"
+            android:backgroundTint="@color/alarme_botao_secundario"
+            android:text="@string/ler_em_voz_alta"
+            android:textColor="@color/alarme_texto"
+            app:icon="@drawable/ic_voz"
+            app:iconTint="@color/alarme_texto" />
+    </LinearLayout>
+
+    <!-- Ações: Adiar e Já tomei -->
+    <LinearLayout
+        android:id="@+id/bloco_acoes"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/espaco_grande"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toTopOf="@id/texto_criado_por"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/botao_adiar"
+                android:layout_width="@dimen/tamanho_botao_alarme"
+                android:layout_height="@dimen/tamanho_botao_alarme"
+                android:background="@drawable/circulo_adiar"
+                android:contentDescription="@string/descricao_adiar"
+                android:scaleType="center"
+                android:src="@drawable/ic_relogio" />
+
+            <TextView
+                android:id="@+id/texto_adiar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_pequeno"
+                android:importantForAccessibility="no"
+                android:textColor="@color/alarme_texto"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Adiar 10 min" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="48dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/botao_feito"
+                android:layout_width="@dimen/tamanho_botao_alarme"
+                android:layout_height="@dimen/tamanho_botao_alarme"
+                android:background="@drawable/circulo_ja_tomei"
+                android:scaleType="center"
+                android:src="@drawable/ic_visto" />
+
+            <TextView
+                android:id="@+id/texto_feito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_pequeno"
+                android:importantForAccessibility="no"
+                android:textColor="@color/alarme_texto"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Já tomei" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/texto_criado_por"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/alarme_texto_secundario"
+        android:textSize="14sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:text="Criado por Maria" />
+</androidx.constraintlayout.widget.ConstraintLayout>

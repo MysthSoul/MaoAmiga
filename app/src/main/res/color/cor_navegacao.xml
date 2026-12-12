@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ícone ativo azul, os outros claros (sobre a barra escura) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/azul" android:state_checked="true" />
+    <item android:color="@color/barra_navegacao_icone" />
+</selector>

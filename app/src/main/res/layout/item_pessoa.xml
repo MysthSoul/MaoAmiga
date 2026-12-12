@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linha com o nome de uma pessoa: cuidador (no Perfil do paciente) ou paciente (no cuidador) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="4dp">
+
+    <TextView
+        android:id="@+id/texto_inicial"
+        android:layout_width="@dimen/tamanho_icone_item"
+        android:layout_height="@dimen/tamanho_icone_item"
+        android:background="@drawable/circulo"
+        android:backgroundTint="@color/azul_suave"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:textColor="@color/azul_texto"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        tools:text="A" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/texto_nome"
+            style="@style/Texto.TituloItem"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Ana Silva" />
+
+        <TextView
+            android:id="@+id/texto_detalhe"
+            style="@style/Texto.Detalhe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:text="Toca para ver o dia" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/botao_remover"
+        android:layout_width="@dimen/area_toque_minima"
+        android:layout_height="@dimen/area_toque_minima"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:src="@drawable/ic_eliminar"
+        app:tint="@color/texto_2" />
+</LinearLayout>

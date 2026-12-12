@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ecrã principal: o separador escolhido e, em baixo, a barra de navegação flutuante (como nos wireframes) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo"
+    android:orientation="vertical">
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/conteudo"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cartao_navegacao"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/margem_ecra"
+        android:layout_marginTop="@dimen/espaco_pequeno"
+        android:layout_marginBottom="@dimen/espaco_medio"
+        app:cardBackgroundColor="@color/barra_navegacao"
+        app:cardCornerRadius="34dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp">
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/navegacao"
+            style="@style/Navegacao"
+            android:layout_width="match_parent"
+            android:layout_height="68dp"
+            app:menu="@menu/menu_navegacao" />
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

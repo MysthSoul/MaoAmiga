@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Base.Theme.MaoAmiga" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/azul</item>
+        <item name="colorOnPrimary">@color/texto_sobre_cor</item>
+        <item name="colorPrimaryContainer">@color/azul_suave</item>
+        <item name="colorOnPrimaryContainer">@color/azul_texto</item>
+        <item name="colorSecondaryContainer">@color/azul_suave</item>
+        <item name="colorOnSecondaryContainer">@color/azul_texto</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="colorSurface">@color/fundo</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorOnSurfaceVariant">@color/texto_2</item>
+        <item name="colorSurfaceContainer">@color/superficie</item>
+        <item name="colorSurfaceContainerLow">@color/superficie</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie</item>
+        <item name="colorOutline">@color/borda</item>
+        <item name="colorError">@color/erro</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+
+    <style name="Theme.MaoAmiga" parent="Base.Theme.MaoAmiga" />
+
+    <!-- Ecrã de alarme: sempre escuro, independentemente do tema do telemóvel -->
+    <style name="Theme.MaoAmiga.Alarme" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/alarme_azul</item>
+        <item name="android:statusBarColor">@color/alarme_azul_escuro</item>
+        <item name="android:navigationBarColor">@color/alarme_azul_escuro</item>
+    </style>
+
+    <!-- Estilos de texto reutilizados nos ecrãs -->
+    <style name="Texto.TituloEcra" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Texto.Secao" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">@color/texto_2</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="Texto.TituloItem" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/texto</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Texto.Detalhe" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/texto_2</item>
+    </style>
+
+    <!-- Cartões brancos de cantos redondos -->
+    <style name="Cartao" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/superficie</item>
+        <item name="cardCornerRadius">@dimen/raio_cartao</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <!-- Botão grande e redondo (ações principais) -->
+    <style name="Botao.Principal" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/altura_botao</item>
+        <item name="android:textSize">17sp</item>
+        <item name="cornerRadius">@dimen/raio_botao</item>
+    </style>
+
+    <style name="Botao.Secundario" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/altura_botao</item>
+        <item name="android:textSize">17sp</item>
+        <item name="cornerRadius">@dimen/raio_botao</item>
+    </style>
+
+    <!-- Cartões de categoria do Novo lembrete (escolhe-se um) -->
+    <style name="CartaoCategoria" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">@dimen/raio_cartao</item>
+        <item name="cardElevation">0dp</item>
+        <item name="android:checkable">true</item>
+        <item name="strokeColor">@color/cor_cartao_contorno</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="checkedIconTint">@color/azul</item>
+        <item name="checkedIconMargin">10dp</item>
+    </style>
+
+    <!-- Filtros da lista de Lembretes: pílulas escuras quando escolhidas -->
+    <style name="Filtro" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/cor_filtro_fundo</item>
+        <item name="android:textColor">@color/cor_filtro_texto</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="checkedIconVisible">false</item>
+        <item name="chipCornerRadius">20dp</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Barra de navegação flutuante: só ícones, o ativo a azul sobre um círculo discreto -->
+    <style name="Navegacao" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="itemIconTint">@color/cor_navegacao</item>
+        <item name="itemTextColor">@color/cor_navegacao</item>
+        <item name="itemIconSize">26dp</item>
+        <item name="labelVisibilityMode">unlabeled</item>
+        <item name="itemActiveIndicatorStyle">@style/Navegacao.Indicador</item>
+        <item name="itemPaddingTop">0dp</item>
+        <item name="itemPaddingBottom">0dp</item>
+    </style>
+
+    <style name="Navegacao.Indicador" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/barra_navegacao_indicador</item>
+        <item name="android:width">52dp</item>
+        <item name="android:height">40dp</item>
+    </style>
+
+    <!-- Linha de opção no ecrã Perfil -->
+    <style name="Botao.Opcao" parent="Widget.Material3.Button.TextButton.Icon">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/texto</item>
+        <item name="iconTint">@color/azul_texto</item>
+        <item name="iconPadding">16dp</item>
+        <item name="android:paddingStart">20dp</item>
+    </style>
+</resources>

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ecrã "Hoje": o próximo lembrete em destaque, o progresso do dia e o resto do dia -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/margem_ecra">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_max="@dimen/largura_max_conteudo">
+
+            <!-- Cabeçalho: saudação e botão para criar um lembrete -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/texto_saudacao"
+                        style="@style/Texto.Detalhe"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="16sp"
+                        tools:text="Bom dia," />
+
+                    <TextView
+                        android:id="@+id/texto_nome"
+                        style="@style/Texto.TituloEcra"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="Maria" />
+                </LinearLayout>
+
+                <com.google.android.material.floatingactionbutton.FloatingActionButton
+                    android:id="@+id/botao_novo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/descricao_adicionar_lembrete"
+                    app:backgroundTint="@color/azul"
+                    app:elevation="0dp"
+                    app:fabSize="normal"
+                    app:srcCompat="@drawable/ic_adicionar"
+                    app:tint="@color/texto_sobre_cor" />
+            </LinearLayout>
+
+            <!-- Destaque: o próximo lembrete por fazer -->
+            <LinearLayout
+                android:id="@+id/cartao_destaque"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_grande"
+                android:background="@drawable/fundo_destaque"
+                android:orientation="vertical"
+                android:padding="@dimen/espaco_grande">
+
+                <TextView
+                    android:id="@+id/texto_etiqueta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/fundo_etiqueta"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="6dp"
+                    android:textAllCaps="true"
+                    android:textColor="@color/azul_escuro_texto"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    tools:text="A seguir · 14:00" />
+
+                <TextView
+                    android:id="@+id/texto_destaque_titulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espaco_medio"
+                    android:textColor="@color/azul_escuro_texto"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    tools:text="Tomar Brufen 400 mg" />
+
+                <TextView
+                    android:id="@+id/texto_destaque_descricao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/azul_escuro_texto"
+                    android:textSize="16sp"
+                    tools:text="Depois do almoço, com água" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espaco_medio"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/botao_feito"
+                        style="@style/Botao.Principal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:backgroundTint="@color/superficie"
+                        android:textColor="@color/azul_texto"
+                        tools:text="Já tomei" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/botao_adiar"
+                        style="@style/Botao.Principal"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/espaco_pequeno"
+                        android:layout_weight="1"
+                        android:backgroundTint="#66FFFFFF"
+                        android:textColor="@color/azul_escuro_texto"
+                        tools:text="Adiar 10 min" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Quando não há nada por fazer hoje -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cartao_vazio"
+                style="@style/Cartao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_grande"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/espaco_grande">
+
+                    <TextView
+                        android:id="@+id/texto_vazio_titulo"
+                        style="@style/Texto.TituloItem"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="20sp" />
+
+                    <TextView
+                        android:id="@+id/texto_vazio_detalhe"
+                        style="@style/Texto.Detalhe"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textSize="16sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Progresso do dia -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cartao_progresso"
+                style="@style/Cartao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_medio">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/texto_progresso"
+                            style="@style/Texto.TituloItem"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            tools:text="1 de 4 feitos hoje" />
+
+                        <TextView
+                            android:id="@+id/texto_faltam"
+                            style="@style/Texto.Detalhe"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            tools:text="Faltam 3" />
+                    </LinearLayout>
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/barra_progresso"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        app:indicatorColor="@color/azul"
+                        app:trackColor="@color/azul_suave"
+                        app:trackCornerRadius="4dp"
+                        app:trackThickness="8dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Resto do dia -->
+            <TextView
+                android:id="@+id/texto_mais_tarde"
+                style="@style/Texto.Secao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_grande"
+                android:text="@string/mais_tarde_hoje" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cartao_mais_tarde"
+                style="@style/Cartao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaco_pequeno">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/lista_mais_tarde"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/botao_ver_todos"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="start|center_vertical"
+                        android:minHeight="56dp"
+                        android:paddingStart="20dp"
+                        android:text="@string/ver_todos_lembretes"
+                        android:textSize="16sp"
+                        app:icon="@drawable/ic_seta_direita"
+                        app:iconGravity="end" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

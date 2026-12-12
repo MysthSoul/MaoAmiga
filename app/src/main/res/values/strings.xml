@@ -1,0 +1,372 @@
+<resources>
+    <string name="app_name">Mão Amiga</string>
+
+    <!-- Navegação e títulos -->
+    <string name="titulo_hoje">Hoje</string>
+    <string name="titulo_lembretes">Lembretes</string>
+    <string name="titulo_lugares">Lugares</string>
+    <string name="titulo_perfil">Perfil</string>
+    <string name="titulo_historico">Histórico</string>
+    <string name="titulo_novo_lembrete">Novo lembrete</string>
+    <string name="titulo_editar_lembrete">Editar lembrete</string>
+    <string name="titulo_novo_lugar">Novo lugar</string>
+    <string name="titulo_editar_lugar">Editar lugar</string>
+    <string name="subtitulo_lugares">Avisos ao chegar ou ao sair</string>
+    <string name="novo_lembrete">Novo lembrete</string>
+    <string name="novo_lugar">Novo lugar</string>
+
+    <!-- Entrar e perfil local -->
+    <string name="entrar_ola">Olá, %1$s</string>
+    <string name="entrar_instrucao">Introduz o teu PIN de 4 algarismos</string>
+    <string name="campo_pin">PIN</string>
+    <string name="entrar">Entrar</string>
+    <string name="entrar_biometria">Entrar com impressão digital</string>
+    <string name="esqueci_pin">Esqueci-me do PIN</string>
+    <string name="esqueci_pin_com_biometria">Confirma com a impressão digital para escolheres um PIN novo.</string>
+    <string name="esqueci_pin_sem_biometria">Como os dados estão só neste telemóvel, não há forma de recuperar o PIN. Podes apagar todos os dados e começar de novo. Esta ação não pode ser desfeita.</string>
+    <string name="apagar_e_recomecar">Apagar e recomeçar</string>
+    <string name="continuar">Continuar</string>
+    <string name="biometria_titulo">Entrar na Mão Amiga</string>
+    <string name="biometria_subtitulo">Toca no sensor de impressão digital</string>
+    <string name="biometria_usar_pin">Usar o PIN</string>
+    <string name="titulo_criar_perfil">Bem-vindo à Mão Amiga</string>
+    <string name="explicacao_criar_perfil">Cria o teu perfil para começar. Fica guardado só neste telemóvel: não precisas de email nem de internet.</string>
+    <string name="campo_nome">O teu nome</string>
+    <string name="campo_pin_novo">Escolhe um PIN</string>
+    <string name="campo_confirmar_pin">Repete o PIN</string>
+    <string name="ajuda_pin">4 algarismos. Vais usá-lo para entrar na app.</string>
+    <string name="opcao_biometria">Entrar com impressão digital</string>
+    <string name="criar_perfil">Criar perfil</string>
+    <string name="titulo_alterar_pin">Alterar PIN</string>
+    <string name="explicacao_alterar_pin">Escolhe um PIN novo de 4 algarismos.</string>
+    <string name="guardar_pin">Guardar PIN</string>
+    <string name="pin_alterado">PIN alterado.</string>
+
+    <!-- Ecrã Hoje -->
+    <string name="saudacao_manha">Bom dia,</string>
+    <string name="saudacao_tarde">Boa tarde,</string>
+    <string name="saudacao_noite">Boa noite,</string>
+    <string name="etiqueta_a_seguir">A seguir · %1$s</string>
+    <string name="etiqueta_em_atraso">Por fazer · %1$s</string>
+    <string name="etiqueta_local">Local</string>
+    <string name="progresso_feitos">%1$d de %2$d feitos hoje</string>
+    <string name="progresso_completo">Tudo feito</string>
+    <plurals name="progresso_faltam">
+        <item quantity="one">Falta %d</item>
+        <item quantity="other">Faltam %d</item>
+    </plurals>
+    <string name="mais_tarde_hoje">Mais tarde hoje</string>
+    <string name="ver_todos_lembretes">Ver todos os lembretes</string>
+    <string name="hoje_vazio_titulo">Nada marcado para hoje</string>
+    <string name="hoje_vazio_detalhe">Toca em + para criar um lembrete.</string>
+    <string name="hoje_tudo_feito_titulo">Está tudo feito por hoje</string>
+    <string name="hoje_tudo_feito_detalhe">Muito bem! Não há mais lembretes por hora para hoje.</string>
+    <string name="marcado_como_feito">Marcado como feito.</string>
+    <string name="adiado_mensagem">Volta a avisar daqui a %1$d minutos.</string>
+
+    <!-- Listas -->
+    <string name="lista_lembretes_vazia">Ainda não tens lembretes.\nToca em «Novo lembrete» para criar o primeiro.</string>
+    <string name="lista_lugares_vazia">Ainda não tens lugares guardados.\nAdiciona, por exemplo, a tua farmácia para seres avisado quando lá passares.</string>
+    <string name="descricao_adicionar_lembrete">Adicionar lembrete</string>
+    <string name="descricao_eliminar">Eliminar</string>
+    <string name="descricao_ativo">Lembrete «%1$s» ativo</string>
+    <string name="estado_pausado">Pausado</string>
+
+    <!-- Novo lembrete: assistente de 3 passos -->
+    <string name="passo_n_de_3">Passo %1$d de 3 · %2$s</string>
+    <string name="passo_o_que">O quê</string>
+    <string name="passo_quando">Quando</string>
+    <string name="passo_confirmar">Confirmar</string>
+    <string name="pergunta_o_que">O que é preciso lembrar?</string>
+    <string name="pergunta_quando">Quando deve tocar?</string>
+    <string name="pergunta_confirmar">Está tudo certo?</string>
+    <string name="guardar_lembrete">Guardar lembrete</string>
+    <string name="alterar">Alterar</string>
+    <string name="resumo_o_que">%1$s · %2$s</string>
+
+    <!-- Filtros da lista de Lembretes -->
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_consultas">Consultas</string>
+    <string name="filtro_locais">Locais</string>
+    <string name="lista_filtro_vazia">Não há lembretes neste filtro.</string>
+
+    <!-- Formulário de lembrete -->
+    <string name="secao_o_que">O quê</string>
+    <string name="secao_quando">Quando</string>
+    <string name="secao_como_avisar">Como avisar</string>
+    <string name="campo_titulo">Título</string>
+    <string name="exemplo_titulo">Ex.: Tomar Brufen 400 mg</string>
+    <string name="campo_descricao">Nota (opcional)</string>
+    <string name="campo_categoria">Categoria</string>
+    <string name="categoria_medicacao">Medicação</string>
+    <string name="categoria_consulta">Consulta</string>
+    <string name="categoria_tarefa">Tarefa</string>
+    <string name="categoria_compras">Compras</string>
+    <string name="categoria_outro">Outro</string>
+    <string name="opcao_hora">A uma hora</string>
+    <string name="opcao_local">Num local</string>
+    <string name="campo_data">Data</string>
+    <string name="campo_hora">Hora</string>
+    <string name="campo_repeticao">Repetir</string>
+    <string name="repeticao_nunca">Uma vez</string>
+    <string name="repeticao_diario">Todos os dias</string>
+    <string name="repeticao_semanal">Todas as semanas</string>
+    <string name="repeticao_intervalo">De X em X horas</string>
+    <string name="campo_intervalo">De quantas em quantas horas?</string>
+    <string name="sufixo_horas">horas</string>
+    <string name="campo_lugar">Lugar</string>
+    <string name="opcao_entrar">Ao chegar</string>
+    <string name="opcao_sair">Ao sair</string>
+    <string name="sem_lugares">Ainda não tens lugares guardados. Cria um primeiro.</string>
+    <string name="botao_criar_lugar">Criar lugar</string>
+    <string name="aviso_localizacao_lembrete">Para avisar quando chegas a um lugar, a app precisa da tua localização, mesmo com a app fechada («Permitir sempre»).</string>
+    <string name="autorizar">Autorizar</string>
+    <string name="alerta_notificacao">Notificação</string>
+    <string name="alerta_alarme">Alarme</string>
+    <string name="explicacao_notificacao">Aparece no topo do ecrã, com som de notificação.</string>
+    <string name="explicacao_alarme">Toca como o despertador, em ecrã inteiro, mesmo com o telemóvel bloqueado.</string>
+    <string name="guardar">Guardar</string>
+
+    <!-- Formulário de lugar -->
+    <string name="campo_nome_lugar">Nome do lugar</string>
+    <string name="exemplo_lugar">Ex.: Farmácia Central</string>
+    <string name="secao_onde">Onde fica</string>
+    <string name="usar_localizacao_atual">Usar a minha localização atual</string>
+    <string name="localizacao_obtida">Localização preenchida.</string>
+    <string name="campo_raio">Raio</string>
+    <string name="sufixo_metros">metros</string>
+    <string name="campo_procurar_rua">Procurar rua ou sítio</string>
+    <string name="exemplo_rua">Ex.: Rua Comendador Campos Melo, Covilhã</string>
+    <string name="descricao_procurar">Procurar</string>
+    <string name="sitio_por_escolher">Ainda não escolheste o sítio.</string>
+    <string name="sitio_escolhido_sem_morada">Sítio escolhido no mapa.</string>
+    <string name="a_procurar_morada">A procurar o nome da rua…</string>
+    <string name="morada_desconhecida">Sítio escolhido no mapa</string>
+    <string name="erro_rua_vazia">Escreve o nome da rua ou do sítio.</string>
+    <string name="erro_rua_nao_encontrada">Não encontrei essa rua. Experimenta juntar a cidade, ou toca no mapa.</string>
+    <string name="erro_pesquisa_sem_internet">Para procurar ruas é preciso internet. Podes tocar no mapa ou usar a tua localização.</string>
+    <string name="erro_sitio_obrigatorio">Escolhe onde fica: procura a rua, toca no mapa ou usa a tua localização.</string>
+    <string name="erro_sitio_invalido">O sítio escolhido não é válido. Escolhe-o de novo no mapa.</string>
+    <string name="toca_no_mapa">Toca no mapa para escolher o sítio</string>
+    <string name="creditos_mapa">© OpenStreetMap</string>
+    <string name="descricao_mapa_lugares">Mapa com os lugares guardados</string>
+    <string name="descricao_mapa_escolher">Mapa para escolher o lugar</string>
+    <string name="ajuda_raio">Entre 100 e 2000 metros. 150 m funciona bem para uma loja.</string>
+
+    <!-- Arrays (a ordem tem de coincidir com as constantes da classe Lembrete) -->
+    <string-array name="categorias">
+        <item>@string/categoria_medicacao</item>
+        <item>@string/categoria_consulta</item>
+        <item>@string/categoria_tarefa</item>
+        <item>@string/categoria_compras</item>
+        <item>@string/categoria_outro</item>
+    </string-array>
+
+    <!-- Textos gerados a partir dos dados -->
+    <string name="resumo_uma_vez">%1$s às %2$s</string>
+    <string name="resumo_diario">Todos os dias às %1$s</string>
+    <string name="resumo_semanal">Todas as semanas (%1$s) às %2$s</string>
+    <string name="resumo_intervalo">A cada %1$d h, desde %2$s às %3$s</string>
+    <string name="resumo_local_entrar">Ao chegar a %1$s</string>
+    <string name="resumo_local_sair">Ao sair de %1$s</string>
+    <string name="lugar_desconhecido">um lugar</string>
+    <string name="formato_raio">%1$d m</string>
+    <string name="formato_data_hora">%1$s, %2$s</string>
+
+    <!-- Erros de validação (os números coincidem com a classe Validacao) -->
+    <string name="erro_corrigir_campos">Corrige os campos assinalados a vermelho.</string>
+    <string name="erro_titulo_obrigatorio">Escreve o que é preciso lembrar.</string>
+    <string name="erro_titulo_longo">O título pode ter no máximo 60 caracteres.</string>
+    <string name="erro_descricao_longa">A nota pode ter no máximo 300 caracteres.</string>
+    <string name="erro_intervalo_obrigatorio">Indica de quantas em quantas horas deve tocar.</string>
+    <string name="erro_intervalo_invalido">O intervalo tem de ser um número inteiro entre 1 e 24 horas.</string>
+    <string name="erro_data_passado">Essa hora já passou. Escolhe uma data e hora no futuro.</string>
+    <string name="erro_lugar_obrigatorio">Escolhe um lugar ou cria um novo.</string>
+    <string name="erro_nome_lugar_obrigatorio">Escreve o nome do lugar.</string>
+    <string name="erro_nome_lugar_longo">O nome pode ter no máximo 40 caracteres.</string>
+    <string name="erro_nome_lugar_repetido">Já existe um lugar com este nome.</string>
+    <string name="erro_raio_obrigatorio">Indica o raio em metros.</string>
+    <string name="erro_raio_invalido">O raio tem de ser um número inteiro entre 100 e 2000 metros.</string>
+    <string name="erro_lembrete_nao_encontrado">Este lembrete já não existe.</string>
+    <string name="erro_lugar_nao_encontrado">Este lugar já não existe.</string>
+    <string name="erro_nome_obrigatorio">Escreve o teu nome.</string>
+    <string name="erro_nome_longo">O nome pode ter no máximo 30 caracteres.</string>
+    <string name="erro_pin_obrigatorio">Escreve o PIN.</string>
+    <string name="erro_pin_formato">O PIN tem de ter exatamente 4 algarismos.</string>
+    <string name="erro_pin_simples">Esse PIN é fácil de adivinhar (ex.: 1111 ou 1234). Escolhe outro.</string>
+    <string name="erro_confirmacao_obrigatoria">Repete o PIN para confirmar.</string>
+    <string name="erro_pins_diferentes">Os dois PIN não são iguais.</string>
+    <plurals name="erro_pin_errado">
+        <item quantity="one">PIN errado. Tens mais %d tentativa.</item>
+        <item quantity="other">PIN errado. Tens mais %d tentativas.</item>
+    </plurals>
+    <string name="erro_pin_bloqueado">Demasiadas tentativas erradas. Tenta de novo daqui a %1$d segundos.</string>
+    <string name="erro_sem_autorizacao_localizacao">Sem autorização de localização. Procura a rua ou toca no mapa.</string>
+    <string name="erro_localizacao_indisponivel">Não foi possível saber onde estás. Confirma que a localização do telemóvel está ligada e tenta de novo.</string>
+
+    <!-- Confirmações -->
+    <string name="cancelar">Cancelar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="eliminar_lembrete_titulo">Apagar este lembrete?</string>
+    <string name="eliminar_lembrete_mensagem">«%1$s» deixa de avisar e o seu histórico é apagado. Esta ação não pode ser desfeita.</string>
+    <string name="eliminar_lugar_titulo">Apagar este lugar?</string>
+    <string name="eliminar_lugar_mensagem">O lugar «%1$s» vai ser apagado. Esta ação não pode ser desfeita.</string>
+    <plurals name="eliminar_lugar_com_lembretes">
+        <item quantity="one">O lugar «%1$s» tem %2$d lembrete, que também vai ser apagado. Esta ação não pode ser desfeita.</item>
+        <item quantity="other">O lugar «%1$s» tem %2$d lembretes, que também vão ser apagados. Esta ação não pode ser desfeita.</item>
+    </plurals>
+    <string name="apagar_todos_dados_titulo">Apagar todos os dados?</string>
+    <string name="apagar_todos_dados_mensagem">Todos os lembretes, lugares, histórico e o teu perfil vão ser apagados deste telemóvel. Esta ação não pode ser desfeita.</string>
+    <string name="apagar_tudo">Apagar tudo</string>
+
+    <!-- Mensagens de sucesso -->
+    <string name="lembrete_guardado">Lembrete guardado.</string>
+    <string name="lembrete_guardado_sem_localizacao">Lembrete guardado, mas só vai avisar depois de autorizares a localização.</string>
+    <string name="lembrete_eliminado">Lembrete apagado.</string>
+    <string name="lugar_guardado">Lugar guardado.</string>
+    <string name="lugar_eliminado">Lugar apagado.</string>
+
+    <!-- Perfil -->
+    <string name="perfil_local">Perfil guardado neste telemóvel</string>
+    <string name="secao_conta">Conta e segurança</string>
+    <string name="secao_atividade">Atividade</string>
+    <string name="secao_autorizacoes">Autorizações</string>
+    <string name="alterar_nome">Alterar nome</string>
+    <string name="estado_notificacoes_sim">Notificações autorizadas</string>
+    <string name="estado_notificacoes_nao">Notificações bloqueadas: os lembretes não aparecem</string>
+    <string name="estado_alarmes_sim">Alarmes à hora exata autorizados</string>
+    <string name="estado_alarmes_nao">Alarmes exatos não autorizados: podem tocar com atraso</string>
+    <string name="estado_localizacao_sim">Localização autorizada (sempre)</string>
+    <string name="estado_localizacao_nao">Localização em falta: os lembretes por local não avisam</string>
+    <string name="autorizar_localizacao">Autorizar localização</string>
+    <string name="abrir_definicoes_app">Abrir as definições da app</string>
+    <string name="terminar_sessao">Terminar sessão</string>
+    <string name="apagar_todos_dados">Apagar todos os dados</string>
+    <string name="versao_app">Mão Amiga · versão %1$s</string>
+    <string name="historico_vazio">Ainda não há registos.\nQuando responderes a um lembrete, aparece aqui.</string>
+    <string name="historico_feito">Feito · %1$s</string>
+    <string name="historico_adiado">Adiado · %1$s</string>
+
+    <!-- Notificações e alarme -->
+    <string name="canal_lembretes_nome">Lembretes</string>
+    <string name="canal_lembretes_descricao">Avisos dos lembretes com notificação simples.</string>
+    <string name="canal_alarmes_nome">Alarmes</string>
+    <string name="canal_alarmes_descricao">Lembretes importantes, com som de alarme.</string>
+    <string name="notificacao_texto_padrao">Toca em «%1$s» quando terminares.</string>
+    <string name="acao_ja_tomei">Já tomei</string>
+    <string name="acao_feito">Feito</string>
+    <string name="acao_adiar">Adiar %1$d min</string>
+    <string name="descricao_adiar">Adiar o alarme</string>
+    <string name="alarme_titulo_app">Alarme · Mão Amiga</string>
+    <string name="alarme_criado_por">Criado por %1$s</string>
+    <string name="ler_em_voz_alta">Ler em voz alta</string>
+
+    <!-- Permissões -->
+    <string name="aviso_sem_notificacoes">Sem autorização para notificações, os lembretes não te vão avisar.</string>
+    <string name="permissao_alarmes_titulo">Permitir alarmes exatos</string>
+    <string name="permissao_alarmes_mensagem">Para os lembretes tocarem à hora certa, autoriza «Alarmes e lembretes» nas definições.</string>
+    <string name="localizacao_sempre_titulo">Avisar mesmo com a app fechada</string>
+    <string name="localizacao_sempre_mensagem">Na página seguinte, escolhe «Permitir sempre». A app só usa a localização para saber quando chegas aos lugares que guardaste, e ela nunca sai do telemóvel.</string>
+    <string name="abrir_definicoes">Abrir definições</string>
+    <string name="agora_nao">Agora não</string>
+
+    <!-- ===================== Cuidador (Firebase) ===================== -->
+
+    <!-- Primeira utilização -->
+    <string name="boas_vindas_titulo">Bem-vindo à Mão Amiga</string>
+    <string name="boas_vindas_pergunta">Para quem é a app neste telemóvel?</string>
+    <string name="opcao_para_mim">É para mim</string>
+    <string name="opcao_para_mim_texto">Crio os meus lembretes e entro com um PIN. Não é preciso email.</string>
+    <string name="opcao_cuidador">Vou acompanhar alguém</string>
+    <string name="opcao_cuidador_texto">Vejo o dia de um familiar ou amigo, crio lembretes para ele e sou avisado se falhar algum.</string>
+
+    <!-- Conta do cuidador -->
+    <string name="titulo_conta_cuidador">Conta de cuidador</string>
+    <string name="explicacao_conta_cuidador">Com uma conta podes continuar a acompanhar as mesmas pessoas se mudares de telemóvel.</string>
+    <string name="ja_tenho_conta">Já tenho conta</string>
+    <string name="criar_conta">Criar conta</string>
+    <string name="campo_nome_cuidador">O teu nome (o paciente vai vê-lo)</string>
+    <string name="campo_email">Email</string>
+    <string name="campo_palavra_passe">Palavra-passe</string>
+    <string name="esqueci_palavra_passe">Esqueci-me da palavra-passe</string>
+    <string name="email_recuperacao_enviado">Enviámos um email para definires uma palavra-passe nova.</string>
+    <string name="erro_email_obrigatorio">Indica o teu email.</string>
+    <string name="erro_email_invalido">Este email não parece válido (ex.: ana@gmail.com).</string>
+    <string name="erro_palavra_passe_obrigatoria">Indica a palavra-passe.</string>
+    <string name="erro_palavra_passe_fraca">A palavra-passe tem de ter pelo menos 6 caracteres.</string>
+    <string name="erro_email_ja_usado">Já existe uma conta com este email. Escolhe «Já tenho conta».</string>
+    <string name="erro_credenciais_erradas">Email ou palavra-passe errados.</string>
+    <string name="erro_demasiadas_tentativas">Demasiadas tentativas. Espera uns minutos e tenta de novo.</string>
+    <string name="erro_conta_desconhecido">Não foi possível concluir. Tenta de novo.</string>
+    <string name="erro_sem_internet">Sem ligação à internet. Confirma a rede e tenta de novo.</string>
+
+    <!-- Ecrã principal do cuidador -->
+    <string name="titulo_cuidador">Quem acompanho</string>
+    <string name="cuidador_subtitulo">Sessão iniciada como %1$s</string>
+    <string name="cuidador_sem_pacientes">Ainda não acompanhas ninguém.\nPede à pessoa que abra Perfil → Cuidadores → «Ligar a um cuidador» e lê o código que aparecer.</string>
+    <string name="toca_para_ver_o_dia">Toca para ver o dia</string>
+    <string name="descricao_remover_pessoa">Remover %1$s</string>
+    <string name="deixar_de_acompanhar">Deixar de acompanhar</string>
+    <string name="deixar_de_acompanhar_mensagem">Deixas de ver os lembretes de %1$s e de receber alertas. Para voltar, é preciso um código novo.</string>
+    <string name="terminar_sessao_cuidador_mensagem">Deixas de receber alertas neste telemóvel até voltares a entrar.</string>
+    <string name="aviso_cuidador_sem_notificacoes">Sem notificações não vais saber quando alguém fica sem responder a um lembrete.</string>
+
+    <!-- Ligação paciente – cuidador -->
+    <string name="ligar_paciente">Ligar a um paciente</string>
+    <string name="explicacao_ligar_paciente">No telemóvel da pessoa que vais acompanhar, abre Perfil → Cuidadores → «Ligar a um cuidador». Aparece um código que dura 10 minutos.</string>
+    <string name="ler_qr">Ler o código QR</string>
+    <string name="ou_escreve_o_codigo">ou escreve o código</string>
+    <string name="campo_codigo">Código de 6 algarismos</string>
+    <string name="exemplo_codigo">482 913</string>
+    <string name="ligar">Ligar</string>
+    <string name="a_espera_do_paciente">À espera que a pessoa aceite no telemóvel dela…</string>
+    <string name="paciente_ligado">Ligação feita! Já podes ver o dia desta pessoa.</string>
+    <string name="erro_codigo_obrigatorio">Escreve o código que aparece no telemóvel da pessoa.</string>
+    <string name="erro_codigo_invalido">O código tem 6 algarismos.</string>
+    <string name="erro_codigo_nao_existe">Este código não existe ou já foi usado. Confirma os algarismos.</string>
+    <string name="erro_codigo_expirado">Este código já expirou. Pede à pessoa um código novo.</string>
+    <string name="erro_pedido_recusado">A pessoa recusou o pedido.</string>
+    <string name="erro_pedido_cancelado">A pessoa fechou o ecrã do código antes de aceitar. Pede um código novo.</string>
+    <string name="erro_qr_desconhecido">Este QR não é de um código da Mão Amiga.</string>
+    <string name="erro_ler_qr">Não foi possível abrir o leitor de QR. Escreve o código à mão.</string>
+    <string name="titulo_ligar_cuidador">Ligar a um cuidador</string>
+    <string name="explicacao_ligar_cuidador">Mostra este código ao teu cuidador (familiar ou amigo). Ele escreve-o ou lê o QR na app dele e depois tu confirmas.</string>
+    <string name="ajuda_ligar_cuidador">O cuidador vai poder ver os teus lembretes e se os cumpriste, criar lembretes para ti e ser avisado quando ficas 30 minutos sem responder a um. Podes desligá-lo quando quiseres no Perfil.</string>
+    <string name="formato_codigo">%1$s %2$s</string>
+    <string name="codigo_valido_ate">Válido até às %1$s</string>
+    <string name="descricao_qr">Código QR para o cuidador ler</string>
+    <string name="erro_ligacao_sem_internet">Para ligar um cuidador é preciso internet. Os teus lembretes continuam a funcionar sem ela.</string>
+    <string name="tentar_de_novo">Tentar de novo</string>
+    <string name="pedido_cuidador_titulo">%1$s quer acompanhar-te</string>
+    <string name="pedido_cuidador_mensagem">Vai poder ver os teus lembretes e o que já fizeste, criar lembretes para ti e ser avisado quando não respondes. Aceitas?</string>
+    <string name="aceitar">Aceitar</string>
+    <string name="recusar">Recusar</string>
+    <string name="cuidador_ligado">Cuidador ligado.</string>
+    <string name="secao_cuidadores">Cuidadores</string>
+    <string name="sem_cuidadores">Ninguém te acompanha. Um familiar ou amigo pode ajudar-te a não falhar nada.</string>
+    <string name="ligar_cuidador">Ligar a um cuidador</string>
+    <string name="remover">Remover</string>
+    <string name="remover_cuidador_titulo">Remover cuidador?</string>
+    <string name="remover_cuidador_mensagem">%1$s deixa de ver os teus lembretes e de receber alertas.</string>
+
+    <!-- Dia do paciente (cuidador) -->
+    <string name="secao_sem_resposta">Sem resposta</string>
+    <string name="alerta_detalhe">Era %1$s e ficou sem resposta</string>
+    <string name="visto">Visto</string>
+    <string name="secao_hoje">Hoje</string>
+    <string name="secao_lembretes">Lembretes</string>
+    <string name="progresso_paciente">%1$d de %2$d feitos</string>
+    <string name="paciente_hoje_vazio">Nada marcado para hoje.</string>
+    <string name="paciente_sem_lembretes">Esta pessoa ainda não tem lembretes. Toca em «Novo lembrete» para criar um.</string>
+    <string name="estado_feito">Feito</string>
+    <string name="estado_por_fazer">Por fazer</string>
+    <string name="estado_sem_resposta">Sem resposta</string>
+    <string name="lembrete_local_so_no_paciente">Os lembretes por local só se alteram no telemóvel da pessoa, porque dependem dos lugares dela. Aqui podes pausá-los ou eliminá-los.</string>
+    <string name="eliminar_lembrete_paciente_mensagem">«%1$s» deixa de avisar no telemóvel de %2$s.</string>
+
+    <!-- Notificações do cuidador -->
+    <string name="canal_cuidador_nome">Alertas de quem acompanho</string>
+    <string name="canal_cuidador_descricao">Avisa quando alguém fica sem responder a um lembrete.</string>
+    <string name="alerta_cuidador_titulo">Lembrete sem resposta</string>
+    <string name="alerta_cuidador_texto">%1$s não respondeu a «%2$s» (%3$s).</string>
+</resources>

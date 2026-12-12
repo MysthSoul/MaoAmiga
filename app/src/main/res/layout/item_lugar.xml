@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Cartao"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:minHeight="80dp"
+        android:orientation="horizontal"
+        android:paddingVertical="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp">
+
+        <ImageView
+            android:layout_width="@dimen/tamanho_icone_item"
+            android:layout_height="@dimen/tamanho_icone_item"
+            android:background="@drawable/circulo"
+            android:backgroundTint="@color/menta"
+            android:contentDescription="@null"
+            android:padding="10dp"
+            android:src="@drawable/ic_lugar"
+            app:tint="@color/menta_texto" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/texto_nome"
+                style="@style/Texto.TituloItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Farmácia Central" />
+
+            <TextView
+                android:id="@+id/texto_morada"
+                style="@style/Texto.Detalhe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Lat. 40.28000 · Long. -7.50000" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/texto_raio"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/fundo_etiqueta"
+            android:backgroundTint="@color/superficie_2"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:textColor="@color/texto"
+            android:textStyle="bold"
+            tools:text="150 m" />
+
+        <ImageButton
+            android:id="@+id/botao_eliminar"
+            android:layout_width="@dimen/area_toque_minima"
+            android:layout_height="@dimen/area_toque_minima"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/descricao_eliminar"
+            android:src="@drawable/ic_eliminar"
+            app:tint="@color/texto_2" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

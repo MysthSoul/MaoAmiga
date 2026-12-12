@@ -1,0 +1,4 @@
+<resources>
+    <!-- Número de colunas das listas: telemóvel ao alto -->
+    <integer name="colunas_lista">1</integer>
+</resources>

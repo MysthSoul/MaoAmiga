@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- As cores do modo escuro vêm de values-night/cores.xml; o tema é o mesmo -->
+    <style name="Base.Theme.MaoAmiga" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/azul</item>
+        <item name="colorOnPrimary">@color/texto_sobre_cor</item>
+        <item name="colorPrimaryContainer">@color/azul_suave</item>
+        <item name="colorOnPrimaryContainer">@color/azul_texto</item>
+        <item name="colorSecondaryContainer">@color/azul_suave</item>
+        <item name="colorOnSecondaryContainer">@color/azul_texto</item>
+        <item name="android:colorBackground">@color/fundo</item>
+        <item name="colorSurface">@color/fundo</item>
+        <item name="colorOnSurface">@color/texto</item>
+        <item name="colorOnSurfaceVariant">@color/texto_2</item>
+        <item name="colorSurfaceContainer">@color/superficie</item>
+        <item name="colorSurfaceContainerLow">@color/superficie</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie</item>
+        <item name="colorOutline">@color/borda</item>
+        <item name="colorError">@color/erro</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

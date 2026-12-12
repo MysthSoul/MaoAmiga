@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Notificações (Android 13+) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Alarmes à hora exata: no Android 12 é o utilizador que autoriza; no 13+ é concedida a apps de lembretes -->
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- Voltar a agendar alarmes e zonas de localização depois de reiniciar o telemóvel -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Ecrã de alarme por cima do ecrã de bloqueio -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- Lembretes por local (geofencing) e "usar a minha localização atual" -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Descarregar as imagens do mapa (OpenStreetMap). O resto da app funciona sem internet. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Entrar com impressão digital -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+
+    <!-- allowBackup="false": o perfil (hash do PIN) e o histórico de saúde não saem do telemóvel
+         (só vão para o Firestore, e só se a pessoa ligar um cuidador) -->
+    <application
+        android:name=".MaoAmigaApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MaoAmiga"
+        tools:targetApi="35">
+
+        <!-- Pede ao Play Store para instalar o leitor de QR junto com a app (senão é na 1.ª utilização) -->
+        <meta-data
+            android:name="com.google.mlkit.vision.DEPENDENCIES"
+            android:value="barcode_ui" />
+
+        <!-- Primeiro ecrã: encaminha para o paciente (PIN) ou para o cuidador; na primeira vez pergunta qual -->
+        <activity
+            android:name=".ui.entrada.EntrarActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ui.entrada.BoasVindasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.entrada.CriarPerfilActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.PrincipalActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.lembretes.EditarLembreteActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.PrincipalActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.lugares.EditarLugarActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.PrincipalActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.perfil.HistoricoActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.PrincipalActivity" />
+
+        <activity
+            android:name=".ui.perfil.LigarCuidadorActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.PrincipalActivity" />
+
+        <!-- Lado do cuidador -->
+        <activity
+            android:name=".ui.cuidador.ContaCuidadorActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.cuidador.CuidadorActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.cuidador.LigarPacienteActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.cuidador.CuidadorActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.cuidador.PacienteActivity"
+            android:exported="false"
+            android:parentActivityName=".ui.cuidador.CuidadorActivity" />
+
+        <activity
+            android:name=".alarmes.AlarmeActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.MaoAmiga.Alarme"
+            android:turnScreenOn="true" />
+
+        <receiver
+            android:name=".alarmes.ReceberAlarme"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alarmes.ReceberAcaoNotificacao"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alarmes.ReceberVerificacao"
+            android:exported="false" />
+
+        <receiver
+            android:name=".localizacao.ReceberZonaAviso"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alarmes.ReceberArranque"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

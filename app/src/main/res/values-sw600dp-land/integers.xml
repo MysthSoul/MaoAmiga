@@ -1,0 +1,4 @@
+<resources>
+    <!-- Tablet na horizontal -->
+    <integer name="colunas_lista">3</integer>
+</resources>

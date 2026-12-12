@@ -1,0 +1,82 @@
+package pt.ubi.pdm.maoamiga.remoto;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+
+import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
+import pt.ubi.pdm.maoamiga.data.entity.Registo;
+
+import org.junit.Test;
+
+import java.util.HashMap;
+import java.util.Map;
+
+public class ConversorRemotoTest {
+
+    private static Lembrete exemplo() {
+        Lembrete lembrete = new Lembrete();
+        lembrete.id = 7;
+        lembrete.idRemoto = "abc";
+        lembrete.titulo = "Tomar Brufen";
+        lembrete.descricao = "Depois do almoço";
+        lembrete.categoria = Lembrete.CATEGORIA_MEDICACAO;
+        lembrete.dataHoraInicio = 1_800_000_000_000L;
+        lembrete.repeticao = Lembrete.REPETE_INTERVALO;
+        lembrete.intervaloHoras = 8;
+        lembrete.modoAlerta = Lembrete.ALERTA_ALARME;
+        lembrete.ativo = false;
+        lembrete.atualizadoEm = 123;
+        return lembrete;
+    }
+
+    @Test
+    public void lembrete_idaEVoltaMantemOsCampos() {
+        Map<String, Object> mapa = ConversorRemoto.lembreteParaMapa(exemplo(), null, ConversorRemoto.AUTOR_PACIENTE);
+        Lembrete copia = ConversorRemoto.mapaParaLembrete(mapa, "abc", 3);
+
+        assertEquals(3, copia.id);
+        assertEquals("abc", copia.idRemoto);
+        assertEquals("Tomar Brufen", copia.titulo);
+        assertEquals("Depois do almoço", copia.descricao);
+        assertEquals(1_800_000_000_000L, copia.dataHoraInicio);
+        assertEquals(Lembrete.REPETE_INTERVALO, copia.repeticao);
+        assertEquals(8, copia.intervaloHoras);
+        assertEquals(Lembrete.ALERTA_ALARME, copia.modoAlerta);
+        assertFalse(copia.ativo);
+        assertEquals(123, copia.atualizadoEm);
+        assertFalse(ConversorRemoto.alteradoPeloCuidador(mapa));
+        assertFalse(ConversorRemoto.eliminado(mapa));
+    }
+
+    @Test
+    public void numerosDoFirestore_aceitaLongEDouble() {
+        // O Firestore devolve inteiros como Long; um valor escrito à mão na consola pode vir como Double
+        Map<String, Object> mapa = new HashMap<>();
+        mapa.put(ConversorRemoto.TITULO, "X");
+        mapa.put(ConversorRemoto.CATEGORIA, 2L);
+        mapa.put(ConversorRemoto.INTERVALO_HORAS, 6.0);
+        Lembrete lembrete = ConversorRemoto.mapaParaLembrete(mapa, "id", 1);
+
+        assertEquals(2, lembrete.categoria);
+        assertEquals(6, lembrete.intervaloHoras);
+        assertTrue(lembrete.ativo); // campo em falta → valor por omissão
+        assertNull(lembrete.descricao);
+    }
+
+    @Test
+    public void registo_idaEVolta() {
+        Registo registo = new Registo();
+        registo.dataHoraPrevista = 1000;
+        registo.estado = Registo.ESTADO_ADIADO;
+        registo.dataHoraResposta = 2000;
+        Map<String, Object> mapa = ConversorRemoto.registoParaMapa(registo, "abc");
+        Registo copia = ConversorRemoto.mapaParaRegisto(mapa, 9);
+
+        assertEquals("abc", ConversorRemoto.idLembreteDoRegisto(mapa));
+        assertEquals(9, copia.lembreteId);
+        assertEquals(1000, copia.dataHoraPrevista);
+        assertEquals(Registo.ESTADO_ADIADO, copia.estado);
+    }
+}

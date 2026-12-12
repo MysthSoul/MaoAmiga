@@ -1,0 +1,8 @@
+<resources>
+    <!-- Cores do ecrã de alarme (iguais ao wireframe) -->
+    <color name="alarme_azul_escuro">#0B2545</color>
+    <color name="alarme_azul">#3D8BFD</color>
+    <color name="alarme_texto">#FFFFFF</color>
+    <color name="alarme_texto_secundario">#BFFFFFFF</color>
+    <color name="alarme_botao_secundario">#24FFFFFF</color>
+</resources>

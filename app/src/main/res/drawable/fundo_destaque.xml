@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cartão "A seguir" do ecrã Hoje: azul em degradê -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/raio_cartao_grande" />
+    <gradient
+        android:angle="315"
+        android:endColor="@color/azul_claro"
+        android:startColor="@color/azul" />
+</shape>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Telemóvel (os tablets têm valores maiores em values-sw600dp) -->
+    <dimen name="margem_ecra">20dp</dimen>
+    <dimen name="espaco_pequeno">8dp</dimen>
+    <dimen name="espaco_medio">16dp</dimen>
+    <dimen name="espaco_grande">24dp</dimen>
+    <dimen name="espaco_fab">96dp</dimen>
+    <dimen name="area_toque_minima">48dp</dimen>
+    <dimen name="altura_botao">56dp</dimen>
+    <dimen name="raio_botao">28dp</dimen>
+    <dimen name="raio_cartao">24dp</dimen>
+    <dimen name="raio_cartao_grande">32dp</dimen>
+    <dimen name="tamanho_icone_item">44dp</dimen>
+    <dimen name="tamanho_avatar">72dp</dimen>
+    <!-- Botões redondos do ecrã de alarme -->
+    <dimen name="tamanho_botao_alarme">88dp</dimen>
+    <!-- Em ecrãs largos, o conteúdo não passa desta largura (fica centrado) -->
+    <dimen name="largura_max_conteudo">640dp</dimen>
+    <dimen name="altura_mapa">220dp</dimen>
+    <dimen name="tamanho_qr">220dp</dimen>
+</resources>

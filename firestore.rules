@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// Regras de segurança do Firestore da Mão Amiga.
+// Copiar para a consola: Firestore Database → Regras → colar → Publicar.
+//
+// Ideia geral: os dados de um paciente (pacientes/{uid}) só podem ser lidos e alterados
+// pelo próprio paciente e pelos cuidadores que ele aceitou (lista "cuidadores").
+service cloud.firestore {
+  match /databases/{bd}/documents {
+
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function ehOPaciente(pacienteId) {
+      return autenticado() && request.auth.uid == pacienteId;
+    }
+
+    function ehCuidadorDe(pacienteId) {
+      return autenticado()
+        && request.auth.uid in get(/databases/$(bd)/documents/pacientes/$(pacienteId)).data.cuidadores;
+    }
+
+    match /pacientes/{pacienteId} {
+      // Ler: o paciente e os seus cuidadores (também permite a consulta "pacientes que acompanho")
+      allow read: if ehOPaciente(pacienteId)
+        || (autenticado() && request.auth.uid in resource.data.cuidadores);
+
+      // Criar e alterar: só o paciente (é ele quem aceita ou remove cuidadores)
+      allow create, update: if ehOPaciente(pacienteId);
+
+      // Exceção: um cuidador pode retirar-se a si próprio ("Deixar de acompanhar")
+      allow update: if autenticado()
+        && request.auth.uid in resource.data.cuidadores
+        && !(request.auth.uid in request.resource.data.cuidadores)
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['cuidadores', 'nomesCuidadores']);
+
+      // Lembretes, registos e alertas: o paciente e os cuidadores aceites
+      match /{colecao}/{documento} {
+        allow read, write: if ehOPaciente(pacienteId) || ehCuidadorDe(pacienteId);
+      }
+    }
+
+    // Códigos de ligação (duram 10 minutos)
+    match /codigos/{codigo} {
+      // Só se lê um código conhecendo-o (get); não é possível listar todos
+      allow get: if autenticado();
+
+      allow create: if autenticado()
+        && request.resource.data.pacienteId == request.auth.uid
+        && request.resource.data.estado == 'aberto';
+
+      // O paciente dono do código pode aceitar, recusar ou apagá-lo
+      allow update, delete: if autenticado() && resource.data.pacienteId == request.auth.uid;
+
+      // Um cuidador pode pedir a ligação: só uma vez, dentro do prazo, e escrevendo o seu próprio uid
+      allow update: if autenticado()
+        && resource.data.estado == 'aberto'
+        && resource.data.expiraEm > request.time
+        && request.resource.data.estado == 'pedido'
+        && request.resource.data.cuidadorUid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['estado', 'cuidadorUid', 'cuidadorNome']);
+    }
+  }
+}

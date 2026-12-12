@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linha da lista de Lembretes: a hora à esquerda e o cartão do lembrete (como nos wireframes) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="6dp">
+
+    <TextView
+        android:id="@+id/texto_hora"
+        style="@style/Texto.TituloItem"
+        android:layout_width="58dp"
+        android:layout_height="wrap_content"
+        android:textSize="15sp"
+        tools:text="09:00" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cartao"
+        style="@style/Cartao"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        app:cardCornerRadius="22dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:minHeight="76dp"
+            android:orientation="horizontal"
+            android:paddingVertical="12dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="2dp">
+
+            <ImageView
+                android:id="@+id/imagem_icone"
+                android:layout_width="@dimen/tamanho_icone_item"
+                android:layout_height="@dimen/tamanho_icone_item"
+                android:background="@drawable/circulo"
+                android:contentDescription="@null"
+                android:padding="10dp" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/texto_titulo"
+                    style="@style/Texto.TituloItem"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Tomar Brufen 400 mg" />
+
+                <TextView
+                    android:id="@+id/texto_detalhe"
+                    style="@style/Texto.Detalhe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Todos os dias às 14:00" />
+
+                <TextView
+                    android:id="@+id/texto_estado"
+                    style="@style/Texto.Detalhe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textStyle="italic"
+                    android:visibility="gone"
+                    tools:text="Pausado" />
+            </LinearLayout>
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/interruptor_ativo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/area_toque_minima" />
+
+            <ImageButton
+                android:id="@+id/botao_eliminar"
+                android:layout_width="@dimen/area_toque_minima"
+                android:layout_height="@dimen/area_toque_minima"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/descricao_eliminar"
+                android:src="@drawable/ic_eliminar"
+                app:tint="@color/texto_2" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tablets: margens e espaços maiores -->
+    <dimen name="margem_ecra">32dp</dimen>
+    <dimen name="espaco_medio">20dp</dimen>
+    <dimen name="espaco_grande">32dp</dimen>
+    <dimen name="altura_mapa">320dp</dimen>
+</resources>

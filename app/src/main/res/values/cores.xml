@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta da app (igual aos wireframes). As versões para o modo escuro estão em values-night. -->
+<resources>
+    <color name="azul">#3D8BFD</color>
+    <color name="azul_claro">#8EC0FF</color>
+    <color name="azul_suave">#DCEBFF</color>
+    <color name="azul_texto">#1E5BB8</color>
+    <color name="azul_escuro_texto">#0B2545</color>
+
+    <color name="fundo">#F4F1EA</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="superficie_2">#ECE8DF</color>
+    <color name="borda">#E2DDD4</color>
+    <color name="texto">#15120F</color>
+    <color name="texto_2">#5C564F</color>
+    <color name="texto_sobre_cor">#FFFFFF</color>
+
+    <color name="menta">#D7F0E2</color>
+    <color name="menta_texto">#1F6B45</color>
+    <color name="lilas">#E4DEFF</color>
+    <color name="lilas_texto">#4B3BA8</color>
+    <color name="manteiga">#FFF1C9</color>
+    <color name="manteiga_texto">#7A5A00</color>
+    <color name="neutro">#ECE8DF</color>
+    <color name="neutro_texto">#5C564F</color>
+
+    <!-- Barra de navegação flutuante (escura nos dois temas) -->
+    <color name="barra_navegacao">#15120F</color>
+    <color name="barra_navegacao_icone">#CFC9BF</color>
+    <color name="barra_navegacao_indicador">#2A3A52</color>
+
+    <color name="erro">#B3261E</color>
+    <color name="erro_suave">#F9DEDC</color>
+</resources>

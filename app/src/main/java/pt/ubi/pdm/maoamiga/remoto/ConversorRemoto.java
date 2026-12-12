@@ -1,0 +1,161 @@
+package pt.ubi.pdm.maoamiga.remoto;
+
+import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
+import pt.ubi.pdm.maoamiga.data.entity.Registo;
+
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Converte lembretes e registos entre a Room e os documentos do Firestore.
+ * Só usa Map (Java puro), por isso é testado com testes unitários normais.
+ *
+ * Os ids locais (long da Room) não saem do telemóvel: no Firestore o lembrete é identificado
+ * pelo idRemoto, e os lugares vão só com o nome, para o cuidador o poder mostrar.
+ */
+public final class ConversorRemoto {
+
+    // Quem fez a última alteração: o paciente só aplica o que vem do cuidador, e vice-versa
+    public static final String AUTOR_PACIENTE = "paciente";
+    public static final String AUTOR_CUIDADOR = "cuidador";
+
+    // Campos dos documentos de lembretes
+    public static final String TITULO = "titulo";
+    public static final String DESCRICAO = "descricao";
+    public static final String CATEGORIA = "categoria";
+    public static final String TIPO_GATILHO = "tipoGatilho";
+    public static final String DATA_HORA_INICIO = "dataHoraInicio";
+    public static final String REPETICAO = "repeticao";
+    public static final String INTERVALO_HORAS = "intervaloHoras";
+    public static final String EVENTO_LOCAL = "eventoLocal";
+    public static final String MODO_ALERTA = "modoAlerta";
+    public static final String ATIVO = "ativo";
+    public static final String CRIADO_POR = "criadoPor";
+    public static final String CRIADO_EM = "criadoEm";
+    public static final String ATUALIZADO_EM = "atualizadoEm";
+    public static final String ALTERADO_POR = "alteradoPor";
+    public static final String LUGAR_NOME = "lugarNome";
+    /** Marca de "eliminado pelo cuidador": o paciente apaga-o localmente e depois apaga o documento. */
+    public static final String ELIMINADO = "eliminado";
+
+    // Campos dos documentos de registos e alertas
+    public static final String ID_LEMBRETE = "idLembrete";
+    public static final String PREVISTO = "previsto";
+    public static final String ESTADO = "estado";
+    public static final String RESPONDIDO_EM = "respondidoEm";
+    public static final String VISTO = "visto";
+
+    private ConversorRemoto() {
+    }
+
+    public static Map<String, Object> lembreteParaMapa(Lembrete lembrete, String nomeLugar, String autor) {
+        Map<String, Object> mapa = new HashMap<>();
+        mapa.put(TITULO, lembrete.titulo);
+        mapa.put(DESCRICAO, lembrete.descricao);
+        mapa.put(CATEGORIA, lembrete.categoria);
+        mapa.put(TIPO_GATILHO, lembrete.tipoGatilho);
+        mapa.put(DATA_HORA_INICIO, lembrete.dataHoraInicio);
+        mapa.put(REPETICAO, lembrete.repeticao);
+        mapa.put(INTERVALO_HORAS, lembrete.intervaloHoras);
+        mapa.put(EVENTO_LOCAL, lembrete.eventoLocal);
+        mapa.put(MODO_ALERTA, lembrete.modoAlerta);
+        mapa.put(ATIVO, lembrete.ativo);
+        mapa.put(CRIADO_POR, lembrete.criadoPor);
+        mapa.put(CRIADO_EM, lembrete.criadoEm);
+        mapa.put(ATUALIZADO_EM, lembrete.atualizadoEm);
+        mapa.put(ALTERADO_POR, autor);
+        mapa.put(LUGAR_NOME, nomeLugar);
+        mapa.put(ELIMINADO, false);
+        return mapa;
+    }
+
+    /**
+     * Copia os campos do documento para "destino" (um lembrete novo ou o que já existe na Room).
+     * O lugar não é copiado: nos lembretes por local continua o lugar que o paciente escolheu.
+     */
+    public static void copiarParaLembrete(Map<String, Object> mapa, String idRemoto, Lembrete destino) {
+        destino.idRemoto = idRemoto;
+        destino.titulo = texto(mapa.get(TITULO), "");
+        destino.descricao = texto(mapa.get(DESCRICAO), null);
+        destino.categoria = inteiro(mapa.get(CATEGORIA), Lembrete.CATEGORIA_OUTRO);
+        destino.tipoGatilho = inteiro(mapa.get(TIPO_GATILHO), Lembrete.GATILHO_HORA);
+        destino.dataHoraInicio = longo(mapa.get(DATA_HORA_INICIO), 0);
+        destino.repeticao = inteiro(mapa.get(REPETICAO), Lembrete.REPETE_NUNCA);
+        destino.intervaloHoras = inteiro(mapa.get(INTERVALO_HORAS), 0);
+        destino.eventoLocal = inteiro(mapa.get(EVENTO_LOCAL), Lembrete.EVENTO_ENTRAR);
+        destino.modoAlerta = inteiro(mapa.get(MODO_ALERTA), Lembrete.ALERTA_NOTIFICACAO);
+        destino.ativo = booleano(mapa.get(ATIVO), true);
+        destino.criadoPor = texto(mapa.get(CRIADO_POR), null);
+        destino.criadoEm = longo(mapa.get(CRIADO_EM), 0);
+        destino.atualizadoEm = longo(mapa.get(ATUALIZADO_EM), 0);
+    }
+
+    public static Lembrete mapaParaLembrete(Map<String, Object> mapa, String idRemoto, long idLocal) {
+        Lembrete lembrete = new Lembrete();
+        lembrete.id = idLocal;
+        copiarParaLembrete(mapa, idRemoto, lembrete);
+        return lembrete;
+    }
+
+    public static boolean alteradoPeloCuidador(Map<String, Object> mapa) {
+        return AUTOR_CUIDADOR.equals(mapa.get(ALTERADO_POR));
+    }
+
+    public static boolean eliminado(Map<String, Object> mapa) {
+        return booleano(mapa.get(ELIMINADO), false);
+    }
+
+    public static String nomeLugar(Map<String, Object> mapa) {
+        return texto(mapa.get(LUGAR_NOME), null);
+    }
+
+    public static Map<String, Object> registoParaMapa(Registo registo, String idRemotoLembrete) {
+        Map<String, Object> mapa = new HashMap<>();
+        mapa.put(ID_LEMBRETE, idRemotoLembrete);
+        mapa.put(PREVISTO, registo.dataHoraPrevista);
+        mapa.put(ESTADO, registo.estado);
+        mapa.put(RESPONDIDO_EM, registo.dataHoraResposta);
+        return mapa;
+    }
+
+    public static Registo mapaParaRegisto(Map<String, Object> mapa, long idLocalLembrete) {
+        Registo registo = new Registo();
+        registo.lembreteId = idLocalLembrete;
+        registo.dataHoraPrevista = longo(mapa.get(PREVISTO), 0);
+        registo.estado = inteiro(mapa.get(ESTADO), Registo.ESTADO_FEITO);
+        registo.dataHoraResposta = longo(mapa.get(RESPONDIDO_EM), 0);
+        return registo;
+    }
+
+    public static String idLembreteDoRegisto(Map<String, Object> mapa) {
+        return texto(mapa.get(ID_LEMBRETE), null);
+    }
+
+    public static Map<String, Object> alertaParaMapa(Lembrete lembrete, long previsto, long agora) {
+        Map<String, Object> mapa = new HashMap<>();
+        mapa.put(ID_LEMBRETE, lembrete.idRemoto);
+        mapa.put(TITULO, lembrete.titulo);
+        mapa.put(PREVISTO, previsto);
+        mapa.put(CRIADO_EM, agora);
+        mapa.put(VISTO, false);
+        return mapa;
+    }
+
+    // ---------- Leitura tolerante: o Firestore devolve números como Long ou Double ----------
+
+    static String texto(Object valor, String porOmissao) {
+        return valor instanceof String ? (String) valor : porOmissao;
+    }
+
+    static int inteiro(Object valor, int porOmissao) {
+        return valor instanceof Number ? ((Number) valor).intValue() : porOmissao;
+    }
+
+    static long longo(Object valor, long porOmissao) {
+        return valor instanceof Number ? ((Number) valor).longValue() : porOmissao;
+    }
+
+    static boolean booleano(Object valor, boolean porOmissao) {
+        return valor instanceof Boolean ? (Boolean) valor : porOmissao;
+    }
+}

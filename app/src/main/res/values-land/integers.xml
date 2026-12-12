@@ -1,0 +1,4 @@
+<resources>
+    <!-- Telemóvel na horizontal -->
+    <integer name="colunas_lista">2</integer>
+</resources>

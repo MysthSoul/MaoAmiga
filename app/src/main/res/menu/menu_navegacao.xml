@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_inicio"
+        android:icon="@drawable/ic_inicio"
+        android:title="@string/titulo_hoje" />
+    <item
+        android:id="@+id/nav_lembretes"
+        android:icon="@drawable/ic_lembretes"
+        android:title="@string/titulo_lembretes" />
+    <item
+        android:id="@+id/nav_lugares"
+        android:icon="@drawable/ic_lugar"
+        android:title="@string/titulo_lugares" />
+    <item
+        android:id="@+id/nav_perfil"
+        android:icon="@drawable/ic_perfil"
+        android:title="@string/titulo_perfil" />
+</menu>

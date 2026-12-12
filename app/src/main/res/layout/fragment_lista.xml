@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout partilhado pelas listas de Lembretes e de Lugares -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/texto_titulo"
+            style="@style/Texto.TituloEcra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/margem_ecra"
+            android:paddingTop="@dimen/margem_ecra"
+            tools:text="Lembretes" />
+
+        <TextView
+            android:id="@+id/texto_subtitulo"
+            style="@style/Texto.Detalhe"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="@dimen/margem_ecra"
+            android:paddingTop="4dp"
+            android:visibility="gone" />
+
+        <!-- Filtros (só na lista de Lembretes) -->
+        <HorizontalScrollView
+            android:id="@+id/painel_filtros"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaco_pequeno"
+            android:clipToPadding="false"
+            android:paddingHorizontal="@dimen/margem_ecra"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/grupo_filtros"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filtro_todos"
+                    style="@style/Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="@string/filtro_todos" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filtro_medicacao"
+                    style="@style/Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/categoria_medicacao" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filtro_consultas"
+                    style="@style/Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filtro_consultas" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/filtro_locais"
+                    style="@style/Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filtro_locais" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <!-- Mapa (só na lista de Lugares); só é criado quando é preciso -->
+        <ViewStub
+            android:id="@+id/stub_mapa"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout="@layout/vista_mapa" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/lista"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingHorizontal="@dimen/margem_ecra"
+                android:paddingTop="@dimen/espaco_medio"
+                android:paddingBottom="@dimen/espaco_fab" />
+
+            <TextView
+                android:id="@+id/texto_vazio"
+                style="@style/Texto.Detalhe"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center"
+                android:padding="@dimen/espaco_grande"
+                android:textSize="17sp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/botao_adicionar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/margem_ecra"
+        android:textColor="@color/texto_sobre_cor"
+        app:backgroundTint="@color/azul"
+        app:icon="@drawable/ic_adicionar"
+        app:iconTint="@color/texto_sobre_cor" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

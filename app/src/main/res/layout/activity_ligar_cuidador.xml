@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paciente: mostra o código (e o QR) que o cuidador tem de escrever ou ler -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="@dimen/margem_ecra">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintWidth_max="@dimen/largura_max_conteudo">
+
+                <TextView
+                    style="@style/Texto.Detalhe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/explicacao_ligar_cuidador"
+                    android:textSize="17sp" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Cartao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espaco_grande">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="@dimen/espaco_grande">
+
+                        <ProgressBar
+                            android:id="@+id/progresso"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/espaco_grande" />
+
+                        <!-- Código e QR: só aparecem depois de o código ser criado -->
+                        <LinearLayout
+                            android:id="@+id/painel_codigo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <ImageView
+                                android:id="@+id/imagem_qr"
+                                android:layout_width="@dimen/tamanho_qr"
+                                android:layout_height="@dimen/tamanho_qr"
+                                android:background="@android:color/white"
+                                android:contentDescription="@string/descricao_qr" />
+
+                            <TextView
+                                android:id="@+id/texto_codigo"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/espaco_medio"
+                                android:letterSpacing="0.15"
+                                android:textColor="@color/texto"
+                                android:textIsSelectable="true"
+                                android:textSize="40sp"
+                                android:textStyle="bold"
+                                tools:text="482 913" />
+
+                            <TextView
+                                android:id="@+id/texto_validade"
+                                style="@style/Texto.Detalhe"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                tools:text="Válido até às 14:32" />
+                        </LinearLayout>
+
+                        <!-- Sem internet: explica e deixa tentar outra vez -->
+                        <LinearLayout
+                            android:id="@+id/painel_erro"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:visibility="gone">
+
+                            <TextView
+                                style="@style/Texto.Detalhe"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/erro_ligacao_sem_internet" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/botao_tentar_de_novo"
+                                style="@style/Botao.Secundario"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/espaco_medio"
+                                android:text="@string/tentar_de_novo" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    style="@style/Texto.Detalhe"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/espaco_medio"
+                    android:text="@string/ajuda_ligar_cuidador" />
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </ScrollView>
+</LinearLayout>

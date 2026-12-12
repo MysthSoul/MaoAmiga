@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cuidador: o dia de um paciente (alertas, hoje e lembretes) -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingHorizontal="@dimen/margem_ecra"
+                android:paddingBottom="@dimen/espaco_fab">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_max="@dimen/largura_max_conteudo">
+
+                    <!-- Alertas: lembretes sem resposta. Só aparece quando há algum. -->
+                    <com.google.android.material.card.MaterialCardView
+                        android:id="@+id/cartao_alertas"
+                        style="@style/Cartao"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espaco_pequeno"
+                        android:visibility="gone"
+                        app:cardBackgroundColor="@color/erro_suave">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:paddingVertical="@dimen/espaco_pequeno">
+
+                            <TextView
+                                style="@style/Texto.Secao"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:paddingHorizontal="16dp"
+                                android:paddingTop="8dp"
+                                android:text="@string/secao_sem_resposta"
+                                android:textColor="@color/erro" />
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/lista_alertas"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:nestedScrollingEnabled="false" />
+                        </LinearLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Hoje -->
+                    <TextView
+                        style="@style/Texto.Secao"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espaco_grande"
+                        android:text="@string/secao_hoje" />
+
+                    <TextView
+                        android:id="@+id/texto_progresso"
+                        style="@style/Texto.TituloItem"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        tools:text="2 de 5 feitos" />
+
+                    <com.google.android.material.card.MaterialCardView
+                        style="@style/Cartao"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espaco_pequeno">
+
+                        <FrameLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <androidx.recyclerview.widget.RecyclerView
+                                android:id="@+id/lista_hoje"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:nestedScrollingEnabled="false" />
+
+                            <TextView
+                                android:id="@+id/texto_hoje_vazio"
+                                style="@style/Texto.Detalhe"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="@dimen/espaco_medio"
+                                android:text="@string/paciente_hoje_vazio"
+                                android:visibility="gone" />
+                        </FrameLayout>
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <!-- Todos os lembretes -->
+                    <TextView
+                        style="@style/Texto.Secao"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espaco_grande"
+                        android:text="@string/secao_lembretes" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/lista_lembretes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espaco_pequeno"
+                        android:nestedScrollingEnabled="false" />
+
+                    <TextView
+                        android:id="@+id/texto_lembretes_vazio"
+                        style="@style/Texto.Detalhe"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espaco_pequeno"
+                        android:text="@string/paciente_sem_lembretes"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.core.widget.NestedScrollView>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/botao_adicionar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/margem_ecra"
+        android:text="@string/novo_lembrete"
+        android:textColor="@color/texto_sobre_cor"
+        app:backgroundTint="@color/azul"
+        app:icon="@drawable/ic_adicionar"
+        app:iconTint="@color/texto_sobre_cor" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

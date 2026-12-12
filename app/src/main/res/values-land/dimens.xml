@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Telemóvel na horizontal: mapa mais baixo para sobrar espaço para a lista -->
+    <dimen name="altura_mapa">150dp</dimen>
+</resources>
