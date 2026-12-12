@@ -136,4 +136,14 @@ public class CalculadoraOcorrenciasTest {
         l.intervaloHoras = -1;
         assertEquals(-1, CalculadoraOcorrencias.proxima(l, inicio));
     }
+
+    /** Lembrete diário à 01:30: na noite da hora de verão a 01:30 não existe, mas nos dias seguintes volta à 01:30. */
+    @Test
+    public void diario_depoisDaHoraQueNaoExiste_voltaAHoraCerta() {
+        Lembrete l = lembrete(instante(2026, 3, 1, 1, 30), Lembrete.REPETE_DIARIO);
+        assertEquals(instante(2026, 3, 30, 1, 30),
+                CalculadoraOcorrencias.proxima(l, instante(2026, 3, 29, 12, 0)));
+        assertEquals(instante(2026, 3, 31, 1, 30),
+                CalculadoraOcorrencias.proxima(l, instante(2026, 3, 30, 12, 0)));
+    }
 }

@@ -62,17 +62,26 @@ public final class CalculadoraOcorrencias {
     /**
      * Avança em dias de calendário (e não em blocos de 24 h) para manter a mesma hora
      * quando muda a hora de verão/inverno.
+     * Cada candidato é calculado sempre a partir do início (início + n períodos), e não a partir
+     * do candidato anterior: assim, se um dia calhar na hora que não existe (ex.: 01:30 na noite
+     * em que se passa da 01:00 para as 02:00), o erro fica só nesse dia e não se arrasta para os seguintes.
      */
     private static long proximaPorDias(long inicio, long depoisDe, int dias) {
-        Calendar calendario = Calendar.getInstance();
-        calendario.setTimeInMillis(inicio);
         // Salta logo para perto do resultado (menos um período, por causa da mudança de hora)
         long periodosPassados = (depoisDe - inicio) / (dias * MS_POR_DIA);
-        long salto = Math.max(0, periodosPassados - 1) * dias;
-        calendario.add(Calendar.DAY_OF_YEAR, (int) salto);
-        while (calendario.getTimeInMillis() <= depoisDe) {
-            calendario.add(Calendar.DAY_OF_YEAR, dias);
+        long periodo = Math.max(0, periodosPassados - 1);
+        long candidato = somarDias(inicio, periodo * dias);
+        while (candidato <= depoisDe) {
+            periodo++;
+            candidato = somarDias(inicio, periodo * dias);
         }
+        return candidato;
+    }
+
+    private static long somarDias(long inicio, long dias) {
+        Calendar calendario = Calendar.getInstance();
+        calendario.setTimeInMillis(inicio);
+        calendario.add(Calendar.DAY_OF_YEAR, (int) dias);
         return calendario.getTimeInMillis();
     }
 }
