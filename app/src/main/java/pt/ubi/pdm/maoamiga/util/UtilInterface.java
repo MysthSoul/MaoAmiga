@@ -16,13 +16,13 @@ import pt.ubi.pdm.maoamiga.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
-/** Funções de interface usadas em vários ecrãs. */
+/** Funcoes de interface usadas em vários ecras */
 public final class UtilInterface {
 
     private UtilInterface() {
     }
 
-    /** Afasta o conteúdo das barras do sistema e do teclado (edge-to-edge). */
+    /** Afasta o conteudo das barras do sistema e do teclado (edge-to-edge) */
     public static void aplicarInsets(View raiz) {
         ViewCompat.setOnApplyWindowInsetsListener(raiz, (vista, insets) -> {
             Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars()
@@ -32,7 +32,7 @@ public final class UtilInterface {
         });
     }
 
-    /** Pede confirmação antes de apagar. A mensagem deve dizer o que vai ser apagado. */
+    /** Pede confirmacao antes de apagar. A mensagem deve dizer o que vai ser apagado */
     public static void confirmarEliminacao(Context context, @StringRes int titulo, CharSequence mensagem,
                                            Runnable aoConfirmar) {
         confirmar(context, titulo, mensagem, R.string.eliminar, aoConfirmar);
@@ -49,7 +49,7 @@ public final class UtilInterface {
     }
 
     /**
-     * Mostra (ou limpa, com erro == 0) a mensagem de erro de um campo.
+     * Mostra (ou limpa, com erro == 0) a mensagem de erro de um campo
      * @return true se havia erro
      */
     public static boolean mostrarErro(TextInputLayout campo, @StringRes int erro) {
@@ -57,7 +57,7 @@ public final class UtilInterface {
         return erro != 0;
     }
 
-    /** Apaga a mensagem de erro de um campo assim que a pessoa volta a escrever. */
+    /** Apaga a mensagem de erro de um campo assim que a pessoa volta a escrever */
     public static void limparErroAoEscrever(TextInputLayout campo) {
         aoEscrever(campo, () -> campo.setError(null));
     }

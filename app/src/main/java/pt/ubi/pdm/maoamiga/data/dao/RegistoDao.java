@@ -16,7 +16,7 @@ public interface RegistoDao {
     @Insert
     long inserir(Registo registo);
 
-    /** Registos das ocorrências previstas entre os dois instantes (ex.: o dia de hoje). */
+    /** Registos das ocorrências previstas entre os dois instantes (ex: o dia de hoje) */
     @Query("SELECT * FROM registos WHERE dataHoraPrevista >= :inicio AND dataHoraPrevista < :fim")
     LiveData<List<Registo>> obterEntre(long inicio, long fim);
 

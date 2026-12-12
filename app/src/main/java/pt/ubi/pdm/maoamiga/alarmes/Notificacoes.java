@@ -22,21 +22,17 @@ import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 import pt.ubi.pdm.maoamiga.ui.cuidador.PacienteActivity;
 import pt.ubi.pdm.maoamiga.util.FormatoLembrete;
 
-/**
- * Cria os canais de notificação e mostra os avisos dos lembretes.
- */
+/** Cria os canais de notificação e mostra os avisos dos lembretes*/
 public final class Notificacoes {
 
     public static final String CANAL_LEMBRETES = "canal_lembretes";
     public static final String CANAL_ALARMES = "canal_alarmes";
     public static final String CANAL_CUIDADOR = "canal_cuidador";
-    /** Canal da notificação fixa do serviço de localização (sem som). */
     public static final String CANAL_LOCALIZACAO = "canal_localizacao";
 
     private Notificacoes() {
     }
 
-    /** Chamado uma vez no arranque da app (MaoAmigaApp). */
     public static void criarCanais(Context context) {
         NotificationManager gestor = context.getSystemService(NotificationManager.class);
 
@@ -75,7 +71,7 @@ public final class Notificacoes {
                 == PackageManager.PERMISSION_GRANTED;
     }
 
-    @SuppressLint("MissingPermission") // verificada em podeNotificar()
+    @SuppressLint("MissingPermission")
     public static void mostrar(Context context, Lembrete lembrete, long previsto) {
         if (!podeNotificar(context)) {
             return;
@@ -106,26 +102,26 @@ public final class Notificacoes {
                 .addAction(0, FormatoLembrete.rotuloFeito(context, lembrete),
                         ReceberAcaoNotificacao.criarPendingIntent(context, lembrete.id, previsto,
                                 ReceberAcaoNotificacao.ACAO_FEITO));
-        // Adiar: volta a avisar daqui a 10 minutos (por hora e por local)
+        // adiar a 10minutos
         construtor.addAction(0, context.getString(R.string.acao_adiar, GestorAlarmes.MINUTOS_ADIAR),
                 ReceberAcaoNotificacao.criarPendingIntent(context, lembrete.id, previsto,
                         ReceberAcaoNotificacao.ACAO_ADIAR));
         if (alarme) {
-            // No modo alarme o ecrã abre sozinho, mesmo com o telemóvel bloqueado
+            // no modo alarme o ecrã abre sozinho mesmo com o telemóvel bloqueado
             construtor.setFullScreenIntent(piAbrir, true);
         }
 
         NotificationManagerCompat.from(context).notify(idNotificacao(lembrete.id), construtor.build());
     }
 
-    /** No telemóvel do cuidador: "A Maria não respondeu a «Tomar Brufen» (14:00)". */
+    /** alerta de nao resposta do paciente para o cuidador. */
     @SuppressLint("MissingPermission") // verificada em podeNotificar()
     public static void mostrarAlertaCuidador(Context context, String pacienteId, String nomePaciente,
                                              String titulo, long previsto) {
         if (!podeNotificar(context)) {
             return;
         }
-        // Uma notificação por paciente; um alerta novo substitui o anterior
+        // Uma notificação por paciente, um alerta novo substitui o anterior
         int idNotificacao = pacienteId.hashCode();
         PendingIntent abrir = PendingIntent.getActivity(context, idNotificacao,
                 PacienteActivity.criarIntent(context, pacienteId, nomePaciente)

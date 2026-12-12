@@ -8,7 +8,7 @@ import pt.ubi.pdm.maoamiga.data.BaseDados;
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 import pt.ubi.pdm.maoamiga.remoto.Papel;
 
-/** Chamado quando o alarme toca: mostra o aviso e agenda a próxima repetição. */
+/** Chamado quando o alarme toca. Mostra o aviso e agenda a próxima repetiçãoo */
 public class ReceberAlarme extends BroadcastReceiver {
 
     @Override
@@ -22,7 +22,6 @@ public class ReceberAlarme extends BroadcastReceiver {
         long previsto = previstoExtra > 0 ? previstoExtra : System.currentTimeMillis();
 
         Context app = context.getApplicationContext();
-        // Não podemos ler a base de dados na thread principal, por isso usamos goAsync()
         PendingResult resultado = goAsync();
         BaseDados.EXECUTOR.execute(() -> {
             try {

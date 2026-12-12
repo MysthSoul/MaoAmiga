@@ -38,7 +38,7 @@ public class LugarRepository {
         return dao.obterPorId(id);
     }
 
-    /** Guarda o lugar se não houver outro com o mesmo nome (nesse caso o callback recebe false). */
+    /** Guarda o lugar se não houver outro com o mesmo nome (nesse caso o callback recebe false) */
     public void guardar(Lugar lugar, Resposta<Boolean> resultado) {
         BaseDados.EXECUTOR.execute(() -> {
             boolean nomeRepetido = dao.contarComNomeSync(lugar.nome, lugar.id) > 0;
@@ -65,7 +65,7 @@ public class LugarRepository {
         });
     }
 
-    /** Elimina o lugar; os lembretes associados são eliminados em cascata pelo Room. */
+    /** Elimina o lugar e os lembretes associados são eliminados pelo room */
     public void eliminar(Lugar lugar) {
         BaseDados.EXECUTOR.execute(() -> {
             for (Lembrete lembrete : lembreteDao.obterPorLugarSync(lugar.id)) {

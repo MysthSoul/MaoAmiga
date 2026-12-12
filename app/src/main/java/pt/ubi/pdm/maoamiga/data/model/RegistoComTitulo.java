@@ -4,7 +4,7 @@ import androidx.room.Embedded;
 
 import pt.ubi.pdm.maoamiga.data.entity.Registo;
 
-/** Uma linha do histórico: o registo mais o título do lembrete (vem de um JOIN). */
+/** Uma linha do histórico: o registo mais o título do lembrete */
 public class RegistoComTitulo {
 
     @Embedded

@@ -22,7 +22,7 @@ public abstract class BaseDados extends RoomDatabase {
 
     private static final String NOME_FICHEIRO = "mao_amiga.db";
 
-    /** Executor para as escritas, porque o Room não deixa escrever na thread principal. */
+    /** Executor para as escritas porque o Room não deixa escrever na thread principal */
     public static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(4);
 
     private static volatile BaseDados instancia;
@@ -39,8 +39,6 @@ public abstract class BaseDados extends RoomDatabase {
                 if (instancia == null) {
                     instancia = Room.databaseBuilder(context.getApplicationContext(),
                                     BaseDados.class, NOME_FICHEIRO)
-                            // Como ainda não há versões publicadas, ao mudar o esquema a base de dados é recriada.
-                            // Numa versão publicada teríamos de escrever migrações.
                             .fallbackToDestructiveMigration()
                             .build();
                 }

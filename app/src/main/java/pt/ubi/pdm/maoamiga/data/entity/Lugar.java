@@ -6,7 +6,7 @@ import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
 /**
- * Um lugar guardado (ex.: "Farmácia Central"), usado pelos lembretes por local.
+ * Um lugar guardado, usado pelos lembretes por local.
  */
 @Entity(tableName = "lugares")
 public class Lugar {

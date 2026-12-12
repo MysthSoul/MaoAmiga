@@ -6,7 +6,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-/** Um lembrete: toca a uma hora (com ou sem repetição) ou ao chegar/sair de um lugar. */
+/** Um lembrete toca a uma hora com ou sem repetição, ou ao chegar/sair de um lugar. */
 @Entity(tableName = "lembretes",
         foreignKeys = @ForeignKey(entity = Lugar.class,
                 parentColumns = "id",
@@ -18,7 +18,6 @@ public class Lembrete {
     public static final int GATILHO_HORA = 0;
     public static final int GATILHO_LOCAL = 1;
 
-    // A ordem tem de coincidir com CHIPS_REPETICAO em EditarLembreteActivity
     public static final int REPETE_NUNCA = 0;
     public static final int REPETE_DIARIO = 1;
     public static final int REPETE_SEMANAL = 2;
@@ -30,7 +29,6 @@ public class Lembrete {
     public static final int ALERTA_NOTIFICACAO = 0;
     public static final int ALERTA_ALARME = 1;
 
-    // A ordem tem de coincidir com o array "categorias" (strings.xml) e com CHIPS_CATEGORIA
     public static final int CATEGORIA_MEDICACAO = 0;
     public static final int CATEGORIA_CONSULTA = 1;
     public static final int CATEGORIA_TAREFA = 2;
@@ -40,7 +38,7 @@ public class Lembrete {
     @PrimaryKey(autoGenerate = true)
     public long id;
 
-    /** Id do documento no Firestore. É criado logo ao guardar, mesmo sem cuidador, para não mudar depois. */
+
     public String idRemoto;
 
     @NonNull
@@ -52,7 +50,7 @@ public class Lembrete {
 
     public int tipoGatilho = GATILHO_HORA;
 
-    /** Primeira ocorrência, em milissegundos. Só usado nos lembretes por hora. */
+    /** Primeira ocorrência, em milissegundos. Só usado nos lembretes por hora */
     public long dataHoraInicio;
 
     public int repeticao = REPETE_NUNCA;

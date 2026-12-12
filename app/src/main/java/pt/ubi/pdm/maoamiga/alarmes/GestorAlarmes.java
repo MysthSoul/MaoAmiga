@@ -12,8 +12,8 @@ import pt.ubi.pdm.maoamiga.ui.PrincipalActivity;
 
 /**
  * Agenda e cancela os alarmes dos lembretes por hora.
- * No modo "Alarme" usamos setAlarmClock(), que o Android trata como um despertador e deixa tocar
- * mesmo em poupança de energia. No modo "Notificação" é um alarme exato normal.
+ * No modo "Alarme" usamos setAlarmClock(), que o android trata como um despertador.
+ * No modo "Notificação" é uma notificação normal.
  * Cada lembrete tem dois PendingIntent (normal e adiado) para o "Adiar" não apagar a repetição seguinte.
  */
 public final class GestorAlarmes {
@@ -23,13 +23,13 @@ public final class GestorAlarmes {
     public static final String EXTRA_PREVISTO = "pt.ubi.pdm.maoamiga.EXTRA_PREVISTO";
 
     public static final int MINUTOS_ADIAR = 10;
-    /** Tempo sem resposta até o cuidador ser avisado. */
+    /** Tempo sem resposta até o cuidador ser avisado */
     public static final int MINUTOS_ATE_ALERTA = 30;
 
     private GestorAlarmes() {
     }
 
-    /** Agenda a próxima ocorrência do lembrete (substitui a que já estiver agendada). */
+    /** Agenda a proxima ocorrencia do lembrete */
     public static void agendarProxima(Context context, Lembrete lembrete) {
         long proxima = CalculadoraOcorrencias.proxima(lembrete, System.currentTimeMillis());
         if (proxima > 0) {
@@ -37,20 +37,20 @@ public final class GestorAlarmes {
         }
     }
 
-    /** Volta a avisar daqui a MINUTOS_ADIAR minutos, mantendo a hora prevista para o registo ficar certo. */
+    /** Volta a avisar minutos depois */
     public static void adiar(Context context, Lembrete lembrete, long previsto) {
         long quando = System.currentTimeMillis() + MINUTOS_ADIAR * 60_000L;
         agendarEm(context, lembrete, quando, previsto, true);
     }
 
-    /** Cancela o alarme normal e o adiado. */
+    /** Cancela o alarme normal e o adiado */
     public static void cancelar(Context context, long lembreteId) {
         AlarmManager alarmManager = context.getSystemService(AlarmManager.class);
         alarmManager.cancel(criarPendingIntent(context, lembreteId, 0, false));
         alarmManager.cancel(criarPendingIntent(context, lembreteId, 0, true));
     }
 
-    /** Se houver cuidador, verifica daqui a 30 minutos se a pessoa respondeu. Não precisa de ser exato. */
+    /** Se houver cuidador verifica daqui a 30 minutos se a pessoa respondeu */
     public static void agendarVerificacao(Context context, Lembrete lembrete, long previsto) {
         Intent intent = new Intent(context, ReceberVerificacao.class)
                 .putExtra(EXTRA_LEMBRETE_ID, lembrete.id)
@@ -84,7 +84,6 @@ public final class GestorAlarmes {
         }
     }
 
-    /** O que abre quando a pessoa toca no "próximo alarme" no ecrã de bloqueio. */
     private static PendingIntent criarIntentAbrirApp(Context context, long lembreteId) {
         Intent abrir = new Intent(context, PrincipalActivity.class)
                 .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

@@ -6,7 +6,7 @@ import pt.ubi.pdm.maoamiga.R;
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 
 /**
- * Validação dos formulários. Cada método devolve 0 se estiver tudo bem, ou o id da mensagem de erro.
+ * Validação dos formulários. Cada metodo devolve 0 se estiver tudo bem, ou o id da mensagem de erro.
  * Os limites têm de bater certo com os números escritos nas mensagens.
  */
 public final class Validacao {
@@ -20,7 +20,7 @@ public final class Validacao {
     public static final int INTERVALO_MAX = 24;
     public static final int RAIO_MIN = 100;
     public static final int RAIO_MAX = 2000;
-    /** O Firebase recusa palavras-passe com menos de 6 caracteres. */
+    /** O Firebase recusa palavras-passe com menos de 6 caracteres */
     public static final int MIN_PALAVRA_PASSE = 6;
     public static final int TAMANHO_CODIGO_LIGACAO = 6;
 
@@ -60,7 +60,7 @@ public final class Validacao {
         return 0;
     }
 
-    /** Um lembrete que não se repete tem de ficar marcado para o futuro. */
+    /** Um lembrete que nao se repete tem de ficar marcado para o futuro */
     @StringRes
     public static int validarDataHora(long dataHora, int repeticao, long agora) {
         if (repeticao == Lembrete.REPETE_NUNCA && dataHora <= agora) {
@@ -82,7 +82,7 @@ public final class Validacao {
         return 0;
     }
 
-    /** O sítio vem do mapa, da pesquisa da rua ou do GPS; só falta garantir que existe. */
+    /** O sitio vem do mapa, da pesquisa da rua ou do GPS; so falta garantir que existe */
     @StringRes
     public static int validarSitio(Double latitude, Double longitude) {
         if (latitude == null || longitude == null) {
@@ -144,7 +144,7 @@ public final class Validacao {
         return 0;
     }
 
-    /** Rejeita PINs fáceis de adivinhar: todos iguais (1111) ou seguidos (1234, 4321). */
+    /** Rejeita PINs faceis de adivinhar, todos iguais (1111) ou seguidos (1234, 4321) */
     static boolean pinDemasiadoSimples(String pin) {
         boolean iguais = true;
         boolean crescente = true;
@@ -160,7 +160,7 @@ public final class Validacao {
 
     // Cuidador
 
-    /** Verificação simples (algo@algo.algo); a confirmação real é feita pelo Firebase. */
+    /** Verificacao simples (x@y.z); a confirmacao real é feita pelo Firebase */
     @StringRes
     public static int validarEmail(String email) {
         if (vazio(email)) {
@@ -183,7 +183,7 @@ public final class Validacao {
         return 0;
     }
 
-    /** Aceita espaços (ex.: "482 913", como aparece no ecrã do paciente). */
+    /** Aceita espacos */
     @StringRes
     public static int validarCodigoLigacao(String codigo) {
         if (vazio(codigo)) {

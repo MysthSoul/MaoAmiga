@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 
 import pt.ubi.pdm.maoamiga.dominio.SegurancaPin;
 
-/** Perfil do paciente (nome, hash do PIN e impressão digital). Fica só no telemóvel. */
+/** Perfil do paciente (nome, hash do PIN e impressão digital), isso fica só no telemóvel */
 public class PerfilRepository {
 
     public static final int MAX_TENTATIVAS = 5;
@@ -19,12 +19,12 @@ public class PerfilRepository {
     private static final String CHAVE_TENTATIVAS = "tentativas_falhadas";
     private static final String CHAVE_BLOQUEADO_ATE = "bloqueado_ate";
 
-    /** Resultado de uma tentativa de entrar com o PIN. */
+    /**resultado de uma tentativa de entrar com o PIN */
     public static class ResultadoPin {
         public final boolean correto;
-        /** Tentativas que ainda restam antes do bloqueio (só faz sentido se errado). */
+        /** tentativas que ainda restam antes do bloqueio */
         public final int tentativasRestantes;
-        /** Segundos de espera, se estiver bloqueado; 0 caso contrário. */
+        /** Segundos de espera se estiver bloqueado, 0 caso contrário */
         public final long segundosBloqueado;
 
         ResultadoPin(boolean correto, int tentativasRestantes, long segundosBloqueado) {
@@ -84,9 +84,8 @@ public class PerfilRepository {
     }
 
     /**
-     * Verifica o PIN. Depois de MAX_TENTATIVAS erros seguidos bloqueia durante BLOQUEIO_MS.
-     * O hash demora de propósito, por isso não pode ser chamado na thread principal.
-     */
+     * Verifica o PIN, depois de MAX_TENTATIVAS erros seguidos bloqueia durante BLOQUEIO_MS.
+     * O hash demora de propósito, por isso não pode ser chamado na thread principal*/
     public ResultadoPin verificarPin(String pin, long agora) {
         long bloqueadoAte = preferencias.getLong(CHAVE_BLOQUEADO_ATE, 0);
         if (agora < bloqueadoAte) {
@@ -109,12 +108,12 @@ public class PerfilRepository {
         return new ResultadoPin(false, MAX_TENTATIVAS - falhadas, 0);
     }
 
-    /** A impressão digital também conta como entrada bem-sucedida. */
+    /** impressão digital */
     public void registarSucesso() {
         preferencias.edit().putInt(CHAVE_TENTATIVAS, 0).putLong(CHAVE_BLOQUEADO_ATE, 0).apply();
     }
 
-    /** Apaga o perfil (usado em "Apagar todos os dados"). */
+    /** Apaga o perfil */
     public void apagar() {
         preferencias.edit().clear().apply();
     }

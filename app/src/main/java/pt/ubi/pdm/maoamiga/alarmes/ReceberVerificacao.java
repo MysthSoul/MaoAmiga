@@ -9,9 +9,8 @@ import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 import pt.ubi.pdm.maoamiga.remoto.SincronizacaoPaciente;
 
 /**
- * 30 minutos depois do lembrete: se a pessoa ainda não carregou em "Feito", avisa os cuidadores.
- * Adiar não conta como resposta.
- */
+ * 30 minutos depois do lembrete se a pessoa ainda não carregou em "Feito" avisa os cuidadores
+ * Adiar não conta como resposta*/
 public class ReceberVerificacao extends BroadcastReceiver {
 
     @Override

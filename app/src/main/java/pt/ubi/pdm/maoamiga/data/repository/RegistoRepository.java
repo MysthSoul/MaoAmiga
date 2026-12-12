@@ -40,14 +40,12 @@ public class RegistoRepository {
         return db.registoDao().obterHistorico(LIMITE_HISTORICO);
     }
 
-    /** Versão assíncrona, para chamar a partir da interface. */
+    /** Chamar apartir da interface */
     public void responder(long lembreteId, long previsto, int estado) {
         BaseDados.EXECUTOR.execute(() -> responderSync(lembreteId, previsto, estado));
     }
 
-    /**
-     * Guarda a resposta. "Feito" desliga os lembretes que não se repetem e "Adiar" volta a avisar
-     * daqui a uns minutos.
+    /** Feito desliga os lembretes que não se repetem e Adiar volta a avisa daqui a uns minutos.
      */
     @WorkerThread
     public void responderSync(long lembreteId, long previsto, int estado) {
@@ -57,7 +55,7 @@ public class RegistoRepository {
             return;
         }
         if (estado == Registo.ESTADO_FEITO) {
-            // Para não contar a mesma ocorrência duas vezes (ex.: na notificação e no ecrã Hoje)
+            // para não contar a mesma ocorrência duas vezes
             if (db.registoDao().contarFeitosSync(lembreteId, previsto) > 0) {
                 return;
             }
@@ -81,7 +79,7 @@ public class RegistoRepository {
         SincronizacaoPaciente.enviarRegisto(context, registo, lembrete);
     }
 
-    /** Os lembretes de uma só vez desligam-se depois de feitos; os "sempre que lá passar" continuam. */
+    /** Os lembretes de uma só vez deligam se, os "sempre que lá passar" continuam */
     private static boolean concluiDepoisDeFeito(Lembrete lembrete) {
         return lembrete.repeticao == Lembrete.REPETE_NUNCA;
     }

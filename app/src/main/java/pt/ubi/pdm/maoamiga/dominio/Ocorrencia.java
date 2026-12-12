@@ -2,10 +2,7 @@ package pt.ubi.pdm.maoamiga.dominio;
 
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 
-/**
- * Uma vez concreta em que um lembrete toca (ex.: "Tomar Brufen" hoje às 14:00).
- * Nos lembretes por local o instante é 0.
- */
+
 public class Ocorrencia {
 
     public final Lembrete lembrete;
@@ -22,7 +19,7 @@ public class Ocorrencia {
         return lembrete.porLocal();
     }
 
-    /** Já passou da hora e ainda não foi feita. */
+    /** Já passou da hora e ainda não foi feita.*/
     public boolean emAtraso(long agora) {
         return !feita && !porLocal() && instante <= agora;
     }

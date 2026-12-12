@@ -35,7 +35,6 @@ public interface LugarDao {
     @Query("SELECT * FROM lugares")
     List<Lugar> obterTodosSync();
 
-    /** Quantos outros lugares (sem contar com idIgnorar) já têm este nome. */
     @Query("SELECT COUNT(*) FROM lugares WHERE nome = :nome COLLATE NOCASE AND id != :idIgnorar")
     int contarComNomeSync(String nome, long idIgnorar);
 

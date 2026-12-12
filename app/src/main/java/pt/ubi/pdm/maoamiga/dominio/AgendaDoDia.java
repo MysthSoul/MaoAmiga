@@ -11,9 +11,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * O que há para fazer num dia: as ocorrências por hora, os lembretes por local e o progresso.
- * É o que aparece no ecrã Hoje.
- */
+ * O que há para fazer num dia: as ocorrencias por hora, os lembretes por local e o progresso*/
 public class AgendaDoDia {
 
     private final List<Ocorrencia> porHora;
@@ -26,11 +24,6 @@ public class AgendaDoDia {
         this.feitas = feitas;
     }
 
-    /**
-     * @param lembretes todos os lembretes (os inativos só contam se tiverem sido feitos neste dia,
-     *                  como um lembrete "uma vez" que fica inativo depois de feito)
-     * @param registos  registos com dataHoraPrevista dentro do dia
-     */
     public static AgendaDoDia calcular(List<Lembrete> lembretes, List<Registo> registos,
                                        long inicioDia, long fimDia) {
         Set<String> feitosNoDia = new HashSet<>();
@@ -79,7 +72,7 @@ public class AgendaDoDia {
         return porHora.size() - feitas;
     }
 
-    /** A ocorrência por hora que deve aparecer em destaque: a mais antiga ainda por fazer. */
+    /** A ocorrência mais antiga ainda por fazer em destaque */
     public Ocorrencia getDestaque() {
         for (Ocorrencia ocorrencia : porHora) {
             if (!ocorrencia.feita) {
@@ -89,7 +82,7 @@ public class AgendaDoDia {
         return null;
     }
 
-    /** O resto do dia: as ocorrências por fazer depois do destaque e os lembretes por local. */
+    /** as ocorrências por fazer depois do destaque e os lembretes por local */
     public List<Ocorrencia> getMaisTarde() {
         List<Ocorrencia> resultado = new ArrayList<>();
         Ocorrencia destaque = getDestaque();
@@ -102,7 +95,7 @@ public class AgendaDoDia {
         return resultado;
     }
 
-    /** Todas as ocorrências do dia, feitas ou não, seguidas dos lembretes por local (ecrã do cuidador). */
+    /** Todas as ocorrências do dia feitas ou não, seguidas dos lembretes por local (ecrã do cuidador) */
     public List<Ocorrencia> getTodas() {
         List<Ocorrencia> resultado = new ArrayList<>(porHora);
         resultado.addAll(porLocal);
@@ -123,7 +116,7 @@ public class AgendaDoDia {
         return calendario.getTimeInMillis();
     }
 
-    /** Início do dia seguinte (o dia tem 23 ou 25 horas quando muda a hora). */
+    /** Início do dia seguint */
     public static long fimDoDia(long instante) {
         Calendar calendario = Calendar.getInstance();
         calendario.setTimeInMillis(inicioDoDia(instante));

@@ -24,7 +24,7 @@ public class Registo {
 
     public long lembreteId;
 
-    /** Quando o lembrete devia ter sido cumprido. Identifica a ocorrência. */
+
     public long dataHoraPrevista;
 
     public int estado;

@@ -12,9 +12,7 @@ import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 import java.util.List;
 
 /**
- * Consultas da tabela de lembretes.
- * Os métodos acabados em "Sync" têm de correr fora da thread principal.
- */
+ * Consultas da tabela de lembretes*/
 @Dao
 public interface LembreteDao {
 

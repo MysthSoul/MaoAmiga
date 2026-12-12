@@ -15,16 +15,13 @@ public final class CalculadoraOcorrencias {
     private static final long MS_POR_HORA = 60L * 60 * 1000;
     private static final long MS_POR_DIA = 24 * MS_POR_HORA;
 
-    /** Limite de segurança para o ciclo (no máximo há 24 ocorrências por dia). */
+    /** Limite de segurança para o ciclo (no máximo há 24 ocorrências por dia) */
     private static final int MAX_OCORRENCIAS = 100;
 
     private CalculadoraOcorrencias() {
     }
 
-    /**
-     * @return o instante (ms) da primeira ocorrência estritamente depois de "depoisDe",
-     * ou -1 se o lembrete já não volta a tocar.
-     */
+
     public static long proxima(Lembrete lembrete, long depoisDe) {
         long inicio = lembrete.dataHoraInicio;
         if (inicio > depoisDe) {
@@ -48,7 +45,7 @@ public final class CalculadoraOcorrencias {
         }
     }
 
-    /** Todas as ocorrências no intervalo [inicio, fim), por ordem. */
+    /** Todas as ocorrências no intervalo por ordem. */
     public static List<Long> entre(Lembrete lembrete, long inicio, long fim) {
         List<Long> ocorrencias = new ArrayList<>();
         long atual = proxima(lembrete, inicio - 1);
@@ -60,13 +57,12 @@ public final class CalculadoraOcorrencias {
     }
 
     /**
-     * Avança por dias de calendário em vez de blocos de 24 h, para manter a hora quando muda a hora.
-     * Calculamos sempre a partir do início (início + n dias) e não da ocorrência anterior: assim,
-     * se um dia calhar numa hora que não existe (ex.: 01:30 na mudança para a hora de verão),
-     * os dias seguintes não ficam desacertados.
+     * Avança por dias de calendário em vez de blocos de 24 h, para manter a hora quando muda a hora
+     * Calculamos sempre a partir do início (início + n dias) e não da ocorrência anterior assim,
+     * se um dia calhar numa hora que não existe os dias seguintes não ficam com hora errada
      */
     private static long proximaPorDias(long inicio, long depoisDe, int dias) {
-        // Salta logo para perto do resultado (menos um período, por causa da mudança de hora)
+        // Salta logo para perto do resultado ( por causa da mudança de hora)
         long periodosPassados = (depoisDe - inicio) / (dias * MS_POR_DIA);
         long periodo = Math.max(0, periodosPassados - 1);
         long candidato = somarDias(inicio, periodo * dias);

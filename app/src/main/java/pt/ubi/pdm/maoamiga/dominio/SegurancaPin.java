@@ -38,7 +38,7 @@ public final class SegurancaPin {
         }
     }
 
-    /** Compara em tempo constante para não dar pistas pelo tempo de resposta. */
+    /** Compara em tempo constante para nao dar pistas pelo tempo de resposta */
     public static boolean verificar(String pin, String salt, String hashGuardado) {
         if (pin == null || salt == null || hashGuardado == null) {
             return false;

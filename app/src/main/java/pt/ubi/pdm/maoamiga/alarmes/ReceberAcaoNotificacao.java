@@ -9,9 +9,7 @@ import pt.ubi.pdm.maoamiga.data.BaseDados;
 import pt.ubi.pdm.maoamiga.data.entity.Registo;
 import pt.ubi.pdm.maoamiga.data.repository.RegistoRepository;
 
-/**
- * Trata os botões "Já tomei" e "Adiar" da notificação.
- */
+/** Trata dos botões "Já tomei" e "Adiar" da notificação*/
 public class ReceberAcaoNotificacao extends BroadcastReceiver {
 
     public static final String ACAO_FEITO = "pt.ubi.pdm.maoamiga.ACAO_FEITO";

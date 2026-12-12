@@ -15,8 +15,7 @@ import pt.ubi.pdm.maoamiga.remoto.SincronizacaoPaciente;
 import java.util.List;
 
 /**
- * Acesso aos lembretes. Ao guardar, atualiza também os avisos e, se houver cuidador,
- * envia-lhe a alteração.
+ * Acesso aos lembretes. Ao guardar, atualiza também os avisos e se houver cuidador envia-lhe a alteração
  */
 public class LembreteRepository {
 

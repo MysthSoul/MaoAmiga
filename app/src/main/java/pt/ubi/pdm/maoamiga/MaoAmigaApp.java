@@ -6,7 +6,7 @@ import pt.ubi.pdm.maoamiga.alarmes.Notificacoes;
 import pt.ubi.pdm.maoamiga.ui.comum.Mapa;
 import pt.ubi.pdm.maoamiga.util.Tema;
 
-/** Inicializações feitas uma vez quando a app arranca. */
+/** Inicializacoes feitas uma vez quando a app arrancaa */
 public class MaoAmigaApp extends Application {
 
     @Override
