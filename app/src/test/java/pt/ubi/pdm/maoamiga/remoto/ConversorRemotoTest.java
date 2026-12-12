@@ -2,10 +2,12 @@ package pt.ubi.pdm.maoamiga.remoto;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
+import pt.ubi.pdm.maoamiga.data.entity.Lugar;
 import pt.ubi.pdm.maoamiga.data.entity.Registo;
 
 import org.junit.Test;
@@ -78,5 +80,41 @@ public class ConversorRemotoTest {
         assertEquals(9, copia.lembreteId);
         assertEquals(1000, copia.dataHoraPrevista);
         assertEquals(Registo.ESTADO_ADIADO, copia.estado);
+    }
+
+    @Test
+    public void lugar_vaiCopiadoNoLembreteEVolta() {
+        Lugar farmacia = new Lugar();
+        farmacia.nome = "Farmácia";
+        farmacia.latitude = 40.2801;
+        farmacia.longitude = -7.5043;
+        farmacia.raioMetros = 200;
+        Lembrete lembrete = exemplo();
+        lembrete.tipoGatilho = Lembrete.GATILHO_LOCAL;
+
+        Lugar copia = ConversorRemoto.lerLugar(
+                ConversorRemoto.lembreteParaMapa(lembrete, farmacia, ConversorRemoto.AUTOR_CUIDADOR));
+
+        assertNotNull(copia);
+        assertEquals("Farmácia", copia.nome);
+        assertEquals(200, copia.raioMetros);
+        assertTrue(ConversorRemoto.mesmoLugar(farmacia, copia));
+        assertNull(ConversorRemoto.lerLugar(ConversorRemoto.lembreteParaMapa(exemplo(), null,
+                ConversorRemoto.AUTOR_PACIENTE)));
+    }
+
+    @Test
+    public void mesmoLugar_exigeMesmoNomeEPontoPerto() {
+        Lugar a = new Lugar();
+        a.nome = "Casa";
+        a.latitude = 40.0;
+        a.longitude = -7.0;
+        Lugar b = new Lugar();
+        b.nome = "casa";
+        b.latitude = 40.00005;
+        b.longitude = -7.0;
+        assertTrue(ConversorRemoto.mesmoLugar(a, b));
+        b.latitude = 40.01;
+        assertFalse(ConversorRemoto.mesmoLugar(a, b));
     }
 }

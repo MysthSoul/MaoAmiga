@@ -26,7 +26,7 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Lado do paciente: ligar e desligar cuidadores.
- *
+ * <p>
  * O paciente não cria conta com email: na primeira ligação a app entra no Firebase com uma conta
  * anónima, que fica guardada no telemóvel. A ligação é feita com um código de 6 algarismos
  * (também mostrado em QR) que dura 10 minutos; o cuidador escreve-o e o paciente tem de aceitar.

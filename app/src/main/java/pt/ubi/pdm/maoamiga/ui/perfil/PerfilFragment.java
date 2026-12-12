@@ -1,18 +1,13 @@
 package pt.ubi.pdm.maoamiga.ui.perfil;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.TextView;
 
-import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -20,17 +15,15 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import pt.ubi.pdm.maoamiga.BuildConfig;
 import pt.ubi.pdm.maoamiga.R;
-import pt.ubi.pdm.maoamiga.alarmes.GestorAlarmes;
-import pt.ubi.pdm.maoamiga.alarmes.Notificacoes;
 import pt.ubi.pdm.maoamiga.databinding.DialogoNomeBinding;
 import pt.ubi.pdm.maoamiga.databinding.FragmentPerfilBinding;
-import pt.ubi.pdm.maoamiga.localizacao.PermissoesLocalizacao;
 import pt.ubi.pdm.maoamiga.remoto.LigacaoPaciente;
 import pt.ubi.pdm.maoamiga.ui.comum.Biometria;
-import pt.ubi.pdm.maoamiga.ui.comum.PedidoLocalizacao;
 import pt.ubi.pdm.maoamiga.ui.comum.PessoaAdapter;
+import pt.ubi.pdm.maoamiga.ui.cuidador.ContaCuidadorActivity;
 import pt.ubi.pdm.maoamiga.ui.entrada.CriarPerfilActivity;
 import pt.ubi.pdm.maoamiga.ui.entrada.EntrarActivity;
+import pt.ubi.pdm.maoamiga.util.Tema;
 import pt.ubi.pdm.maoamiga.util.UtilInterface;
 import pt.ubi.pdm.maoamiga.util.Validacao;
 
@@ -40,14 +33,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Perfil: alterar nome e PIN, impressão digital, cuidadores, histórico, estado das autorizações,
- * terminar sessão e apagar todos os dados.
+ * Perfil: alterar nome e PIN, impressão digital, cuidadores, histórico, aparência (clara/escura),
+ * terminar sessão, mudar para o modo cuidador e apagar todos os dados.
+ * As autorizações (notificações, alarmes, localização) são pedidas onde fazem falta, não aqui.
  */
 public class PerfilFragment extends Fragment {
 
     private FragmentPerfilBinding binding;
     private PerfilViewModel viewModel;
-    private final PedidoLocalizacao pedidoLocalizacao = new PedidoLocalizacao(this, this::mostrarAutorizacoes);
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
@@ -71,8 +64,9 @@ public class PerfilFragment extends Fragment {
                 startActivity(CriarPerfilActivity.criarIntentAlterarPin(requireContext(), false)));
         binding.botaoHistorico.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), HistoricoActivity.class)));
-        binding.botaoAutorizarLocalizacao.setOnClickListener(v -> pedidoLocalizacao.pedir(requireContext(), true));
-        binding.botaoDefinicoes.setOnClickListener(v -> abrirDefinicoesDaApp());
+        binding.botaoAparencia.setText(getString(R.string.aparencia_atual, getString(Tema.nome(Tema.obter(requireContext())))));
+        binding.botaoAparencia.setOnClickListener(v -> Tema.escolher(requireContext()));
+        binding.botaoMudarParaCuidador.setOnClickListener(v -> confirmarMudarParaCuidador());
         binding.botaoTerminarSessao.setOnClickListener(v -> terminarSessao());
         binding.botaoApagarDados.setOnClickListener(v -> confirmarApagarTudo());
 
@@ -110,37 +104,8 @@ public class PerfilFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        // As autorizações podem ter mudado nas definições do telemóvel
-        mostrarAutorizacoes();
         // Depois de ligar o primeiro cuidador já há conta: começa a ouvir a lista
         viewModel.ouvirCuidadores();
-    }
-
-    private void mostrarAutorizacoes() {
-        if (binding == null) {
-            return;
-        }
-        boolean notificacoes = Notificacoes.podeNotificar(requireContext());
-        boolean alarmes = GestorAlarmes.podeAgendarExatos(requireContext());
-        boolean localizacao = PermissoesLocalizacao.temTodas(requireContext());
-        mostrarEstado(binding.textoEstadoNotificacoes, notificacoes,
-                R.string.estado_notificacoes_sim, R.string.estado_notificacoes_nao);
-        mostrarEstado(binding.textoEstadoAlarmes, alarmes,
-                R.string.estado_alarmes_sim, R.string.estado_alarmes_nao);
-        mostrarEstado(binding.textoEstadoLocalizacao, localizacao,
-                R.string.estado_localizacao_sim, R.string.estado_localizacao_nao);
-        binding.botaoAutorizarLocalizacao.setVisibility(localizacao ? View.GONE : View.VISIBLE);
-    }
-
-    private void mostrarEstado(TextView vista, boolean ok, @StringRes int textoSim, @StringRes int textoNao) {
-        vista.setText(ok ? textoSim : textoNao);
-        @DrawableRes int icone = ok ? R.drawable.ic_estado_ok : R.drawable.ic_estado_falta;
-        vista.setCompoundDrawablesRelativeWithIntrinsicBounds(icone, 0, 0, 0);
-    }
-
-    private void abrirDefinicoesDaApp() {
-        startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                Uri.fromParts("package", requireContext().getPackageName(), null)));
     }
 
     private void alterarNome() {
@@ -168,6 +133,18 @@ public class PerfilFragment extends Fragment {
         viewModel.terminarSessao();
         startActivity(new Intent(requireContext(), EntrarActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+    }
+
+    /** Para quem escolheu «É para mim» por engano: apaga os dados do paciente e passa à conta de cuidador. */
+    private void confirmarMudarParaCuidador() {
+        UtilInterface.confirmar(requireContext(), R.string.mudar_para_cuidador_titulo,
+                getString(R.string.mudar_para_cuidador_mensagem), R.string.mudar_para_cuidador,
+                () -> viewModel.apagarTudo(() -> {
+                    if (getActivity() != null) {
+                        startActivity(new Intent(getActivity(), ContaCuidadorActivity.class)
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+                    }
+                }));
     }
 
     private void confirmarApagarTudo() {

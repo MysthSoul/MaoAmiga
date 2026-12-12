@@ -12,11 +12,11 @@ import pt.ubi.pdm.maoamiga.ui.PrincipalActivity;
 
 /**
  * Agenda e cancela os alarmes dos lembretes por hora no AlarmManager.
- *
+ * <p>
  * Os lembretes em modo "Alarme com som" usam setAlarmClock(): o Android trata-os como o
  * despertador do telemóvel (ícone do relógio, toca em modo de poupança de energia e aparece
  * como "próximo alarme"). Os de "Notificação" usam um alarme exato normal.
- *
+ * <p>
  * Cada lembrete tem dois PendingIntent possíveis, o normal e o adiado, para que
  * "Adiar" não apague a repetição seguinte.
  */

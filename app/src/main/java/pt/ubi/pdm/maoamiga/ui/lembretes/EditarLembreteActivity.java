@@ -17,6 +17,8 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -47,7 +49,8 @@ import java.util.List;
  * Criar (id = 0) ou editar um lembrete, num assistente de 3 passos (como nos wireframes):
  * 1. O quê (título, nota, categoria) → 2. Quando (hora ou local) → 3. Confirmar (resumo e como avisar).
  * Cada passo só avança se estiver válido; "voltar" recua um passo em vez de sair.
- * Também é usado pelo cuidador para os lembretes do paciente (criarIntentCuidador).
+ * Também é usado pelo cuidador para os lembretes do paciente (criarIntentCuidador); aí os lugares
+ * são os que o paciente já usa ou um novo marcado no mapa.
  */
 public class EditarLembreteActivity extends AppCompatActivity {
 
@@ -84,6 +87,13 @@ public class EditarLembreteActivity extends AppCompatActivity {
     private MaterialCardView[] cartoesCategoria;
     private ArrayAdapter<String> adapterLugares;
     private final List<Lugar> lugares = new ArrayList<>();
+    /** Cuidador: o lugar marcado no mapa volta para aqui e fica escolhido. */
+    private final ActivityResultLauncher<Intent> escolherLugarNoMapa = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), resultado -> {
+                if (resultado.getResultCode() == RESULT_OK && resultado.getData() != null) {
+                    viewModel.escolherLugarNovo(EditarLugarActivity.lerResultado(resultado.getData()));
+                }
+            });
     private final PedidoLocalizacao pedidoLocalizacao = new PedidoLocalizacao(this, this::atualizarAvisoLocalizacao);
 
     /** Enquanto não se está no primeiro passo, "voltar" recua um passo. */
@@ -122,8 +132,9 @@ public class EditarLembreteActivity extends AppCompatActivity {
         String pacienteId = getIntent().getStringExtra(EXTRA_PACIENTE_ID);
         if (pacienteId != null) {
             viewModel.configurarCuidador(pacienteId);
-            // O cuidador só cria lembretes por hora: os lugares estão no telemóvel do paciente
-            binding.botaoPorLocal.setVisibility(View.GONE);
+            // O cuidador escolhe entre os lugares que o paciente já usa ou marca um novo no mapa
+            binding.textoSemLugares.setText(R.string.sem_lugares_paciente);
+            binding.botaoNovoLugar.setText(R.string.escolher_no_mapa);
         }
         configurarEventos();
         viewModel.getLugares().observe(this, this::atualizarLugares);
@@ -158,7 +169,7 @@ public class EditarLembreteActivity extends AppCompatActivity {
     private void carregarLembrete() {
         LiveData<Lembrete> dados = viewModel.isModoCuidador()
                 ? viewModel.carregarDoPaciente(idRemoto) : viewModel.carregar(idLembrete);
-        dados.observe(this, new Observer<Lembrete>() {
+        dados.observe(this, new Observer<>() {
             @Override
             public void onChanged(Lembrete lembrete) {
                 dados.removeObserver(this);
@@ -209,7 +220,13 @@ public class EditarLembreteActivity extends AppCompatActivity {
 
         binding.botaoData.setOnClickListener(v -> escolherData());
         binding.botaoHora.setOnClickListener(v -> escolherHora());
-        binding.botaoNovoLugar.setOnClickListener(v -> startActivity(EditarLugarActivity.criarIntent(this, 0)));
+        binding.botaoNovoLugar.setOnClickListener(v -> {
+            if (viewModel.isModoCuidador()) {
+                escolherLugarNoMapa.launch(EditarLugarActivity.criarIntentEscolher(this));
+            } else {
+                startActivity(EditarLugarActivity.criarIntent(this, 0));
+            }
+        });
         binding.botaoAutorizarLocalizacao.setOnClickListener(v -> pedidoLocalizacao.pedir(this, true));
         binding.botaoAlterarOQue.setOnClickListener(v -> mostrarPasso(PASSO_O_QUE));
         binding.botaoAlterarQuando.setOnClickListener(v -> mostrarPasso(PASSO_QUANDO));
@@ -441,7 +458,8 @@ public class EditarLembreteActivity extends AppCompatActivity {
     }
 
     private void atualizarAvisoLocalizacao() {
-        boolean falta = porLocal() && !PermissoesLocalizacao.temTodas(this);
+        // No cuidador não interessa: a localização usada é a do telemóvel do paciente
+        boolean falta = porLocal() && !viewModel.isModoCuidador() && !PermissoesLocalizacao.temTodas(this);
         binding.cartaoAvisoLocalizacao.setVisibility(falta ? View.VISIBLE : View.GONE);
     }
 
@@ -499,7 +517,8 @@ public class EditarLembreteActivity extends AppCompatActivity {
         }
         Lembrete lembrete = lerFormulario();
         binding.botaoContinuar.setEnabled(false);
-        boolean semLocalizacao = lembrete.porLocal() && !PermissoesLocalizacao.temTodas(this);
+        boolean semLocalizacao = lembrete.porLocal() && !viewModel.isModoCuidador()
+                && !PermissoesLocalizacao.temTodas(this);
         viewModel.guardar(lembrete, () -> {
             Toast.makeText(this, semLocalizacao ? R.string.lembrete_guardado_sem_localizacao
                     : R.string.lembrete_guardado, Toast.LENGTH_LONG).show();

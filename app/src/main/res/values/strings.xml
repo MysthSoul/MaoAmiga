@@ -230,16 +230,7 @@
     <string name="perfil_local">Perfil guardado neste telemóvel</string>
     <string name="secao_conta">Conta e segurança</string>
     <string name="secao_atividade">Atividade</string>
-    <string name="secao_autorizacoes">Autorizações</string>
     <string name="alterar_nome">Alterar nome</string>
-    <string name="estado_notificacoes_sim">Notificações autorizadas</string>
-    <string name="estado_notificacoes_nao">Notificações bloqueadas: os lembretes não aparecem</string>
-    <string name="estado_alarmes_sim">Alarmes à hora exata autorizados</string>
-    <string name="estado_alarmes_nao">Alarmes exatos não autorizados: podem tocar com atraso</string>
-    <string name="estado_localizacao_sim">Localização autorizada (sempre)</string>
-    <string name="estado_localizacao_nao">Localização em falta: os lembretes por local não avisam</string>
-    <string name="autorizar_localizacao">Autorizar localização</string>
-    <string name="abrir_definicoes_app">Abrir as definições da app</string>
     <string name="terminar_sessao">Terminar sessão</string>
     <string name="apagar_todos_dados">Apagar todos os dados</string>
     <string name="versao_app">Mão Amiga · versão %1$s</string>
@@ -308,7 +299,7 @@
     <string name="descricao_remover_pessoa">Remover %1$s</string>
     <string name="deixar_de_acompanhar">Deixar de acompanhar</string>
     <string name="deixar_de_acompanhar_mensagem">Deixas de ver os lembretes de %1$s e de receber alertas. Para voltar, é preciso um código novo.</string>
-    <string name="terminar_sessao_cuidador_mensagem">Deixas de receber alertas neste telemóvel até voltares a entrar.</string>
+    <string name="terminar_sessao_cuidador_mensagem">Deixas de receber alertas neste telemóvel até voltares a entrar. Depois podes escolher outra vez para quem é a app.</string>
     <string name="aviso_cuidador_sem_notificacoes">Sem notificações não vais saber quando alguém fica sem responder a um lembrete.</string>
 
     <!-- Ligação paciente – cuidador -->
@@ -361,7 +352,6 @@
     <string name="estado_feito">Feito</string>
     <string name="estado_por_fazer">Por fazer</string>
     <string name="estado_sem_resposta">Sem resposta</string>
-    <string name="lembrete_local_so_no_paciente">Os lembretes por local só se alteram no telemóvel da pessoa, porque dependem dos lugares dela. Aqui podes pausá-los ou eliminá-los.</string>
     <string name="eliminar_lembrete_paciente_mensagem">«%1$s» deixa de avisar no telemóvel de %2$s.</string>
 
     <!-- Notificações do cuidador -->
@@ -369,4 +359,20 @@
     <string name="canal_cuidador_descricao">Avisa quando alguém fica sem responder a um lembrete.</string>
     <string name="alerta_cuidador_titulo">Lembrete sem resposta</string>
     <string name="alerta_cuidador_texto">%1$s não respondeu a «%2$s» (%3$s).</string>
+
+    <!-- Aparência e mudar de modo -->
+    <string name="aparencia">Aparência</string>
+    <string name="aparencia_atual">Aparência: %1$s</string>
+    <string name="tema_sistema">Igual ao sistema</string>
+    <string name="tema_claro">Claro</string>
+    <string name="tema_escuro">Escuro</string>
+    <string name="mudar_para_cuidador">Mudar para modo cuidador</string>
+    <string name="mudar_para_cuidador_titulo">Mudar para modo cuidador?</string>
+    <string name="mudar_para_cuidador_mensagem">Este telemóvel passa a servir para acompanhar outra pessoa. Os teus lembretes, lugares e histórico são apagados e os teus cuidadores deixam de te acompanhar. Não é possível desfazer.</string>
+
+    <!-- Cuidador: lugares no mapa -->
+    <string name="titulo_escolher_lugar">Escolher lugar</string>
+    <string name="usar_este_lugar">Usar este lugar</string>
+    <string name="sem_lugares_paciente">Esta pessoa ainda não tem lugares. Marca um no mapa.</string>
+    <string name="escolher_no_mapa">Escolher no mapa</string>
 </resources>

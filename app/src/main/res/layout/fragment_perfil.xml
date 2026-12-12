@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Perfil: dados da pessoa, segurança, histórico, autorizações e apagar dados -->
+<!-- Perfil: dados da pessoa, segurança, cuidadores, histórico, aparência, mudar de modo e apagar dados -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -190,13 +190,13 @@
                     app:icon="@drawable/ic_historico" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Autorizações -->
+            <!-- Aparência: igual ao sistema, clara ou escura -->
             <TextView
                 style="@style/Texto.Secao"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espaco_grande"
-                android:text="@string/secao_autorizacoes" />
+                android:text="@string/aparencia" />
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Cartao"
@@ -204,58 +204,12 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espaco_pequeno">
 
-                <LinearLayout
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/botao_aparencia"
+                    style="@style/Botao.Opcao"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="@dimen/espaco_medio">
-
-                    <TextView
-                        android:id="@+id/texto_estado_notificacoes"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="12dp"
-                        android:minHeight="40dp"
-                        android:gravity="center_vertical"
-                        android:textColor="@color/texto"
-                        android:textSize="16sp" />
-
-                    <TextView
-                        android:id="@+id/texto_estado_alarmes"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="12dp"
-                        android:minHeight="40dp"
-                        android:gravity="center_vertical"
-                        android:textColor="@color/texto"
-                        android:textSize="16sp" />
-
-                    <TextView
-                        android:id="@+id/texto_estado_localizacao"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:drawablePadding="12dp"
-                        android:minHeight="40dp"
-                        android:gravity="center_vertical"
-                        android:textColor="@color/texto"
-                        android:textSize="16sp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/botao_autorizar_localizacao"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="@dimen/espaco_pequeno"
-                        android:text="@string/autorizar_localizacao" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/botao_definicoes"
-                        style="@style/Widget.Material3.Button.TextButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:minHeight="@dimen/area_toque_minima"
-                        android:text="@string/abrir_definicoes_app" />
-                </LinearLayout>
+                    app:icon="@drawable/ic_aparencia" />
             </com.google.android.material.card.MaterialCardView>
 
             <!-- Sessão e dados -->
@@ -277,6 +231,14 @@
                         android:layout_height="wrap_content"
                         android:text="@string/terminar_sessao"
                         app:icon="@drawable/ic_sair" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/botao_mudar_para_cuidador"
+                        style="@style/Botao.Opcao"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/mudar_para_cuidador"
+                        app:icon="@drawable/ic_escudo" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/botao_apagar_dados"

@@ -8,6 +8,7 @@ import androidx.annotation.WorkerThread;
 import pt.ubi.pdm.maoamiga.alarmes.Agendador;
 import pt.ubi.pdm.maoamiga.data.BaseDados;
 import pt.ubi.pdm.maoamiga.data.dao.LembreteDao;
+import pt.ubi.pdm.maoamiga.data.dao.LugarDao;
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 import pt.ubi.pdm.maoamiga.data.entity.Lugar;
 import pt.ubi.pdm.maoamiga.data.entity.Registo;
@@ -24,10 +25,11 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Lado do paciente: mantém a cópia dos dados no Firestore para os cuidadores.
- *
+ * <p>
  * A Room continua a ser a fonte de verdade no telemóvel do paciente (a app funciona sem rede).
- * Envia: lembretes, respostas e alertas. Recebe: os lembretes criados, alterados ou eliminados
- * pelo cuidador, que são aplicados à Room e voltam a agendar os avisos.
+ * Envia: lembretes (com o lugar, nos por local), respostas e alertas. Recebe: os lembretes criados,
+ * alterados ou eliminados pelo cuidador, que são aplicados à Room e voltam a agendar os avisos;
+ * um lugar escolhido pelo cuidador no mapa é criado nos lugares do paciente.
  * Sem cuidador ligado não faz nada. O Firestore guarda os envios feitos sem rede e manda-os
  * quando a ligação volta.
  */
@@ -61,7 +63,7 @@ public final class SincronizacaoPaciente {
             return;
         }
         CaminhosFirestore.lembretes(uid).document(lembrete.idRemoto)
-                .set(ConversorRemoto.lembreteParaMapa(lembrete, nomeDoLugar(context, lembrete),
+                .set(ConversorRemoto.lembreteParaMapa(lembrete, lugarDoLembrete(context, lembrete),
                         ConversorRemoto.AUTOR_PACIENTE))
                 .addOnFailureListener(e -> Log.w(TAG, "Lembrete não enviado", e));
     }
@@ -177,21 +179,27 @@ public final class SincronizacaoPaciente {
             }
 
             Lembrete remoto = ConversorRemoto.mapaParaLembrete(dados, documento.getId(), 0);
+            Lugar lugarRemoto = ConversorRemoto.lerLugar(dados);
             if (local == null) {
-                // O cuidador só cria lembretes por hora: os por local dependem dos lugares do paciente
                 if (remoto.porLocal()) {
-                    continue;
+                    if (lugarRemoto == null) {
+                        continue;
+                    }
+                    remoto.lugarId = lugarNaRoom(context, lugarRemoto);
                 }
                 remoto.id = dao.inserir(remoto);
                 Agendador.atualizar(context, remoto);
             } else if (remoto.atualizadoEm > local.atualizadoEm) {
-                Long lugarId = local.lugarId;
-                boolean eraPorLocal = local.porLocal();
+                Long lugarAnterior = local.lugarId;
                 ConversorRemoto.copiarParaLembrete(dados, documento.getId(), local);
-                if (eraPorLocal) {
-                    // Num lembrete por local o cuidador só pode pausar/retomar: o lugar mantém-se
-                    local.tipoGatilho = Lembrete.GATILHO_LOCAL;
-                    local.lugarId = lugarId;
+                if (local.porLocal()) {
+                    // O cuidador pode ter escolhido outro sítio no mapa; senão fica o lugar que já tinha
+                    local.lugarId = lugarRemoto != null ? Long.valueOf(lugarNaRoom(context, lugarRemoto)) : lugarAnterior;
+                    if (local.lugarId == null) {
+                        continue;
+                    }
+                } else {
+                    local.lugarId = null;
                 }
                 dao.atualizar(local);
                 Agendador.atualizar(context, local);
@@ -200,11 +208,30 @@ public final class SincronizacaoPaciente {
     }
 
     @WorkerThread
-    private static String nomeDoLugar(Context context, Lembrete lembrete) {
+    private static Lugar lugarDoLembrete(Context context, Lembrete lembrete) {
         if (lembrete.lugarId == null) {
             return null;
         }
-        Lugar lugar = BaseDados.obter(context).lugarDao().obterPorIdSync(lembrete.lugarId);
-        return lugar == null ? null : lugar.nome;
+        return BaseDados.obter(context).lugarDao().obterPorIdSync(lembrete.lugarId);
+    }
+
+    /**
+     * Devolve o id do lugar escolhido pelo cuidador, reutilizando um lugar igual que o paciente já
+     * tenha (mesmo nome e ponto) ou criando-o. Se o nome já existir noutro sítio, junta "(2)", "(3)"...
+     */
+    @WorkerThread
+    private static long lugarNaRoom(Context context, Lugar escolhido) {
+        LugarDao lugares = BaseDados.obter(context).lugarDao();
+        for (Lugar existente : lugares.obterTodosSync()) {
+            if (ConversorRemoto.mesmoLugar(existente, escolhido)) {
+                return existente.id;
+            }
+        }
+        String nomeBase = escolhido.nome;
+        for (int n = 2; lugares.contarComNomeSync(escolhido.nome, 0) > 0; n++) {
+            escolhido.nome = nomeBase + " (" + n + ")";
+        }
+        escolhido.criadoEm = System.currentTimeMillis();
+        return lugares.inserir(escolhido);
     }
 }

@@ -15,7 +15,6 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.ListenerRegistration;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -23,11 +22,10 @@ import java.util.Map;
 
 /**
  * O dia de um paciente visto pelo cuidador, em tempo real.
- *
+ * <p>
  * Os documentos do Firestore são convertidos para as mesmas classes da Room (Lembrete, Registo,
  * Lugar), para reutilizar a AgendaDoDia e os adapters do lado do paciente. Como estes objetos não
  * vêm da Room, recebem ids locais provisórios (1, 2, 3...) só para os ligar entre si.
- * Os lembretes por local são só de consulta: dependem dos lugares guardados no telemóvel do paciente.
  */
 public class PacienteViewModel extends ViewModel {
 
@@ -79,18 +77,16 @@ public class PacienteViewModel extends ViewModel {
                 idsLocais.put(documento.getId(), id);
             }
             Lembrete lembrete = ConversorRemoto.mapaParaLembrete(dados, documento.getId(), id);
-            String nomeLugar = ConversorRemoto.nomeLugar(dados);
-            if (lembrete.porLocal() && nomeLugar != null) {
-                // Um "lugar" por lembrete, só com o nome: é o que os adapters precisam para o mostrar
-                Lugar lugar = new Lugar();
+            Lugar lugar = lembrete.porLocal() ? ConversorRemoto.lerLugar(dados) : null;
+            if (lugar != null) {
+                // Um "lugar" por lembrete, com o mesmo id provisório: é o que os adapters usam para o nome
                 lugar.id = id;
-                lugar.nome = nomeLugar;
                 listaLugares.add(lugar);
                 lembrete.lugarId = id;
             }
             lista.add(lembrete);
         }
-        Collections.sort(lista, ORDEM);
+        lista.sort(ORDEM);
         lugares.setValue(listaLugares);
         lembretes.setValue(lista);
         calcularAgenda();

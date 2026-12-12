@@ -21,12 +21,9 @@ import pt.ubi.pdm.maoamiga.ui.lembretes.EditarLembreteActivity;
 import pt.ubi.pdm.maoamiga.ui.lembretes.LembreteAdapter;
 import pt.ubi.pdm.maoamiga.util.UtilInterface;
 
-import com.google.android.material.snackbar.Snackbar;
-
 /**
  * Cuidador: o dia de um paciente. Mostra os lembretes sem resposta, o que tinha para hoje
  * (feito ou não) e todos os lembretes, que o cuidador pode criar, alterar, pausar e eliminar.
- * Os lembretes por local só se consultam e pausam: os lugares estão no telemóvel do paciente.
  */
 public class PacienteActivity extends AppCompatActivity {
 
@@ -128,10 +125,6 @@ public class PacienteActivity extends AppCompatActivity {
     }
 
     private void abrir(Lembrete lembrete) {
-        if (lembrete.porLocal()) {
-            Snackbar.make(binding.getRoot(), R.string.lembrete_local_so_no_paciente, Snackbar.LENGTH_LONG).show();
-            return;
-        }
         startActivity(EditarLembreteActivity.criarIntentCuidador(this, pacienteId, lembrete.idRemoto));
     }
 

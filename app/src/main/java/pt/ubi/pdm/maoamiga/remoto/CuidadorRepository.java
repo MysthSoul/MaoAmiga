@@ -3,6 +3,7 @@ package pt.ubi.pdm.maoamiga.remoto;
 import android.util.Log;
 
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
+import pt.ubi.pdm.maoamiga.data.entity.Lugar;
 import pt.ubi.pdm.maoamiga.util.Resposta;
 
 import com.google.firebase.Timestamp;
@@ -20,7 +21,7 @@ import java.util.UUID;
 /**
  * Lado do cuidador: lê os pacientes que acompanha e altera os lembretes deles no Firestore.
  * As alterações chegam ao telemóvel do paciente pela SincronizacaoPaciente.
- *
+ * <p>
  * Os métodos "ouvir..." recebem dados em tempo real até a ListenerRegistration ser removida
  * (o ViewModel remove-as em onCleared).
  */
@@ -49,6 +50,17 @@ public class CuidadorRepository {
             this.id = id;
             this.titulo = titulo;
             this.previsto = previsto;
+        }
+    }
+
+    /** Um lembrete do paciente com o lugar copiado dentro dele (null nos lembretes por hora). */
+    public static final class LembreteRemoto {
+        public final Lembrete lembrete;
+        public final Lugar lugar;
+
+        LembreteRemoto(Lembrete lembrete, Lugar lugar) {
+            this.lembrete = lembrete;
+            this.lugar = lugar;
         }
     }
 
@@ -176,21 +188,53 @@ public class CuidadorRepository {
     // ---------- Alterar lembretes do paciente ----------
 
     /** Lê um lembrete do paciente para editar. O callback recebe null se já não existir ou sem rede. */
-    public void obterLembrete(String pacienteId, String idRemoto, Resposta<Lembrete> resposta) {
+    public void obterLembrete(String pacienteId, String idRemoto, Resposta<LembreteRemoto> resposta) {
         CaminhosFirestore.lembretes(pacienteId).document(idRemoto).get()
                 .addOnSuccessListener(documento -> {
                     Map<String, Object> dados = documento.getData();
                     resposta.receber(dados == null || ConversorRemoto.eliminado(dados) ? null
-                            : ConversorRemoto.mapaParaLembrete(dados, idRemoto, 0));
+                            : new LembreteRemoto(ConversorRemoto.mapaParaLembrete(dados, idRemoto, 0),
+                                    ConversorRemoto.lerLugar(dados)));
                 })
                 .addOnFailureListener(e -> resposta.receber(null));
     }
 
     /**
-     * Cria (idRemoto == null) ou altera um lembrete por hora do paciente.
+     * Os lugares que o paciente já usa (copiados nos lembretes por local), sem repetidos, para o
+     * cuidador os poder escolher sem os marcar outra vez no mapa. Sem rede, a lista vem vazia.
+     */
+    public void obterLugaresDoPaciente(String pacienteId, Resposta<List<Lugar>> resposta) {
+        CaminhosFirestore.lembretes(pacienteId).get()
+                .addOnSuccessListener(resultado -> {
+                    List<Lugar> lugares = new ArrayList<>();
+                    for (DocumentSnapshot documento : resultado.getDocuments()) {
+                        Map<String, Object> dados = documento.getData();
+                        Lugar lugar = dados == null || ConversorRemoto.eliminado(dados) ? null
+                                : ConversorRemoto.lerLugar(dados);
+                        if (lugar != null && !contem(lugares, lugar)) {
+                            lugares.add(lugar);
+                        }
+                    }
+                    resposta.receber(lugares);
+                })
+                .addOnFailureListener(e -> resposta.receber(new ArrayList<>()));
+    }
+
+    public static boolean contem(List<Lugar> lugares, Lugar procurado) {
+        for (Lugar lugar : lugares) {
+            if (ConversorRemoto.mesmoLugar(lugar, procurado)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Cria (idRemoto == null) ou altera um lembrete do paciente. Nos lembretes por local o lugar vai
+     * copiado no documento; o telemóvel do paciente cria-o nos seus lugares se ainda não existir.
      * Não espera pelo servidor: sem rede, o Firestore guarda a alteração e envia-a mais tarde.
      */
-    public void guardarLembrete(String pacienteId, Lembrete lembrete) {
+    public void guardarLembrete(String pacienteId, Lembrete lembrete, Lugar lugar) {
         long agora = System.currentTimeMillis();
         if (lembrete.idRemoto == null) {
             lembrete.idRemoto = UUID.randomUUID().toString();
@@ -199,7 +243,8 @@ public class CuidadorRepository {
         }
         lembrete.atualizadoEm = agora;
         CaminhosFirestore.lembretes(pacienteId).document(lembrete.idRemoto)
-                .set(ConversorRemoto.lembreteParaMapa(lembrete, null, ConversorRemoto.AUTOR_CUIDADOR))
+                .set(ConversorRemoto.lembreteParaMapa(lembrete, lembrete.porLocal() ? lugar : null,
+                        ConversorRemoto.AUTOR_CUIDADOR))
                 .addOnFailureListener(e -> Log.w(TAG, "Lembrete não guardado", e));
     }
 

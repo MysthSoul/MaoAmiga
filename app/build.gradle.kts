@@ -12,8 +12,8 @@ android {
         applicationId = "pt.ubi.pdm.maoamiga"
         minSdk = 29
         targetSdk = 35
-        versionCode = 3
-        versionName = "2.0"
+        versionCode = 4
+        versionName = "2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -66,7 +66,7 @@ dependencies {
     implementation("org.osmdroid:osmdroid-android:6.1.20")
 
     // Cuidador: contas (Auth) e dados partilhados (Firestore). O BoM escolhe versões compatíveis.
-    implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
 

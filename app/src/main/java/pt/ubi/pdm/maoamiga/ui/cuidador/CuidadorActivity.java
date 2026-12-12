@@ -24,6 +24,7 @@ import pt.ubi.pdm.maoamiga.remoto.CuidadorRepository;
 import pt.ubi.pdm.maoamiga.remoto.Trabalhos;
 import pt.ubi.pdm.maoamiga.ui.comum.PessoaAdapter;
 import pt.ubi.pdm.maoamiga.ui.entrada.EntrarActivity;
+import pt.ubi.pdm.maoamiga.util.Tema;
 import pt.ubi.pdm.maoamiga.util.UtilInterface;
 
 import com.google.android.material.snackbar.Snackbar;
@@ -119,6 +120,10 @@ public class CuidadorActivity extends AppCompatActivity {
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
         if (item.getItemId() == R.id.acao_terminar_sessao) {
             confirmarTerminarSessao();
+            return true;
+        }
+        if (item.getItemId() == R.id.acao_aparencia) {
+            Tema.escolher(this);
             return true;
         }
         return super.onOptionsItemSelected(item);

@@ -37,7 +37,8 @@ import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.overlay.MapEventsOverlay;
 
 /**
- * Criar (id = 0) ou editar um lugar. O sítio escolhe-se de três formas, sem nunca escrever
+ * Criar (id = 0) ou editar um lugar. No modo "escolher" (criarIntentEscolher) serve o cuidador:
+ * marca-se o sítio no mapa e o lugar é devolvido, sem ficar guardado neste telemóvel. O sítio escolhe-se de três formas, sem nunca escrever
  * coordenadas: procurar a rua (precisa de internet), tocar no mapa ou "Usar a minha localização
  * atual" (funciona sem internet). O mapa mostra o círculo da zona de aviso com o raio escolhido.
  */
@@ -50,9 +51,34 @@ public class EditarLugarActivity extends AppCompatActivity {
         return new Intent(context, EditarLugarActivity.class).putExtra(EXTRA_ID, id);
     }
 
+    // Modo "escolher" (usado pelo cuidador): não guarda na Room, devolve o lugar a quem abriu o ecrã
+    private static final String EXTRA_ESCOLHER = "pt.ubi.pdm.maoamiga.EXTRA_ESCOLHER_LUGAR";
+    private static final String RESULTADO_NOME = "nome";
+    private static final String RESULTADO_LATITUDE = "latitude";
+    private static final String RESULTADO_LONGITUDE = "longitude";
+    private static final String RESULTADO_RAIO = "raio";
+    private static final String RESULTADO_MORADA = "morada";
+
+    public static Intent criarIntentEscolher(Context context) {
+        return new Intent(context, EditarLugarActivity.class).putExtra(EXTRA_ESCOLHER, true);
+    }
+
+    /** Lê o lugar devolvido pelo modo "escolher" (ainda sem id, porque não está na Room). */
+    public static Lugar lerResultado(Intent dados) {
+        Lugar lugar = new Lugar();
+        String nome = dados.getStringExtra(RESULTADO_NOME);
+        lugar.nome = nome != null ? nome : "";
+        lugar.latitude = dados.getDoubleExtra(RESULTADO_LATITUDE, 0);
+        lugar.longitude = dados.getDoubleExtra(RESULTADO_LONGITUDE, 0);
+        lugar.raioMetros = dados.getIntExtra(RESULTADO_RAIO, RAIO_POR_DEFEITO);
+        lugar.morada = dados.getStringExtra(RESULTADO_MORADA);
+        return lugar;
+    }
+
     private ActivityEditarLugarBinding binding;
     private EditarLugarViewModel viewModel;
     private long idLugar;
+    private boolean modoEscolher;
     private MapEventsOverlay toquesNoMapa;
     private final PedidoLocalizacao pedidoLocalizacao = new PedidoLocalizacao(this, this::usarLocalizacaoAtual);
 
@@ -69,7 +95,12 @@ public class EditarLugarActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         }
         idLugar = getIntent().getLongExtra(EXTRA_ID, 0);
-        setTitle(idLugar == 0 ? R.string.titulo_novo_lugar : R.string.titulo_editar_lugar);
+        modoEscolher = getIntent().getBooleanExtra(EXTRA_ESCOLHER, false);
+        setTitle(modoEscolher ? R.string.titulo_escolher_lugar
+                : idLugar == 0 ? R.string.titulo_novo_lugar : R.string.titulo_editar_lugar);
+        if (modoEscolher) {
+            binding.botaoGuardar.setText(R.string.usar_este_lugar);
+        }
 
         UtilInterface.limparErroAoEscrever(binding.campoNome);
         UtilInterface.limparErroAoEscrever(binding.campoRua);
@@ -93,7 +124,7 @@ public class EditarLugarActivity extends AppCompatActivity {
 
     private void carregarLugar() {
         LiveData<Lugar> dados = viewModel.carregar(idLugar);
-        dados.observe(this, new Observer<Lugar>() {
+        dados.observe(this, new Observer<>() {
             @Override
             public void onChanged(Lugar lugar) {
                 dados.removeObserver(this);
@@ -317,6 +348,10 @@ public class EditarLugarActivity extends AppCompatActivity {
             return;
         }
 
+        if (modoEscolher) {
+            devolverLugar(nome, raio);
+            return;
+        }
         Lugar lugar = viewModel.getOriginal() != null ? viewModel.getOriginal() : new Lugar();
         lugar.nome = nome;
         lugar.latitude = viewModel.getLatitude();
@@ -335,6 +370,17 @@ public class EditarLugarActivity extends AppCompatActivity {
                 binding.campoNome.requestFocus();
             }
         });
+    }
+
+    private void devolverLugar(String nome, String raio) {
+        Intent resultado = new Intent()
+                .putExtra(RESULTADO_NOME, nome)
+                .putExtra(RESULTADO_LATITUDE, viewModel.getLatitude().doubleValue())
+                .putExtra(RESULTADO_LONGITUDE, viewModel.getLongitude().doubleValue())
+                .putExtra(RESULTADO_RAIO, Validacao.lerInteiro(raio))
+                .putExtra(RESULTADO_MORADA, viewModel.getMorada());
+        setResult(RESULT_OK, resultado);
+        finish();
     }
 
     private void confirmarEliminacao() {

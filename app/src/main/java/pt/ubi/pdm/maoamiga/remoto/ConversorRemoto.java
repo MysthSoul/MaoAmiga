@@ -1,6 +1,7 @@
 package pt.ubi.pdm.maoamiga.remoto;
 
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
+import pt.ubi.pdm.maoamiga.data.entity.Lugar;
 import pt.ubi.pdm.maoamiga.data.entity.Registo;
 
 import java.util.HashMap;
@@ -9,9 +10,10 @@ import java.util.Map;
 /**
  * Converte lembretes e registos entre a Room e os documentos do Firestore.
  * Só usa Map (Java puro), por isso é testado com testes unitários normais.
- *
+ * <p>
  * Os ids locais (long da Room) não saem do telemóvel: no Firestore o lembrete é identificado
- * pelo idRemoto, e os lugares vão só com o nome, para o cuidador o poder mostrar.
+ * pelo idRemoto, e o lugar de um lembrete por local vai copiado dentro dele (nome, ponto e raio),
+ * para o cuidador o ver no mapa e o paciente o poder criar quando é o cuidador a escolhê-lo.
  */
 public final class ConversorRemoto {
 
@@ -35,6 +37,10 @@ public final class ConversorRemoto {
     public static final String ATUALIZADO_EM = "atualizadoEm";
     public static final String ALTERADO_POR = "alteradoPor";
     public static final String LUGAR_NOME = "lugarNome";
+    public static final String LUGAR_LATITUDE = "lugarLatitude";
+    public static final String LUGAR_LONGITUDE = "lugarLongitude";
+    public static final String LUGAR_RAIO = "lugarRaio";
+    public static final String LUGAR_MORADA = "lugarMorada";
     /** Marca de "eliminado pelo cuidador": o paciente apaga-o localmente e depois apaga o documento. */
     public static final String ELIMINADO = "eliminado";
 
@@ -48,7 +54,8 @@ public final class ConversorRemoto {
     private ConversorRemoto() {
     }
 
-    public static Map<String, Object> lembreteParaMapa(Lembrete lembrete, String nomeLugar, String autor) {
+    /** @param lugar o lugar de um lembrete por local, ou null nos lembretes por hora */
+    public static Map<String, Object> lembreteParaMapa(Lembrete lembrete, Lugar lugar, String autor) {
         Map<String, Object> mapa = new HashMap<>();
         mapa.put(TITULO, lembrete.titulo);
         mapa.put(DESCRICAO, lembrete.descricao);
@@ -64,7 +71,13 @@ public final class ConversorRemoto {
         mapa.put(CRIADO_EM, lembrete.criadoEm);
         mapa.put(ATUALIZADO_EM, lembrete.atualizadoEm);
         mapa.put(ALTERADO_POR, autor);
-        mapa.put(LUGAR_NOME, nomeLugar);
+        if (lugar != null) {
+            mapa.put(LUGAR_NOME, lugar.nome);
+            mapa.put(LUGAR_LATITUDE, lugar.latitude);
+            mapa.put(LUGAR_LONGITUDE, lugar.longitude);
+            mapa.put(LUGAR_RAIO, lugar.raioMetros);
+            mapa.put(LUGAR_MORADA, lugar.morada);
+        }
         mapa.put(ELIMINADO, false);
         return mapa;
     }
@@ -79,15 +92,15 @@ public final class ConversorRemoto {
         destino.descricao = texto(mapa.get(DESCRICAO), null);
         destino.categoria = inteiro(mapa.get(CATEGORIA), Lembrete.CATEGORIA_OUTRO);
         destino.tipoGatilho = inteiro(mapa.get(TIPO_GATILHO), Lembrete.GATILHO_HORA);
-        destino.dataHoraInicio = longo(mapa.get(DATA_HORA_INICIO), 0);
+        destino.dataHoraInicio = longo(mapa.get(DATA_HORA_INICIO));
         destino.repeticao = inteiro(mapa.get(REPETICAO), Lembrete.REPETE_NUNCA);
         destino.intervaloHoras = inteiro(mapa.get(INTERVALO_HORAS), 0);
         destino.eventoLocal = inteiro(mapa.get(EVENTO_LOCAL), Lembrete.EVENTO_ENTRAR);
         destino.modoAlerta = inteiro(mapa.get(MODO_ALERTA), Lembrete.ALERTA_NOTIFICACAO);
         destino.ativo = booleano(mapa.get(ATIVO), true);
         destino.criadoPor = texto(mapa.get(CRIADO_POR), null);
-        destino.criadoEm = longo(mapa.get(CRIADO_EM), 0);
-        destino.atualizadoEm = longo(mapa.get(ATUALIZADO_EM), 0);
+        destino.criadoEm = longo(mapa.get(CRIADO_EM));
+        destino.atualizadoEm = longo(mapa.get(ATUALIZADO_EM));
     }
 
     public static Lembrete mapaParaLembrete(Map<String, Object> mapa, String idRemoto, long idLocal) {
@@ -105,8 +118,29 @@ public final class ConversorRemoto {
         return booleano(mapa.get(ELIMINADO), false);
     }
 
-    public static String nomeLugar(Map<String, Object> mapa) {
-        return texto(mapa.get(LUGAR_NOME), null);
+    /** O lugar copiado no documento (id 0, ainda sem estar na Room), ou null se não tiver. */
+    public static Lugar lerLugar(Map<String, Object> mapa) {
+        Object latitude = mapa.get(LUGAR_LATITUDE);
+        Object longitude = mapa.get(LUGAR_LONGITUDE);
+        String nome = texto(mapa.get(LUGAR_NOME), null);
+        if (nome == null || !(latitude instanceof Number) || !(longitude instanceof Number)) {
+            return null;
+        }
+        Lugar lugar = new Lugar();
+        lugar.nome = nome;
+        lugar.latitude = ((Number) latitude).doubleValue();
+        lugar.longitude = ((Number) longitude).doubleValue();
+        lugar.raioMetros = inteiro(mapa.get(LUGAR_RAIO), 150);
+        lugar.morada = texto(mapa.get(LUGAR_MORADA), null);
+        return lugar;
+    }
+
+    /** Dois lugares são o mesmo se tiverem o mesmo nome e o mesmo ponto (com uma margem de ~10 m). */
+    public static boolean mesmoLugar(Lugar a, Lugar b) {
+        final double margem = 0.0001; // cerca de 10 metros
+        return a.nome.equalsIgnoreCase(b.nome)
+                && Math.abs(a.latitude - b.latitude) < margem
+                && Math.abs(a.longitude - b.longitude) < margem;
     }
 
     public static Map<String, Object> registoParaMapa(Registo registo, String idRemotoLembrete) {
@@ -121,9 +155,9 @@ public final class ConversorRemoto {
     public static Registo mapaParaRegisto(Map<String, Object> mapa, long idLocalLembrete) {
         Registo registo = new Registo();
         registo.lembreteId = idLocalLembrete;
-        registo.dataHoraPrevista = longo(mapa.get(PREVISTO), 0);
+        registo.dataHoraPrevista = longo(mapa.get(PREVISTO));
         registo.estado = inteiro(mapa.get(ESTADO), Registo.ESTADO_FEITO);
-        registo.dataHoraResposta = longo(mapa.get(RESPONDIDO_EM), 0);
+        registo.dataHoraResposta = longo(mapa.get(RESPONDIDO_EM));
         return registo;
     }
 
@@ -151,8 +185,8 @@ public final class ConversorRemoto {
         return valor instanceof Number ? ((Number) valor).intValue() : porOmissao;
     }
 
-    static long longo(Object valor, long porOmissao) {
-        return valor instanceof Number ? ((Number) valor).longValue() : porOmissao;
+    static long longo(Object valor) {
+        return valor instanceof Number ? ((Number) valor).longValue() : 0;
     }
 
     static boolean booleano(Object valor, boolean porOmissao) {

@@ -17,7 +17,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
  * Pede as autorizações de localização pela ordem que o Android exige:
  * primeiro a localização precisa e, só depois, "Permitir sempre" (segundo plano),
  * com uma explicação antes, porque essa escolha é feita numa página das definições.
- *
+ * <p>
  * Tem de ser criado quando a Activity/Fragment é criada (regra do registerForActivityResult).
  */
 public class PedidoLocalizacao {
