@@ -75,7 +75,9 @@ public final class FormatoLembrete {
             int texto = lembrete.eventoLocal == Lembrete.EVENTO_SAIR
                     ? R.string.resumo_local_sair
                     : R.string.resumo_local_entrar;
-            return context.getString(texto, nome);
+            String descricao = context.getString(texto, nome);
+            return lembrete.repeticao == Lembrete.REPETE_NUNCA
+                    ? descricao : context.getString(R.string.resumo_local_sempre, descricao);
         }
 
         String data = formatarData(lembrete.dataHoraInicio);

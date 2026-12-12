@@ -13,9 +13,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import org.osmdroid.util.GeoPoint;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import pt.ubi.pdm.maoamiga.R;
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
+import pt.ubi.pdm.maoamiga.data.entity.Lugar;
 import pt.ubi.pdm.maoamiga.databinding.ActivityPacienteBinding;
+import pt.ubi.pdm.maoamiga.remoto.ConversorRemoto;
+import pt.ubi.pdm.maoamiga.ui.comum.Mapa;
 import pt.ubi.pdm.maoamiga.ui.inicio.OcorrenciaAdapter;
 import pt.ubi.pdm.maoamiga.ui.lembretes.EditarLembreteActivity;
 import pt.ubi.pdm.maoamiga.ui.lembretes.LembreteAdapter;
@@ -23,7 +31,8 @@ import pt.ubi.pdm.maoamiga.util.UtilInterface;
 
 /**
  * Cuidador: o dia de um paciente. Mostra os lembretes sem resposta, o que tinha para hoje
- * (feito ou não) e todos os lembretes, que o cuidador pode criar, alterar, pausar e eliminar.
+ * (feito ou não), os lugares dos lembretes por local num mapa e todos os lembretes,
+ * que o cuidador pode criar, alterar, pausar e eliminar.
  */
 public class PacienteActivity extends AppCompatActivity {
 
@@ -65,6 +74,7 @@ public class PacienteActivity extends AppCompatActivity {
         viewModel.iniciar(pacienteId);
         prepararAlertas();
         prepararHoje();
+        prepararMapa();
         prepararLembretes();
         binding.botaoAdicionar.setOnClickListener(v ->
                 startActivity(EditarLembreteActivity.criarIntentCuidador(this, pacienteId, null)));
@@ -93,6 +103,37 @@ public class PacienteActivity extends AppCompatActivity {
             binding.textoProgresso.setText(getString(R.string.progresso_paciente,
                     agenda.getFeitas(), agenda.getTotal()));
             binding.textoProgresso.setVisibility(agenda.getTotal() == 0 ? View.GONE : View.VISIBLE);
+        });
+    }
+
+    /** Mapa com os lugares dos lembretes por local (o mesmo lugar usado em vários lembretes aparece uma vez). */
+    private void prepararMapa() {
+        Mapa.preparar(binding.mapaLugares.mapa);
+        viewModel.getLugares().observe(this, lugares -> {
+            List<Lugar> unicos = new ArrayList<>();
+            for (Lugar lugar : lugares) {
+                boolean repetido = false;
+                for (Lugar outro : unicos) {
+                    if (ConversorRemoto.mesmoLugar(lugar, outro)) {
+                        repetido = true;
+                        break;
+                    }
+                }
+                if (!repetido) {
+                    unicos.add(lugar);
+                }
+            }
+            int visibilidade = unicos.isEmpty() ? View.GONE : View.VISIBLE;
+            binding.tituloLugares.setVisibility(visibilidade);
+            binding.mapaLugares.getRoot().setVisibility(visibilidade);
+            binding.mapaLugares.mapa.getOverlays().clear();
+            List<GeoPoint> pontos = new ArrayList<>();
+            for (Lugar lugar : unicos) {
+                Mapa.desenharLugar(binding.mapaLugares.mapa, lugar);
+                pontos.add(new GeoPoint(lugar.latitude, lugar.longitude));
+            }
+            Mapa.mostrarTodos(binding.mapaLugares.mapa, pontos);
+            binding.mapaLugares.mapa.invalidate();
         });
     }
 
@@ -150,6 +191,32 @@ public class PacienteActivity extends AppCompatActivity {
             return true;
         }
         return super.onOptionsItemSelected(item);
+    }
+
+    // ---------- Ciclo de vida do mapa ----------
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (binding != null) {
+            binding.mapaLugares.mapa.onResume();
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        if (binding != null) {
+            binding.mapaLugares.mapa.onPause();
+        }
+        super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (binding != null) {
+            binding.mapaLugares.mapa.onDetach();
+        }
+        super.onDestroy();
     }
 
     @Override

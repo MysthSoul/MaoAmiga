@@ -112,6 +112,11 @@
     <string name="repeticao_diario">Todos os dias</string>
     <string name="repeticao_semanal">Todas as semanas</string>
     <string name="repeticao_intervalo">De X em X horas</string>
+    <string name="repeticao_local_uma_vez">Só uma vez</string>
+    <string name="repeticao_local_sempre">Sempre que lá passar</string>
+    <string name="explicacao_local_uma_vez">Depois de carregares em «Feito», deixa de avisar.</string>
+    <string name="explicacao_local_sempre">Avisa todas as vezes, mesmo depois de carregares em «Feito».</string>
+    <string name="resumo_local_sempre">%1$s, sempre que lá passar</string>
     <string name="campo_intervalo">De quantas em quantas horas?</string>
     <string name="sufixo_horas">horas</string>
     <string name="campo_lugar">Lugar</string>
@@ -375,4 +380,10 @@
     <string name="usar_este_lugar">Usar este lugar</string>
     <string name="sem_lugares_paciente">Esta pessoa ainda não tem lugares. Marca um no mapa.</string>
     <string name="escolher_no_mapa">Escolher no mapa</string>
+
+    <!-- Serviço de localização (avisos por local com a app fechada) -->
+    <string name="canal_localizacao_nome">Avisos por local</string>
+    <string name="canal_localizacao_descricao">Aparece enquanto há lembretes por local ativos, para os avisos chegarem com a app fechada.</string>
+    <string name="servico_localizacao_titulo">A acompanhar os teus lugares</string>
+    <string name="servico_localizacao_texto">Para te avisar ao chegar ou sair. A tua localização não sai do telemóvel.</string>
 </resources>

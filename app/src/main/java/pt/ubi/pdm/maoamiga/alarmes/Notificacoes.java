@@ -19,7 +19,6 @@ import androidx.core.content.ContextCompat;
 
 import pt.ubi.pdm.maoamiga.R;
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
-import pt.ubi.pdm.maoamiga.ui.PrincipalActivity;
 import pt.ubi.pdm.maoamiga.ui.cuidador.PacienteActivity;
 import pt.ubi.pdm.maoamiga.util.FormatoLembrete;
 
@@ -31,6 +30,8 @@ public final class Notificacoes {
     public static final String CANAL_LEMBRETES = "canal_lembretes";
     public static final String CANAL_ALARMES = "canal_alarmes";
     public static final String CANAL_CUIDADOR = "canal_cuidador";
+    /** Notificação obrigatória do serviço de localização: silenciosa e discreta. */
+    public static final String CANAL_LOCALIZACAO = "canal_localizacao";
 
     private Notificacoes() {
     }
@@ -57,9 +58,15 @@ public final class Notificacoes {
                 context.getString(R.string.canal_cuidador_nome), NotificationManager.IMPORTANCE_HIGH);
         cuidador.setDescription(context.getString(R.string.canal_cuidador_descricao));
 
+        NotificationChannel localizacao = new NotificationChannel(CANAL_LOCALIZACAO,
+                context.getString(R.string.canal_localizacao_nome), NotificationManager.IMPORTANCE_LOW);
+        localizacao.setDescription(context.getString(R.string.canal_localizacao_descricao));
+        localizacao.setShowBadge(false);
+
         gestor.createNotificationChannel(lembretes);
         gestor.createNotificationChannel(alarmes);
         gestor.createNotificationChannel(cuidador);
+        gestor.createNotificationChannel(localizacao);
     }
 
     public static boolean podeNotificar(Context context) {
@@ -75,9 +82,9 @@ public final class Notificacoes {
         }
         boolean alarme = lembrete.modoAlerta == Lembrete.ALERTA_ALARME;
 
-        Intent abrir = new Intent(context, PrincipalActivity.class)
-                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-        PendingIntent piAbrir = PendingIntent.getActivity(context, (int) lembrete.id, abrir,
+        // Tocar na notificação abre o ecrã de resposta ("Já tomei"/"Feito" e, se for por hora, "Adiar")
+        PendingIntent piAbrir = PendingIntent.getActivity(context, (int) lembrete.id,
+                AlarmeActivity.criarIntent(context, lembrete, previsto),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
         String texto = TextUtils.isEmpty(lembrete.descricao)
@@ -99,18 +106,13 @@ public final class Notificacoes {
                 .addAction(0, FormatoLembrete.rotuloFeito(context, lembrete),
                         ReceberAcaoNotificacao.criarPendingIntent(context, lembrete.id, previsto,
                                 ReceberAcaoNotificacao.ACAO_FEITO));
-        // Adiar só faz sentido para lembretes por hora (um lugar não se "adia")
-        if (lembrete.porHora()) {
-            construtor.addAction(0, context.getString(R.string.acao_adiar, GestorAlarmes.MINUTOS_ADIAR),
-                    ReceberAcaoNotificacao.criarPendingIntent(context, lembrete.id, previsto,
-                            ReceberAcaoNotificacao.ACAO_ADIAR));
-        }
+        // Adiar volta a avisar daqui a 10 minutos (também nos lembretes por local), quantas vezes for preciso
+        construtor.addAction(0, context.getString(R.string.acao_adiar, GestorAlarmes.MINUTOS_ADIAR),
+                ReceberAcaoNotificacao.criarPendingIntent(context, lembrete.id, previsto,
+                        ReceberAcaoNotificacao.ACAO_ADIAR));
         if (alarme) {
-            // Como o despertador: abre o ecrã de alarme por cima de tudo, mesmo bloqueado
-            PendingIntent piEcra = PendingIntent.getActivity(context, (int) lembrete.id,
-                    AlarmeActivity.criarIntent(context, lembrete, previsto),
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-            construtor.setFullScreenIntent(piEcra, true);
+            // Como o despertador: abre o mesmo ecrã por cima de tudo, mesmo bloqueado
+            construtor.setFullScreenIntent(piAbrir, true);
         }
 
         NotificationManagerCompat.from(context).notify(idNotificacao(lembrete.id), construtor.build());

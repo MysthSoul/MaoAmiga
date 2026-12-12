@@ -198,6 +198,7 @@ public class EditarLembreteActivity extends AppCompatActivity {
         }
 
         binding.grupoGatilho.addOnButtonCheckedListener((grupo, id, marcado) -> atualizarPaineis());
+        binding.grupoRepeticaoLocal.setOnCheckedStateChangeListener((grupo, ids) -> atualizarExplicacaoRepeticaoLocal());
         binding.grupoRepeticao.setOnCheckedStateChangeListener((grupo, ids) -> {
             binding.erroData.setVisibility(View.GONE);
             atualizarPaineis();
@@ -336,6 +337,10 @@ public class EditarLembreteActivity extends AppCompatActivity {
             setTextoCampo(binding.campoIntervalo.getEditText(), String.valueOf(lembrete.intervaloHoras));
         }
         binding.grupoEvento.check(lembrete.eventoLocal == Lembrete.EVENTO_SAIR ? R.id.botao_ao_sair : R.id.botao_ao_chegar);
+        if (lembrete.porLocal()) {
+            binding.grupoRepeticaoLocal.check(lembrete.repeticao == Lembrete.REPETE_NUNCA
+                    ? R.id.chip_local_uma_vez : R.id.chip_local_sempre);
+        }
         binding.grupoAlerta.check(lembrete.modoAlerta == Lembrete.ALERTA_ALARME ? R.id.botao_alarme : R.id.botao_notificacao);
         selecionarLugarAtual();
         atualizarCategorias();
@@ -361,7 +366,10 @@ public class EditarLembreteActivity extends AppCompatActivity {
             lembrete.lugarId = viewModel.getLugarSelecionado();
             lembrete.eventoLocal = binding.grupoEvento.getCheckedButtonId() == R.id.botao_ao_sair
                     ? Lembrete.EVENTO_SAIR : Lembrete.EVENTO_ENTRAR;
-            lembrete.repeticao = Lembrete.REPETE_NUNCA;
+            // Nos lembretes por local, "Sempre que lá passar" guarda-se como REPETE_DIARIO (repete);
+            // não há hora, por isso a CalculadoraOcorrencias não é usada para eles.
+            lembrete.repeticao = binding.grupoRepeticaoLocal.getCheckedChipId() == R.id.chip_local_sempre
+                    ? Lembrete.REPETE_DIARIO : Lembrete.REPETE_NUNCA;
             lembrete.intervaloHoras = 0;
         } else {
             lembrete.tipoGatilho = Lembrete.GATILHO_HORA;
@@ -453,8 +461,14 @@ public class EditarLembreteActivity extends AppCompatActivity {
         binding.painelHora.setVisibility(local ? View.GONE : View.VISIBLE);
         binding.painelLocal.setVisibility(local ? View.VISIBLE : View.GONE);
         binding.campoIntervalo.setVisibility(repeticaoEscolhida() == Lembrete.REPETE_INTERVALO ? View.VISIBLE : View.GONE);
+        atualizarExplicacaoRepeticaoLocal();
         atualizarAvisoLocalizacao();
         atualizarExplicacaoAlerta();
+    }
+
+    private void atualizarExplicacaoRepeticaoLocal() {
+        binding.explicacaoRepeticaoLocal.setText(binding.grupoRepeticaoLocal.getCheckedChipId() == R.id.chip_local_sempre
+                ? R.string.explicacao_local_sempre : R.string.explicacao_local_uma_vez);
     }
 
     private void atualizarAvisoLocalizacao() {

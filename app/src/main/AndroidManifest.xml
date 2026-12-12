@@ -18,6 +18,9 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <!-- Serviço em primeiro plano que mantém a localização atualizada enquanto há lembretes por local -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <!-- Descarregar as imagens do mapa (OpenStreetMap). O resto da app funciona sem internet. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -133,6 +136,10 @@
         <receiver
             android:name=".localizacao.ReceberZonaAviso"
             android:exported="false" />
+        <service
+            android:name=".localizacao.ServicoLocalizacao"
+            android:exported="false"
+            android:foregroundServiceType="location" />
 
         <receiver
             android:name=".alarmes.ReceberArranque"

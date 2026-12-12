@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 import pt.ubi.pdm.maoamiga.R;
+import pt.ubi.pdm.maoamiga.alarmes.Agendador;
 import pt.ubi.pdm.maoamiga.alarmes.GestorAlarmes;
 import pt.ubi.pdm.maoamiga.alarmes.Notificacoes;
 import pt.ubi.pdm.maoamiga.data.repository.PerfilRepository;
@@ -79,6 +80,7 @@ public class PrincipalActivity extends AppCompatActivity {
         super.onStart();
         if (binding != null) {
             ouvinteCuidador = SincronizacaoPaciente.ouvir(this);
+            Agendador.verificarAoAbrir(this);
         }
     }
 

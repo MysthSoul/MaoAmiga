@@ -536,6 +536,44 @@
                                     android:minHeight="@dimen/area_toque_minima"
                                     android:text="@string/opcao_sair" />
                             </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                            <!-- Repetição própria dos lembretes por local -->
+                            <TextView
+                                style="@style/Texto.Detalhe"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/espaco_medio"
+                                android:text="@string/campo_repeticao" />
+
+                            <com.google.android.material.chip.ChipGroup
+                                android:id="@+id/grupo_repeticao_local"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                app:selectionRequired="true"
+                                app:singleSelection="true">
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chip_local_uma_vez"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:checked="true"
+                                    android:text="@string/repeticao_local_uma_vez" />
+
+                                <com.google.android.material.chip.Chip
+                                    android:id="@+id/chip_local_sempre"
+                                    style="@style/Widget.Material3.Chip.Filter"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/repeticao_local_sempre" />
+                            </com.google.android.material.chip.ChipGroup>
+
+                            <TextView
+                                android:id="@+id/explicacao_repeticao_local"
+                                style="@style/Texto.Detalhe"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/explicacao_local_uma_vez" />
                         </LinearLayout>
 
                         <com.google.android.material.button.MaterialButton

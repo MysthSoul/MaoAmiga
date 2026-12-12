@@ -27,12 +27,16 @@ public class ReceberZonaAviso extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         GeofencingEvent evento = GeofencingEvent.fromIntent(intent);
         if (evento == null) {
+            Log.w(TAG, "Aviso recebido sem dados do geofencing");
             return;
         }
         if (evento.hasError()) {
-            Log.w(TAG, GeofenceStatusCodes.getStatusCodeString(evento.getErrorCode()));
+            Log.w(TAG, "Erro do geofencing: " + GeofenceStatusCodes.getStatusCodeString(evento.getErrorCode()));
             return;
         }
+        int transicao = evento.getGeofenceTransition();
+        Log.i(TAG, "Aviso recebido do sistema: " + (transicao == Geofence.GEOFENCE_TRANSITION_ENTER ? "ENTER (chegou)"
+                : transicao == Geofence.GEOFENCE_TRANSITION_EXIT ? "EXIT (saiu)" : "transição " + transicao));
         List<Geofence> geofences = evento.getTriggeringGeofences();
         if (geofences == null || geofences.isEmpty()) {
             return;
@@ -54,7 +58,10 @@ public class ReceberZonaAviso extends BroadcastReceiver {
                 for (long id : ids) {
                     Lembrete lembrete = BaseDados.obter(app).lembreteDao().obterPorIdSync(id);
                     if (lembrete != null && lembrete.ativo && lembrete.porLocal()) {
+                        Log.i(TAG, "A mostrar o lembrete " + id);
                         Notificacoes.mostrar(app, lembrete, agora);
+                    } else {
+                        Log.w(TAG, "Lembrete " + id + " não encontrado, inativo ou sem local");
                     }
                 }
             } finally {

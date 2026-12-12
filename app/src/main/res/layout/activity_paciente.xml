@@ -113,6 +113,25 @@
                         </FrameLayout>
                     </com.google.android.material.card.MaterialCardView>
 
+                    <!-- Lugares dos lembretes por local, no mapa. Só aparece quando há algum. -->
+                    <TextView
+                        android:id="@+id/titulo_lugares"
+                        style="@style/Texto.Secao"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/espaco_grande"
+                        android:text="@string/titulo_lugares"
+                        android:visibility="gone" />
+
+                    <include
+                        android:id="@+id/mapa_lugares"
+                        layout="@layout/vista_mapa"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/altura_mapa"
+                        android:layout_marginHorizontal="0dp"
+                        android:layout_marginTop="@dimen/espaco_pequeno"
+                        android:visibility="gone" />
+
                     <!-- Todos os lembretes -->
                     <TextView
                         style="@style/Texto.Secao"

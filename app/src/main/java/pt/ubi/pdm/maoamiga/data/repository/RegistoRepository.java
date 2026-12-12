@@ -81,8 +81,11 @@ public class RegistoRepository {
         SincronizacaoPaciente.enviarRegisto(context, registo, lembrete);
     }
 
-    /** Lembretes "uma vez" e por local são tarefas únicas: depois de feitas deixam de avisar. */
+    /**
+     * Lembretes "uma vez" (por hora) e "só uma vez" (por local) são tarefas únicas: depois de feitas
+     * deixam de avisar. Os por local "sempre que lá passar" continuam ativos.
+     */
     private static boolean concluiDepoisDeFeito(Lembrete lembrete) {
-        return lembrete.porLocal() || lembrete.repeticao == Lembrete.REPETE_NUNCA;
+        return lembrete.repeticao == Lembrete.REPETE_NUNCA;
     }
 }

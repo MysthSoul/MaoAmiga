@@ -53,9 +53,11 @@ public final class Mapa {
     @SuppressLint("ClickableViewAccessibility")
     public static void preparar(MapView mapa) {
         mapa.setTileSource(TileSourceFactory.MAPNIK);
+        // Aproximar/afastar: com dois dedos, com toque duplo ou com os botões + e −
         mapa.setMultiTouchControls(true);
-        mapa.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.NEVER);
+        mapa.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.ALWAYS);
         mapa.setMinZoomLevel(4.0);
+        mapa.setMaxZoomLevel(19.0); // o OpenStreetMap não tem imagens com mais detalhe
         mapa.getController().setZoom(ZOOM_CIDADE);
         mapa.getController().setCenter(CENTRO_POR_OMISSAO);
         // Dentro de um ecrã que faz scroll, o gesto de arrastar fica para o mapa
