@@ -36,4 +36,19 @@ public class FiltroLembretesTest {
         assertSame(receita, FiltroLembretes.LOCAIS.aplicar(todos).get(0));
         assertEquals(1, FiltroLembretes.LOCAIS.aplicar(todos).size());
     }
+
+    @Test
+    public void filtroLocal_dependeDoGatilhoENaoDaCategoria() {
+        Lembrete medicacaoLocal = lembrete(Lembrete.CATEGORIA_MEDICACAO, Lembrete.GATILHO_LOCAL);
+        Lembrete comprasHora = lembrete(Lembrete.CATEGORIA_COMPRAS, Lembrete.GATILHO_HORA);
+        assertEquals(java.util.Collections.singletonList(medicacaoLocal),
+                FiltroLembretes.LOCAIS.aplicar(Arrays.asList(medicacaoLocal, comprasHora)));
+    }
+
+    @Test
+    public void filtrar_naoAlteraListaOriginal() {
+        java.util.List<Lembrete> lista = new java.util.ArrayList<>(todos);
+        FiltroLembretes.MEDICACAO.aplicar(lista).clear();
+        assertEquals(todos, lista);
+    }
 }

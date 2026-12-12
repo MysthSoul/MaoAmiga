@@ -4,6 +4,7 @@ import static org.junit.Assert.assertEquals;
 
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -15,8 +16,16 @@ import java.util.TimeZone;
  */
 public class CalculadoraOcorrenciasTest {
 
+    private TimeZone fusoAnterior;
+
+    @After
+    public void restaurarFusoHorario() {
+        TimeZone.setDefault(fusoAnterior);
+    }
+
     @Before
     public void fusoHorarioPortugal() {
+        fusoAnterior = TimeZone.getDefault();
         TimeZone.setDefault(TimeZone.getTimeZone("Europe/Lisbon"));
     }
 
@@ -86,5 +95,45 @@ public class CalculadoraOcorrenciasTest {
         Lembrete l = lembrete(instante(2026, 11, 25, 9, 0), Lembrete.REPETE_NUNCA);
         assertEquals(0, CalculadoraOcorrencias.entre(l,
                 instante(2026, 11, 21, 0, 0), instante(2026, 11, 22, 0, 0)).size());
+    }
+
+    @Test
+    public void diario_naPassagemDoAno() {
+        Lembrete l = lembrete(instante(2026, 12, 31, 9, 0), Lembrete.REPETE_DIARIO);
+        assertEquals(instante(2027, 1, 1, 9, 0),
+                CalculadoraOcorrencias.proxima(l, instante(2026, 12, 31, 9, 0)));
+    }
+
+    @Test
+    public void diario_incluiDia29DeFevereiro() {
+        Lembrete l = lembrete(instante(2028, 2, 28, 9, 0), Lembrete.REPETE_DIARIO);
+        assertEquals(instante(2028, 2, 29, 9, 0),
+                CalculadoraOcorrencias.proxima(l, instante(2028, 2, 28, 9, 0)));
+    }
+
+    @Test
+    public void diario_mantemAHoraNaMudancaParaInverno() {
+        Lembrete l = lembrete(instante(2026, 10, 24, 9, 0), Lembrete.REPETE_DIARIO);
+        assertEquals(instante(2026, 10, 25, 9, 0),
+                CalculadoraOcorrencias.proxima(l, instante(2026, 10, 24, 9, 0)));
+    }
+
+    @Test
+    public void entre_incluiInicioMasExcluiFim() {
+        long inicio = instante(2026, 11, 21, 0, 0);
+        Lembrete l = lembrete(inicio, Lembrete.REPETE_INTERVALO);
+        l.intervaloHoras = 12;
+        assertEquals(java.util.Arrays.asList(inicio, instante(2026, 11, 21, 12, 0)),
+                CalculadoraOcorrencias.entre(l, inicio, instante(2026, 11, 22, 0, 0)));
+    }
+
+    @Test
+    public void intervaloInvalido_naoCalculaRepeticao() {
+        long inicio = instante(2026, 11, 21, 9, 0);
+        Lembrete l = lembrete(inicio, Lembrete.REPETE_INTERVALO);
+        l.intervaloHoras = 0;
+        assertEquals(-1, CalculadoraOcorrencias.proxima(l, inicio));
+        l.intervaloHoras = -1;
+        assertEquals(-1, CalculadoraOcorrencias.proxima(l, inicio));
     }
 }

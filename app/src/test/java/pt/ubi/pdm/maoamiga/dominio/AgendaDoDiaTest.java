@@ -1,5 +1,6 @@
 package pt.ubi.pdm.maoamiga.dominio;
 
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -7,6 +8,7 @@ import static org.junit.Assert.assertSame;
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 import pt.ubi.pdm.maoamiga.data.entity.Registo;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -25,8 +27,16 @@ public class AgendaDoDiaTest {
     private long inicioDia;
     private long fimDia;
 
+    private TimeZone fusoAnterior;
+
+    @After
+    public void restaurarFusoHorario() {
+        TimeZone.setDefault(fusoAnterior);
+    }
+
     @Before
     public void preparar() {
+        fusoAnterior = TimeZone.getDefault();
         TimeZone.setDefault(TimeZone.getTimeZone("Europe/Lisbon"));
         inicioDia = instante(21, 0, 0);
         fimDia = instante(22, 0, 0);
@@ -128,5 +138,47 @@ public class AgendaDoDiaTest {
         c.set(2026, Calendar.OCTOBER, 25, 12, 0); // em Portugal a hora muda neste dia
         long inicio = AgendaDoDia.inicioDoDia(c.getTimeInMillis());
         assertEquals(25L * 60 * 60 * 1000, AgendaDoDia.fimDoDia(inicio) - inicio);
+    }
+
+    @Test
+    public void semLembretes_agendaVazia() {
+        AgendaDoDia agenda = AgendaDoDia.calcular(Collections.emptyList(),
+                Collections.emptyList(), inicioDia, fimDia);
+        assertTrue(agenda.isVazia());
+        assertEquals(0, agenda.getTotal());
+        assertEquals(0, agenda.getEmFalta());
+        assertNull(agenda.getDestaque());
+        assertTrue(agenda.getMaisTarde().isEmpty());
+    }
+
+    @Test
+    public void registosDuplicados_naoInflacionamProgresso() {
+        Lembrete l = porHora(1, instante(21, 9, 0), Lembrete.REPETE_DIARIO);
+        AgendaDoDia agenda = AgendaDoDia.calcular(Collections.singletonList(l),
+                Arrays.asList(feito(1, instante(21, 9, 0)), feito(1, instante(21, 9, 0))),
+                inicioDia, fimDia);
+        assertEquals(1, agenda.getTotal());
+        assertEquals(1, agenda.getFeitas());
+        assertEquals(0, agenda.getEmFalta());
+    }
+
+    @Test
+    public void ocorrenciasDoMesmoLembrete_saoIndependentes() {
+        Lembrete l = porHora(1, instante(21, 8, 0), Lembrete.REPETE_INTERVALO);
+        l.intervaloHoras = 8;
+        AgendaDoDia agenda = AgendaDoDia.calcular(Collections.singletonList(l),
+                Collections.singletonList(feito(1, instante(21, 8, 0))), inicioDia, fimDia);
+        assertEquals(2, agenda.getTotal());
+        assertEquals(1, agenda.getFeitas());
+        assertEquals(instante(21, 16, 0), agenda.getDestaque().instante);
+    }
+
+    @Test
+    public void diaDaMudancaParaVerao_tem23Horas() {
+        Calendar c = Calendar.getInstance();
+        c.clear();
+        c.set(2026, Calendar.MARCH, 29, 12, 0);
+        long inicio = AgendaDoDia.inicioDoDia(c.getTimeInMillis());
+        assertEquals(23L * 60 * 60 * 1000, AgendaDoDia.fimDoDia(inicio) - inicio);
     }
 }
