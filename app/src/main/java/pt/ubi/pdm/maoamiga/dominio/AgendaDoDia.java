@@ -11,8 +11,8 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * O que a pessoa tem para fazer num dia: as ocorrências por hora (feitas ou não),
- * os lembretes por local ativos e o progresso. É o que o ecrã "Hoje" mostra.
+ * O que há para fazer num dia: as ocorrências por hora, os lembretes por local e o progresso.
+ * É o que aparece no ecrã Hoje.
  */
 public class AgendaDoDia {
 

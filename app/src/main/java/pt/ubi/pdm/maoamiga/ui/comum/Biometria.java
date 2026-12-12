@@ -10,10 +10,7 @@ import androidx.fragment.app.FragmentActivity;
 
 import pt.ubi.pdm.maoamiga.R;
 
-/**
- * Entrada com impressão digital (ou outro desbloqueio biométrico do telemóvel).
- * A verificação é feita pelo Android: a app nunca vê a impressão digital.
- */
+/** Entrar com impressão digital. Quem verifica é o Android, a app nunca vê a impressão digital. */
 public final class Biometria {
 
     private static final int TIPO = BiometricManager.Authenticators.BIOMETRIC_WEAK;
@@ -34,7 +31,7 @@ public final class Biometria {
                     public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult resultado) {
                         aoConseguir.run();
                     }
-                    // Erros e cancelamentos: a pessoa continua no ecrã e pode usar o PIN
+                    // Se cancelar ou der erro, fica no ecrã e pode usar o PIN
                 });
         BiometricPrompt.PromptInfo info = new BiometricPrompt.PromptInfo.Builder()
                 .setTitle(atividade.getString(R.string.biometria_titulo))

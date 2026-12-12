@@ -9,11 +9,7 @@ import pt.ubi.pdm.maoamiga.R;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-/**
- * Aparência da app: igual ao sistema (por omissão), sempre clara ou sempre escura.
- * A escolha fica guardada e é aplicada no arranque (MaoAmigaApp); o AppCompat recria os ecrãs
- * abertos quando muda, por isso não é preciso reiniciar a app.
- */
+/** Aparência da app: igual ao sistema, clara ou escura. A escolha aplica-se logo, sem reiniciar. */
 public final class Tema {
 
     public static final int SISTEMA = 0;

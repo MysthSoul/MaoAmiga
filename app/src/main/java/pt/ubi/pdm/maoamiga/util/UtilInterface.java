@@ -16,18 +16,13 @@ import pt.ubi.pdm.maoamiga.R;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
-/**
- * Pequenas ajudas de interface usadas em vários ecrãs.
- */
+/** Funções de interface usadas em vários ecrãs. */
 public final class UtilInterface {
 
     private UtilInterface() {
     }
 
-    /**
-     * Afasta o conteúdo das barras do sistema e do teclado
-     * (necessário com edge-to-edge, obrigatório a partir do Android 15).
-     */
+    /** Afasta o conteúdo das barras do sistema e do teclado (edge-to-edge). */
     public static void aplicarInsets(View raiz) {
         ViewCompat.setOnApplyWindowInsetsListener(raiz, (vista, insets) -> {
             Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars()
@@ -37,10 +32,7 @@ public final class UtilInterface {
         });
     }
 
-    /**
-     * Pede confirmação antes de uma ação destrutiva. A mensagem deve dizer exatamente
-     * o que vai ser apagado (ex.: o nome do lembrete), em vez de um "Tem a certeza?" genérico.
-     */
+    /** Pede confirmação antes de apagar. A mensagem deve dizer o que vai ser apagado. */
     public static void confirmarEliminacao(Context context, @StringRes int titulo, CharSequence mensagem,
                                            Runnable aoConfirmar) {
         confirmar(context, titulo, mensagem, R.string.eliminar, aoConfirmar);

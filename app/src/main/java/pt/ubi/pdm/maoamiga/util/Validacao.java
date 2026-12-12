@@ -6,9 +6,8 @@ import pt.ubi.pdm.maoamiga.R;
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 
 /**
- * Regras de validação dos formulários.
- * Cada método devolve 0 se o valor é válido, ou o id do texto de erro em strings.xml.
- * Os limites têm de coincidir com os números escritos nas mensagens de erro.
+ * Validação dos formulários. Cada método devolve 0 se estiver tudo bem, ou o id da mensagem de erro.
+ * Os limites têm de bater certo com os números escritos nas mensagens.
  */
 public final class Validacao {
 
@@ -28,7 +27,7 @@ public final class Validacao {
     private Validacao() {
     }
 
-    // ---------- Lembretes ----------
+    // Lembretes
 
     @StringRes
     public static int validarTitulo(String titulo) {
@@ -70,7 +69,7 @@ public final class Validacao {
         return 0;
     }
 
-    // ---------- Lugares ----------
+    // Lugares
 
     @StringRes
     public static int validarNomeLugar(String nome) {
@@ -107,7 +106,7 @@ public final class Validacao {
         return 0;
     }
 
-    // ---------- Perfil ----------
+    // Perfil
 
     @StringRes
     public static int validarNomePessoa(String nome) {
@@ -159,7 +158,7 @@ public final class Validacao {
         return iguais || crescente || decrescente;
     }
 
-    // ---------- Cuidador ----------
+    // Cuidador
 
     /** Verificação simples (algo@algo.algo); a confirmação real é feita pelo Firebase. */
     @StringRes
@@ -200,7 +199,7 @@ public final class Validacao {
         return codigo == null ? "" : codigo.replaceAll("\\s", "");
     }
 
-    // ---------- Auxiliares ----------
+    // Auxiliares
 
     public static Integer lerInteiro(String texto) {
         if (texto == null) {

@@ -7,15 +7,15 @@ import java.util.Calendar;
 import java.util.List;
 
 /**
- * Calcula quando tocam as ocorrências de um lembrete por hora.
- * Não depende do Android, por isso é testada com testes unitários normais.
+ * Calcula quando toca cada ocorrência de um lembrete por hora.
+ * Não usa nada do Android, por isso dá para testar no PC.
  */
 public final class CalculadoraOcorrencias {
 
     private static final long MS_POR_HORA = 60L * 60 * 1000;
     private static final long MS_POR_DIA = 24 * MS_POR_HORA;
 
-    /** Proteção contra ciclos longos (o caso real máximo é de 24 ocorrências por dia). */
+    /** Limite de segurança para o ciclo (no máximo há 24 ocorrências por dia). */
     private static final int MAX_OCORRENCIAS = 100;
 
     private CalculadoraOcorrencias() {
@@ -60,11 +60,10 @@ public final class CalculadoraOcorrencias {
     }
 
     /**
-     * Avança em dias de calendário (e não em blocos de 24 h) para manter a mesma hora
-     * quando muda a hora de verão/inverno.
-     * Cada candidato é calculado sempre a partir do início (início + n períodos), e não a partir
-     * do candidato anterior: assim, se um dia calhar na hora que não existe (ex.: 01:30 na noite
-     * em que se passa da 01:00 para as 02:00), o erro fica só nesse dia e não se arrasta para os seguintes.
+     * Avança por dias de calendário em vez de blocos de 24 h, para manter a hora quando muda a hora.
+     * Calculamos sempre a partir do início (início + n dias) e não da ocorrência anterior: assim,
+     * se um dia calhar numa hora que não existe (ex.: 01:30 na mudança para a hora de verão),
+     * os dias seguintes não ficam desacertados.
      */
     private static long proximaPorDias(long inicio, long depoisDe, int dias) {
         // Salta logo para perto do resultado (menos um período, por causa da mudança de hora)

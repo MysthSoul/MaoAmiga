@@ -15,9 +15,8 @@ import pt.ubi.pdm.maoamiga.remoto.SincronizacaoPaciente;
 import java.util.List;
 
 /**
- * Ponto único de acesso aos lembretes para a interface.
- * Guarda na base de dados e mantém os avisos (alarmes e geofences) de acordo com o que fica guardado.
- * Se houver cuidador ligado, cada alteração também é enviada para ele (SincronizacaoPaciente).
+ * Acesso aos lembretes. Ao guardar, atualiza também os avisos e, se houver cuidador,
+ * envia-lhe a alteração.
  */
 public class LembreteRepository {
 

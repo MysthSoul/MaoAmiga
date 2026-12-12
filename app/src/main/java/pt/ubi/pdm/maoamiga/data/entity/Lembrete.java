@@ -6,10 +6,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 import androidx.room.PrimaryKey;
 
-/**
- * Um lembrete. Pode tocar a uma hora (com ou sem repetição) ou ao chegar/sair de um Lugar.
- * Se o lugar associado for eliminado, o lembrete também é eliminado (CASCADE).
- */
+/** Um lembrete: toca a uma hora (com ou sem repetição) ou ao chegar/sair de um lugar. */
 @Entity(tableName = "lembretes",
         foreignKeys = @ForeignKey(entity = Lugar.class,
                 parentColumns = "id",
@@ -43,10 +40,7 @@ public class Lembrete {
     @PrimaryKey(autoGenerate = true)
     public long id;
 
-    /**
-     * Identificador partilhado com o cuidador (id do documento no Firestore). Gerado ao criar,
-     * mesmo sem cuidador, para o lembrete poder ser enviado mais tarde sem mudar de identidade.
-     */
+    /** Id do documento no Firestore. É criado logo ao guardar, mesmo sem cuidador, para não mudar depois. */
     public String idRemoto;
 
     @NonNull

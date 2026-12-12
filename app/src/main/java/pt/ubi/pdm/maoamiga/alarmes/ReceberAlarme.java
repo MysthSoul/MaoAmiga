@@ -8,10 +8,7 @@ import pt.ubi.pdm.maoamiga.data.BaseDados;
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 import pt.ubi.pdm.maoamiga.remoto.Papel;
 
-/**
- * Recebe o alarme do AlarmManager: mostra o aviso e agenda a repetição seguinte
- * (e, com cuidador ligado, a verificação de resposta).
- */
+/** Chamado quando o alarme toca: mostra o aviso e agenda a próxima repetição. */
 public class ReceberAlarme extends BroadcastReceiver {
 
     @Override
@@ -25,7 +22,7 @@ public class ReceberAlarme extends BroadcastReceiver {
         long previsto = previstoExtra > 0 ? previstoExtra : System.currentTimeMillis();
 
         Context app = context.getApplicationContext();
-        // A base de dados não pode ser lida aqui (thread principal): goAsync dá tempo para o fazer
+        // Não podemos ler a base de dados na thread principal, por isso usamos goAsync()
         PendingResult resultado = goAsync();
         BaseDados.EXECUTOR.execute(() -> {
             try {
@@ -37,7 +34,7 @@ public class ReceberAlarme extends BroadcastReceiver {
                 if (!adiado && Papel.pacienteLigado(app)) {
                     GestorAlarmes.agendarVerificacao(app, lembrete, previsto);
                 }
-                // Um alarme adiado não mexe na série; um alarme normal agenda a repetição seguinte
+                // Se o alarme foi adiado, não mexemos na repetição
                 if (!adiado && lembrete.repeticao != Lembrete.REPETE_NUNCA) {
                     GestorAlarmes.agendarProxima(app, lembrete);
                 }

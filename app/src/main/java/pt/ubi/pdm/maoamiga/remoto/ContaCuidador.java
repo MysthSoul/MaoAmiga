@@ -18,8 +18,8 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserProfileChangeRequest;
 
 /**
- * Conta do cuidador no Firebase Authentication (email e palavra-passe).
- * Os callbacks recebem 0 se correu bem, ou o texto de erro (R.string) para mostrar.
+ * Conta do cuidador (email e palavra-passe).
+ * Os callbacks recebem 0 se correu bem, ou o id da mensagem de erro.
  */
 public class ContaCuidador {
 
@@ -59,7 +59,7 @@ public class ContaCuidador {
                         resposta.receber(R.string.erro_conta_desconhecido);
                         return;
                     }
-                    // O nome é o que o paciente vê quando o cuidador pede para o acompanhar
+                    // É este nome que o paciente vê quando o cuidador pede para o acompanhar
                     utilizador.updateProfile(new UserProfileChangeRequest.Builder().setDisplayName(nome).build())
                             .addOnCompleteListener(t -> concluirEntrada(resposta));
                 })
@@ -81,13 +81,13 @@ public class ContaCuidador {
 
     private void concluirEntrada(Resposta<Integer> resposta) {
         Papel.definirCuidador(context, true);
-        // Os alertas antigos veem-se no ecrã do paciente; só os novos geram notificação
+        // Só os alertas novos geram notificação; os antigos já se veem no ecrã do paciente
         Papel.definirUltimoAlertaNotificado(context, System.currentTimeMillis());
         Trabalhos.agendar(context);
         resposta.receber(0);
     }
 
-    /** Traduz os erros do Firebase para mensagens claras em português. */
+    /** Converte os erros do Firebase em mensagens em português. */
     @StringRes
     static int mensagemDeErro(Exception e) {
         if (e instanceof FirebaseNetworkException) {
@@ -98,7 +98,7 @@ public class ContaCuidador {
             return R.string.erro_email_ja_usado;
         } else if (e instanceof FirebaseAuthInvalidUserException
                 || e instanceof FirebaseAuthInvalidCredentialsException) {
-            // Por segurança o Firebase não diz se o erro está no email ou na palavra-passe
+            // Por segurança o Firebase não diz se o erro é no email ou na palavra-passe
             return R.string.erro_credenciais_erradas;
         } else if (e instanceof FirebaseTooManyRequestsException) {
             return R.string.erro_demasiadas_tentativas;

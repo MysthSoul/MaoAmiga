@@ -17,8 +17,8 @@ import pt.ubi.pdm.maoamiga.remoto.SincronizacaoPaciente;
 import java.util.List;
 
 /**
- * Respostas aos lembretes ("Já tomei" / "Adiar") e histórico.
- * A mesma lógica serve a notificação, o ecrã de alarme e o ecrã "Hoje".
+ * Respostas aos lembretes ("Já tomei" e "Adiar") e histórico.
+ * Usado pela notificação, pelo ecrã de alarme e pelo ecrã Hoje.
  */
 public class RegistoRepository {
 
@@ -46,8 +46,8 @@ public class RegistoRepository {
     }
 
     /**
-     * Guarda a resposta a uma ocorrência e trata as consequências:
-     * "feito" conclui os lembretes que não se repetem; "adiado" volta a avisar daqui a uns minutos.
+     * Guarda a resposta. "Feito" desliga os lembretes que não se repetem e "Adiar" volta a avisar
+     * daqui a uns minutos.
      */
     @WorkerThread
     public void responderSync(long lembreteId, long previsto, int estado) {
@@ -57,7 +57,7 @@ public class RegistoRepository {
             return;
         }
         if (estado == Registo.ESTADO_FEITO) {
-            // Evita contar duas vezes a mesma ocorrência (ex.: carregar na notificação e no ecrã Hoje)
+            // Para não contar a mesma ocorrência duas vezes (ex.: na notificação e no ecrã Hoje)
             if (db.registoDao().contarFeitosSync(lembreteId, previsto) > 0) {
                 return;
             }
@@ -81,10 +81,7 @@ public class RegistoRepository {
         SincronizacaoPaciente.enviarRegisto(context, registo, lembrete);
     }
 
-    /**
-     * Lembretes "uma vez" (por hora) e "só uma vez" (por local) são tarefas únicas: depois de feitas
-     * deixam de avisar. Os por local "sempre que lá passar" continuam ativos.
-     */
+    /** Os lembretes de uma só vez desligam-se depois de feitos; os "sempre que lá passar" continuam. */
     private static boolean concluiDepoisDeFeito(Lembrete lembrete) {
         return lembrete.repeticao == Lembrete.REPETE_NUNCA;
     }

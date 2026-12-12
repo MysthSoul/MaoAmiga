@@ -24,14 +24,10 @@ import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Lado do paciente: mantém a cópia dos dados no Firestore para os cuidadores.
- * <p>
- * A Room continua a ser a fonte de verdade no telemóvel do paciente (a app funciona sem rede).
- * Envia: lembretes (com o lugar, nos por local), respostas e alertas. Recebe: os lembretes criados,
- * alterados ou eliminados pelo cuidador, que são aplicados à Room e voltam a agendar os avisos;
- * um lugar escolhido pelo cuidador no mapa é criado nos lugares do paciente.
- * Sem cuidador ligado não faz nada. O Firestore guarda os envios feitos sem rede e manda-os
- * quando a ligação volta.
+ * Lado do paciente: mantém no Firestore uma cópia dos dados para os cuidadores.
+ * A Room continua a ser a fonte de verdade (a app funciona sem rede). Enviamos os lembretes,
+ * as respostas e os alertas, e recebemos o que o cuidador criou, alterou ou eliminou.
+ * Sem cuidador ligado não faz nada.
  */
 public final class SincronizacaoPaciente {
 
@@ -54,7 +50,7 @@ public final class SincronizacaoPaciente {
         }
     }
 
-    // ---------- Envio ----------
+    // Envio
 
     @WorkerThread
     public static void enviarLembrete(Context context, Lembrete lembrete) {
@@ -117,7 +113,7 @@ public final class SincronizacaoPaciente {
         }
     }
 
-    // ---------- Receção ----------
+    // Receção
 
     /** Recebe as alterações do cuidador em tempo real enquanto a app está aberta. */
     public static ListenerRegistration ouvir(Context context) {
@@ -136,7 +132,7 @@ public final class SincronizacaoPaciente {
         });
     }
 
-    /** Versão para tarefas em segundo plano (SincronizarWorker): pede tudo uma vez e espera. */
+    /** Versão para o SincronizarWorker: pede tudo de uma vez e espera pela resposta. */
     @WorkerThread
     public static boolean puxar(Context context) {
         String uid = pacienteLigado(context);
@@ -149,15 +145,15 @@ public final class SincronizacaoPaciente {
             aplicar(context, resultado.getDocuments());
             return true;
         } catch (Exception e) {
-            // Sem rede ou sem resposta: o WorkManager volta a tentar mais tarde
+            // Sem rede: o WorkManager volta a tentar mais tarde
             Log.w(TAG, "Sincronização falhou", e);
             return false;
         }
     }
 
     /**
-     * Aplica à Room o que o cuidador mudou. Ignora o que foi o próprio paciente a escrever e as
-     * versões mais antigas do que a local (se os dois mudaram, fica a alteração mais recente).
+     * Aplica à Room o que o cuidador mudou. Ignora o que foi o próprio paciente a escrever
+     * e as versões mais antigas do que a local.
      */
     @WorkerThread
     static void aplicar(Context context, List<DocumentSnapshot> documentos) {
@@ -193,7 +189,7 @@ public final class SincronizacaoPaciente {
                 Long lugarAnterior = local.lugarId;
                 ConversorRemoto.copiarParaLembrete(dados, documento.getId(), local);
                 if (local.porLocal()) {
-                    // O cuidador pode ter escolhido outro sítio no mapa; senão fica o lugar que já tinha
+                    // O cuidador pode ter escolhido outro sítio; senão fica o lugar que já tinha
                     local.lugarId = lugarRemoto != null ? Long.valueOf(lugarNaRoom(context, lugarRemoto)) : lugarAnterior;
                     if (local.lugarId == null) {
                         continue;
@@ -216,8 +212,8 @@ public final class SincronizacaoPaciente {
     }
 
     /**
-     * Devolve o id do lugar escolhido pelo cuidador, reutilizando um lugar igual que o paciente já
-     * tenha (mesmo nome e ponto) ou criando-o. Se o nome já existir noutro sítio, junta "(2)", "(3)"...
+     * Devolve o id do lugar escolhido pelo cuidador. Reaproveita um lugar igual se existir,
+     * senão cria-o (com "(2)" no nome se já houver outro com o mesmo nome).
      */
     @WorkerThread
     private static long lugarNaRoom(Context context, Lugar escolhido) {

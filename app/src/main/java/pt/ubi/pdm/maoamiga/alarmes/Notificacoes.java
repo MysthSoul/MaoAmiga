@@ -30,7 +30,7 @@ public final class Notificacoes {
     public static final String CANAL_LEMBRETES = "canal_lembretes";
     public static final String CANAL_ALARMES = "canal_alarmes";
     public static final String CANAL_CUIDADOR = "canal_cuidador";
-    /** Notificação obrigatória do serviço de localização: silenciosa e discreta. */
+    /** Canal da notificação fixa do serviço de localização (sem som). */
     public static final String CANAL_LOCALIZACAO = "canal_localizacao";
 
     private Notificacoes() {
@@ -82,7 +82,7 @@ public final class Notificacoes {
         }
         boolean alarme = lembrete.modoAlerta == Lembrete.ALERTA_ALARME;
 
-        // Tocar na notificação abre o ecrã de resposta ("Já tomei"/"Feito" e, se for por hora, "Adiar")
+        // Ao tocar na notificação abre o ecrã de resposta
         PendingIntent piAbrir = PendingIntent.getActivity(context, (int) lembrete.id,
                 AlarmeActivity.criarIntent(context, lembrete, previsto),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
@@ -106,12 +106,12 @@ public final class Notificacoes {
                 .addAction(0, FormatoLembrete.rotuloFeito(context, lembrete),
                         ReceberAcaoNotificacao.criarPendingIntent(context, lembrete.id, previsto,
                                 ReceberAcaoNotificacao.ACAO_FEITO));
-        // Adiar volta a avisar daqui a 10 minutos (também nos lembretes por local), quantas vezes for preciso
+        // Adiar: volta a avisar daqui a 10 minutos (por hora e por local)
         construtor.addAction(0, context.getString(R.string.acao_adiar, GestorAlarmes.MINUTOS_ADIAR),
                 ReceberAcaoNotificacao.criarPendingIntent(context, lembrete.id, previsto,
                         ReceberAcaoNotificacao.ACAO_ADIAR));
         if (alarme) {
-            // Como o despertador: abre o mesmo ecrã por cima de tudo, mesmo bloqueado
+            // No modo alarme o ecrã abre sozinho, mesmo com o telemóvel bloqueado
             construtor.setFullScreenIntent(piAbrir, true);
         }
 
@@ -125,7 +125,7 @@ public final class Notificacoes {
         if (!podeNotificar(context)) {
             return;
         }
-        // Cada paciente tem a sua notificação; um alerta novo do mesmo paciente substitui o anterior
+        // Uma notificação por paciente; um alerta novo substitui o anterior
         int idNotificacao = pacienteId.hashCode();
         PendingIntent abrir = PendingIntent.getActivity(context, idNotificacao,
                 PacienteActivity.criarIntent(context, pacienteId, nomePaciente)

@@ -21,7 +21,7 @@ public class Lugar {
 
     public double longitude;
 
-    /** Rua do sítio escolhido, só para mostrar (pode faltar se não havia internet). */
+    /** Nome da rua, só para mostrar (pode ficar vazio se não havia internet). */
     @Nullable
     public String morada;
 

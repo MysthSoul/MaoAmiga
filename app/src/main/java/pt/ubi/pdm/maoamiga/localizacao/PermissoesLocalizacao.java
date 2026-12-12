@@ -7,9 +7,8 @@ import android.content.pm.PackageManager;
 import androidx.core.content.ContextCompat;
 
 /**
- * Verificações das autorizações de localização.
- * Os avisos por local precisam de duas: localização precisa (enquanto a app está aberta)
- * e localização em segundo plano ("Permitir sempre"), pedida à parte a partir do Android 10.
+ * Verifica as autorizações de localização.
+ * Os avisos por local precisam da localização precisa e do "Permitir sempre".
  */
 public final class PermissoesLocalizacao {
 

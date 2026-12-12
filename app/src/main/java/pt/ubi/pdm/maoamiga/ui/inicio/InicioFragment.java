@@ -26,10 +26,7 @@ import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
 
-/**
- * Ecrã "Hoje": o próximo lembrete em destaque, com as duas ações à mão,
- * o progresso do dia e o que falta fazer mais tarde.
- */
+/** Ecrã "Hoje": o próximo lembrete em destaque, o progresso do dia e o que falta. */
 public class InicioFragment extends Fragment {
 
     private FragmentInicioBinding binding;

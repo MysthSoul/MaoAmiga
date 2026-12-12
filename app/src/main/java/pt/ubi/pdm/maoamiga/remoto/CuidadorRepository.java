@@ -20,10 +20,7 @@ import java.util.UUID;
 
 /**
  * Lado do cuidador: lê os pacientes que acompanha e altera os lembretes deles no Firestore.
- * As alterações chegam ao telemóvel do paciente pela SincronizacaoPaciente.
- * <p>
- * Os métodos "ouvir..." recebem dados em tempo real até a ListenerRegistration ser removida
- * (o ViewModel remove-as em onCleared).
+ * Os métodos "ouvir..." ficam à escuta até a ListenerRegistration ser removida.
  */
 public class CuidadorRepository {
 
@@ -74,7 +71,7 @@ public class CuidadorRepository {
                 .whereArrayContains(CaminhosFirestore.CUIDADORES, uidCuidador);
     }
 
-    // ---------- Pacientes ----------
+    // Pacientes
 
     public ListenerRegistration ouvirPacientes(Resposta<List<Paciente>> resposta) {
         if (uid == null) {
@@ -95,7 +92,7 @@ public class CuidadorRepository {
         });
     }
 
-    /** Ligação: o cuidador escreve o código e fica à espera que o paciente aceite. */
+    /** O cuidador escreve o código e fica à espera que o paciente aceite. */
     public void pedirLigacao(String codigo, Resposta<ResultadoCodigo> resposta) {
         CaminhosFirestore.codigo(codigo).get()
                 .addOnSuccessListener(documento -> {
@@ -120,7 +117,7 @@ public class CuidadorRepository {
                 .addOnFailureListener(e -> resposta.receber(ResultadoCodigo.SEM_INTERNET));
     }
 
-    /** Recebe o estado do código: CODIGO_ACEITE ou CODIGO_RECUSADO (ou null se o código desapareceu). */
+    /** Estado do código: CODIGO_ACEITE, CODIGO_RECUSADO, ou null se o código já não existe. */
     public ListenerRegistration ouvirResposta(String codigo, Resposta<String> resposta) {
         return CaminhosFirestore.codigo(codigo).addSnapshotListener((documento, erro) -> {
             if (documento == null) {
@@ -133,7 +130,7 @@ public class CuidadorRepository {
         });
     }
 
-    /** Não espera pelo servidor: sem rede, a alteração é enviada quando a ligação voltar. */
+    /** Não espera pelo servidor: sem rede, o Firestore envia mais tarde. */
     public void deixarDeAcompanhar(String pacienteId) {
         Map<String, Object> alteracao = new HashMap<>();
         alteracao.put(CaminhosFirestore.CUIDADORES, FieldValue.arrayRemove(uid));
@@ -142,7 +139,7 @@ public class CuidadorRepository {
                 .addOnFailureListener(e -> Log.w(TAG, "Ligação não removida", e));
     }
 
-    // ---------- Dados de um paciente ----------
+    // Dados de um paciente
 
     public ListenerRegistration ouvirLembretes(String pacienteId, Resposta<List<DocumentSnapshot>> resposta) {
         return CaminhosFirestore.lembretes(pacienteId).addSnapshotListener((resultado, erro) -> {
@@ -185,9 +182,9 @@ public class CuidadorRepository {
         CaminhosFirestore.alertas(pacienteId).document(alertaId).update(ConversorRemoto.VISTO, true);
     }
 
-    // ---------- Alterar lembretes do paciente ----------
+    // Alterar lembretes do paciente
 
-    /** Lê um lembrete do paciente para editar. O callback recebe null se já não existir ou sem rede. */
+    /** Lê um lembrete para editar. Recebe null se já não existir ou se não houver rede. */
     public void obterLembrete(String pacienteId, String idRemoto, Resposta<LembreteRemoto> resposta) {
         CaminhosFirestore.lembretes(pacienteId).document(idRemoto).get()
                 .addOnSuccessListener(documento -> {
@@ -199,10 +196,7 @@ public class CuidadorRepository {
                 .addOnFailureListener(e -> resposta.receber(null));
     }
 
-    /**
-     * Os lugares que o paciente já usa (copiados nos lembretes por local), sem repetidos, para o
-     * cuidador os poder escolher sem os marcar outra vez no mapa. Sem rede, a lista vem vazia.
-     */
+    /** Lugares que o paciente já usa (sem repetidos), para o cuidador não ter de os marcar outra vez. */
     public void obterLugaresDoPaciente(String pacienteId, Resposta<List<Lugar>> resposta) {
         CaminhosFirestore.lembretes(pacienteId).get()
                 .addOnSuccessListener(resultado -> {
@@ -230,9 +224,8 @@ public class CuidadorRepository {
     }
 
     /**
-     * Cria (idRemoto == null) ou altera um lembrete do paciente. Nos lembretes por local o lugar vai
-     * copiado no documento; o telemóvel do paciente cria-o nos seus lugares se ainda não existir.
-     * Não espera pelo servidor: sem rede, o Firestore guarda a alteração e envia-a mais tarde.
+     * Cria (idRemoto == null) ou altera um lembrete do paciente. Nos lembretes por local o lugar
+     * vai copiado no documento e o telemóvel do paciente cria-o se ainda não o tiver.
      */
     public void guardarLembrete(String pacienteId, Lembrete lembrete, Lugar lugar) {
         long agora = System.currentTimeMillis();
@@ -252,7 +245,7 @@ public class CuidadorRepository {
         alterar(pacienteId, idRemoto, ConversorRemoto.ATIVO, ativo);
     }
 
-    /** Não apaga o documento: marca-o, para o telemóvel do paciente saber que tem de o apagar. */
+    /** Não apaga o documento, só o marca, para o paciente saber que tem de apagar o lembrete. */
     public void eliminarLembrete(String pacienteId, String idRemoto) {
         alterar(pacienteId, idRemoto, ConversorRemoto.ELIMINADO, true);
     }

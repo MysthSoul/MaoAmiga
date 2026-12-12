@@ -29,11 +29,7 @@ import pt.ubi.pdm.maoamiga.ui.lembretes.EditarLembreteActivity;
 import pt.ubi.pdm.maoamiga.ui.lembretes.LembreteAdapter;
 import pt.ubi.pdm.maoamiga.util.UtilInterface;
 
-/**
- * Cuidador: o dia de um paciente. Mostra os lembretes sem resposta, o que tinha para hoje
- * (feito ou não), os lugares dos lembretes por local num mapa e todos os lembretes,
- * que o cuidador pode criar, alterar, pausar e eliminar.
- */
+/** Cuidador: o dia de um paciente (sem resposta, hoje, mapa dos lugares e todos os lembretes). */
 public class PacienteActivity extends AppCompatActivity {
 
     private static final String EXTRA_PACIENTE_ID = "pt.ubi.pdm.maoamiga.EXTRA_PACIENTE_ID";
@@ -106,7 +102,7 @@ public class PacienteActivity extends AppCompatActivity {
         });
     }
 
-    /** Mapa com os lugares dos lembretes por local (o mesmo lugar usado em vários lembretes aparece uma vez). */
+    /** Mapa com os lugares dos lembretes por local (cada lugar aparece só uma vez). */
     private void prepararMapa() {
         Mapa.preparar(binding.mapaLugares.mapa);
         viewModel.getLugares().observe(this, lugares -> {
@@ -193,7 +189,7 @@ public class PacienteActivity extends AppCompatActivity {
         return super.onOptionsItemSelected(item);
     }
 
-    // ---------- Ciclo de vida do mapa ----------
+    // Ciclo de vida do mapa
 
     @Override
     protected void onResume() {

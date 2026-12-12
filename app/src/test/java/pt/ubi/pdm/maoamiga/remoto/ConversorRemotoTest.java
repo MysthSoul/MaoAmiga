@@ -63,7 +63,7 @@ public class ConversorRemotoTest {
 
         assertEquals(2, lembrete.categoria);
         assertEquals(6, lembrete.intervaloHoras);
-        assertTrue(lembrete.ativo); // campo em falta → valor por omissão
+        assertTrue(lembrete.ativo); // se o campo faltar, fica o valor por omissão
         assertNull(lembrete.descricao);
     }
 

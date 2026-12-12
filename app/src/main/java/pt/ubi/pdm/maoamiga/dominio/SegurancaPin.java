@@ -8,10 +8,7 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/**
- * Guarda o PIN de forma segura: nunca o PIN em si, mas um hash PBKDF2 com um "salt" aleatório.
- * Assim, mesmo que alguém leia os ficheiros da app, não consegue saber o PIN.
- */
+/** Hash do PIN com PBKDF2 e salt aleatório. O PIN em si nunca é guardado. */
 public final class SegurancaPin {
 
     private static final String ALGORITMO = "PBKDF2WithHmacSHA256";
@@ -41,7 +38,7 @@ public final class SegurancaPin {
         }
     }
 
-    /** Compara em tempo constante, para não revelar pistas pelo tempo de resposta. */
+    /** Compara em tempo constante para não dar pistas pelo tempo de resposta. */
     public static boolean verificar(String pin, String salt, String hashGuardado) {
         if (pin == null || salt == null || hashGuardado == null) {
             return false;

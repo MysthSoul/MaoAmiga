@@ -18,10 +18,7 @@ import pt.ubi.pdm.maoamiga.util.UtilInterface;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-/**
- * Paciente: mostra um código de 6 algarismos e o QR correspondente. Quando um cuidador o escreve,
- * pergunta se o aceita; só depois de aceitar o cuidador passa a ver os lembretes.
- */
+/** Paciente: mostra o código e o QR. Quando um cuidador o usa, pergunta se o aceita. */
 public class LigarCuidadorActivity extends AppCompatActivity {
 
     private ActivityLigarCuidadorBinding binding;
@@ -62,7 +59,7 @@ public class LigarCuidadorActivity extends AppCompatActivity {
         if (codigo == null) {
             return;
         }
-        // "482913" → "482 913": mais fácil de ler em voz alta
+        // Mostra "482 913" em vez de "482913", é mais fácil de ler
         binding.textoCodigo.setText(getString(R.string.formato_codigo, codigo.substring(0, 3), codigo.substring(3)));
         binding.textoValidade.setText(getString(R.string.codigo_valido_ate,
                 FormatoLembrete.formatarHora(this, viewModel.getExpiraEm())));

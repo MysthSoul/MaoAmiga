@@ -9,8 +9,8 @@ import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 import pt.ubi.pdm.maoamiga.remoto.SincronizacaoPaciente;
 
 /**
- * MINUTOS_ATE_ALERTA depois da hora de um lembrete: se a pessoa ainda não respondeu "feito",
- * envia um alerta aos cuidadores. Um "Adiar" não conta como resposta.
+ * 30 minutos depois do lembrete: se a pessoa ainda não carregou em "Feito", avisa os cuidadores.
+ * Adiar não conta como resposta.
  */
 public class ReceberVerificacao extends BroadcastReceiver {
 

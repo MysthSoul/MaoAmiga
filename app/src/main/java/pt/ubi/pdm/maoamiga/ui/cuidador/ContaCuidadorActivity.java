@@ -17,10 +17,7 @@ import pt.ubi.pdm.maoamiga.util.Validacao;
 
 import com.google.android.material.snackbar.Snackbar;
 
-/**
- * Cuidador: entrar com uma conta existente ou criar uma nova. Ao contrário do paciente, o cuidador
- * precisa de uma conta "a sério" (email) para continuar a acompanhar se mudar de telemóvel.
- */
+/** Cuidador: entrar ou criar conta. Usa email para não perder o acesso se mudar de telemóvel. */
 public class ContaCuidadorActivity extends AppCompatActivity {
 
     private ActivityContaCuidadorBinding binding;

@@ -12,10 +12,7 @@ import pt.ubi.pdm.maoamiga.remoto.LigacaoPaciente;
 
 import com.google.firebase.firestore.ListenerRegistration;
 
-/**
- * Estado do ecrã "Ligar a um cuidador". O código é criado uma só vez (não muda ao rodar o ecrã)
- * e apagado quando se sai, porque só serve para uma ligação.
- */
+/** Estado do ecrã "Ligar a um cuidador". O código é criado uma vez e apagado quando se sai. */
 public class LigarCuidadorViewModel extends AndroidViewModel {
 
     public enum Estado { A_CRIAR, A_ESPERA, SEM_INTERNET, LIGADO }

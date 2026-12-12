@@ -36,9 +36,28 @@ service cloud.firestore {
         && request.resource.data.diff(resource.data).affectedKeys()
              .hasOnly(['cuidadores', 'nomesCuidadores']);
 
-      // Lembretes, registos e alertas: o paciente e os cuidadores aceites
-      match /{colecao}/{documento} {
-        allow read, write: if ehOPaciente(pacienteId) || ehCuidadorDe(pacienteId);
+      // Lembretes: o paciente faz tudo; o cuidador cria e altera (nunca apaga: marca "eliminado")
+      // e tem de se identificar como autor da alteração
+      match /lembretes/{lembrete} {
+        allow read: if ehOPaciente(pacienteId) || ehCuidadorDe(pacienteId);
+        allow write: if ehOPaciente(pacienteId);
+        allow create, update: if ehCuidadorDe(pacienteId)
+          && request.resource.data.alteradoPor == 'cuidador';
+      }
+
+      // Respostas ("feito"/"adiado"): só o telemóvel do paciente as escreve; o cuidador só lê
+      match /registos/{registo} {
+        allow read: if ehOPaciente(pacienteId) || ehCuidadorDe(pacienteId);
+        allow write: if ehOPaciente(pacienteId);
+      }
+
+      // Alertas: criados pelo paciente; o cuidador só os lê e os marca como vistos
+      match /alertas/{alerta} {
+        allow read: if ehOPaciente(pacienteId) || ehCuidadorDe(pacienteId);
+        allow create, delete: if ehOPaciente(pacienteId);
+        allow update: if ehOPaciente(pacienteId)
+          || (ehCuidadorDe(pacienteId)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['visto']));
       }
     }
 

@@ -5,10 +5,7 @@ import android.content.SharedPreferences;
 
 import pt.ubi.pdm.maoamiga.dominio.SegurancaPin;
 
-/**
- * Perfil local do paciente: nome, PIN (guardado como hash) e se usa a impressão digital.
- * Fica só no telemóvel (SharedPreferences privadas da app); não há conta na internet.
- */
+/** Perfil do paciente (nome, hash do PIN e impressão digital). Fica só no telemóvel. */
 public class PerfilRepository {
 
     public static final int MAX_TENTATIVAS = 5;
@@ -87,9 +84,8 @@ public class PerfilRepository {
     }
 
     /**
-     * Verifica o PIN. Depois de MAX_TENTATIVAS erros seguidos, bloqueia durante BLOQUEIO_MS,
-     * para dificultar adivinhar o PIN por tentativa e erro.
-     * O cálculo do hash é lento de propósito: chamar fora da thread principal.
+     * Verifica o PIN. Depois de MAX_TENTATIVAS erros seguidos bloqueia durante BLOQUEIO_MS.
+     * O hash demora de propósito, por isso não pode ser chamado na thread principal.
      */
     public ResultadoPin verificarPin(String pin, long agora) {
         long bloqueadoAte = preferencias.getLong(CHAVE_BLOQUEADO_ATE, 0);

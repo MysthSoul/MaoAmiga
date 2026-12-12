@@ -20,11 +20,9 @@ import java.util.Calendar;
 import java.util.List;
 
 /**
- * Guarda o estado do formulário que não pertence a nenhuma View (data/hora escolhida,
- * lugar escolhido, lembrete original), para não se perder ao rodar o ecrã.
- * <p>
- * O mesmo formulário serve o cuidador ("modo cuidador"): aí o lembrete é lido e guardado no
- * Firestore do paciente em vez da Room deste telemóvel.
+ * Estado do formulário que não está em nenhuma View (data/hora, lugar, lembrete original),
+ * para não se perder ao rodar o ecrã. No modo cuidador o lembrete é lido e guardado no
+ * Firestore do paciente.
  */
 public class EditarLembreteViewModel extends AndroidViewModel {
 
@@ -42,10 +40,7 @@ public class EditarLembreteViewModel extends AndroidViewModel {
     /** Preenchido só no modo cuidador. */
     private String pacienteId;
     private CuidadorRepository repositorioCuidador;
-    /**
-     * Cuidador: os lugares que o paciente já usa mais os marcados no mapa. Não estão na Room deste
-     * telemóvel, por isso recebem ids provisórios negativos (-1, -2...) só para o formulário.
-     */
+    /** Cuidador: lugares do paciente e os marcados no mapa. Como não estão na Room, usam ids negativos. */
     private final MutableLiveData<List<Lugar>> lugaresDoPaciente = new MutableLiveData<>(new ArrayList<>());
 
     public EditarLembreteViewModel(@NonNull Application application) {
@@ -56,7 +51,7 @@ public class EditarLembreteViewModel extends AndroidViewModel {
         dataHora = proximaHoraCerta();
     }
 
-    /** Ex.: agora 14:20 → 15:00. */
+    /** Ex.: se forem 14:20, sugere as 15:00. */
     private static long proximaHoraCerta() {
         Calendar calendario = Calendar.getInstance();
         calendario.add(Calendar.HOUR_OF_DAY, 1);

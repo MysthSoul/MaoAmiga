@@ -7,8 +7,8 @@ import android.content.Intent;
 import pt.ubi.pdm.maoamiga.data.BaseDados;
 
 /**
- * O Android apaga alarmes e geofences quando o telemóvel reinicia ou a app é atualizada.
- * Este receiver volta a agendá-los a partir do que está guardado no Room.
+ * Quando o telemóvel reinicia (ou a app é atualizada) o Android apaga os alarmes e as geofences,
+ * por isso voltamos a agendá-los a partir da base de dados.
  */
 public class ReceberArranque extends BroadcastReceiver {
 

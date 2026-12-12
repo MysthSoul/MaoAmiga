@@ -5,11 +5,7 @@ import android.content.SharedPreferences;
 
 import pt.ubi.pdm.maoamiga.data.repository.PerfilRepository;
 
-/**
- * Para que é usada a app neste telemóvel: pelo paciente (perfil local com PIN) ou por um
- * cuidador (conta com email). Guarda também se o paciente já tem algum cuidador ligado,
- * para não contactar o Firebase quando não é preciso.
- */
+/** Guarda se a app está a ser usada por um paciente ou por um cuidador, e se o paciente tem cuidadores. */
 public final class Papel {
 
     public enum Tipo { NENHUM, PACIENTE, CUIDADOR }
@@ -42,7 +38,7 @@ public final class Papel {
         preferencias(context).edit().putBoolean(CHAVE_LIGADO, ligado).apply();
     }
 
-    /** Cuidador: instante do alerta mais recente já notificado (para não repetir avisos). */
+    /** Cuidador: hora do último alerta já notificado, para não o repetir. */
     public static long ultimoAlertaNotificado(Context context) {
         return preferencias(context).getLong(CHAVE_ULTIMO_ALERTA, 0);
     }

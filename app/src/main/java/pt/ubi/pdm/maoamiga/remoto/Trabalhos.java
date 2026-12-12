@@ -11,10 +11,8 @@ import androidx.work.WorkManager;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Tarefas periódicas do WorkManager (sobrevivem a reinícios do telemóvel):
- * no paciente ligado, recebe as alterações do cuidador com a app fechada;
- * no cuidador, verifica se há alertas novos e mostra uma notificação.
- * 15 minutos é o intervalo mínimo que o Android permite.
+ * Tarefas periódicas do WorkManager: no paciente recebe as alterações do cuidador e no
+ * cuidador verifica se há alertas novos. 15 minutos é o mínimo que o Android deixa.
  */
 public final class Trabalhos {
 

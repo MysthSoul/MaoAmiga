@@ -14,11 +14,9 @@ import pt.ubi.pdm.maoamiga.localizacao.PermissoesLocalizacao;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /**
- * Pede as autorizações de localização pela ordem que o Android exige:
- * primeiro a localização precisa e, só depois, "Permitir sempre" (segundo plano),
- * com uma explicação antes, porque essa escolha é feita numa página das definições.
- * <p>
- * Tem de ser criado quando a Activity/Fragment é criada (regra do registerForActivityResult).
+ * Pede as autorizações de localização pela ordem que o Android obriga: primeiro a precisa e
+ * depois o "Permitir sempre", com uma explicação antes porque essa escolha é feita nas definições.
+ * Tem de ser criado quando a Activity/Fragment é criada (por causa do registerForActivityResult).
  */
 public class PedidoLocalizacao {
 
@@ -74,7 +72,7 @@ public class PedidoLocalizacao {
 
     private void concluir() {
         if (contexto != null && PermissoesLocalizacao.temTodas(contexto)) {
-            // As zonas de aviso que ficaram por registar sem autorização são registadas agora
+            // Regista as zonas que tinham ficado pendentes por falta de autorização
             Agendador.reagendarTodosEmSegundoPlano(contexto);
         }
         aoMudar.run();

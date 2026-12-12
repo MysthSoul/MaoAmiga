@@ -6,11 +6,7 @@ import pt.ubi.pdm.maoamiga.R;
 import pt.ubi.pdm.maoamiga.data.entity.Lugar;
 import pt.ubi.pdm.maoamiga.util.UtilInterface;
 
-/**
- * Confirmação antes de eliminar um lugar. Diz quantos lembretes também vão ser apagados,
- * porque os lembretes por local deixam de fazer sentido sem o lugar.
- * Usada na lista de lugares e no ecrã de edição.
- */
+/** Confirmação antes de eliminar um lugar. Diz quantos lembretes também vão ser apagados. */
 final class ConfirmarEliminarLugar {
 
     private ConfirmarEliminarLugar() {

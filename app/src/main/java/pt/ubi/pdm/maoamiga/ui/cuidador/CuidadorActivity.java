@@ -32,10 +32,7 @@ import com.google.android.material.snackbar.Snackbar;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Ecrã principal do cuidador: as pessoas que acompanha. Tocar numa abre o dia dela;
- * o botão "Ligar a um paciente" pede o código que o paciente vê no Perfil.
- */
+/** Ecrã principal do cuidador: a lista das pessoas que acompanha. */
 public class CuidadorActivity extends AppCompatActivity {
 
     private ActivityCuidadorBinding binding;
@@ -52,7 +49,7 @@ public class CuidadorActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         if (ContaCuidador.uidCuidador() == null) {
-            // Sessão terminada (ex.: palavra-passe alterada noutro sítio): volta ao arranque
+            // A sessão terminou (ex.: mudou a palavra-passe noutro sítio), volta ao início
             abrirArranque();
             return;
         }

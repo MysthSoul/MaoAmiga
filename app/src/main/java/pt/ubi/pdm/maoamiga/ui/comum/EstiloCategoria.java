@@ -11,8 +11,8 @@ import pt.ubi.pdm.maoamiga.R;
 import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 
 /**
- * Ícone e cores de cada tipo de lembrete, iguais em todos os ecrãs:
- * azul = medicação, lilás = consulta, amarelo = tarefa, verde = compras e lembretes por local.
+ * Ícone e cores de cada tipo de lembrete: azul medicação, lilás consulta, amarelo tarefa,
+ * verde compras e lembretes por local.
  */
 public final class EstiloCategoria {
 

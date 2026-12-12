@@ -34,10 +34,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.firestore.ListenerRegistration;
 
-/**
- * Ecrã principal, com a barra de navegação (Hoje, Lembretes, Lugares, Perfil).
- * Só abre depois de a pessoa entrar; caso contrário reencaminha para o ecrã certo.
- */
+/** Ecrã principal com a barra de navegação. Se a pessoa ainda não entrou, vai para o ecrã de entrada. */
 public class PrincipalActivity extends AppCompatActivity {
 
     private ActivityPrincipalBinding binding;
@@ -125,7 +122,7 @@ public class PrincipalActivity extends AppCompatActivity {
                 .commit();
     }
 
-    /** Sem estas autorizações os lembretes não avisam; as de localização só se pedem quando são precisas. */
+    /** Pede logo as autorizações que fazem falta (as de localização só quando são precisas). */
     private void pedirPermissoesEssenciais() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !Notificacoes.podeNotificar(this)) {
             pedirPermissaoNotificacoes.launch(Manifest.permission.POST_NOTIFICATIONS);

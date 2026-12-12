@@ -9,15 +9,13 @@ import java.util.Map;
 
 /**
  * Converte lembretes e registos entre a Room e os documentos do Firestore.
- * Só usa Map (Java puro), por isso é testado com testes unitários normais.
- * <p>
- * Os ids locais (long da Room) não saem do telemóvel: no Firestore o lembrete é identificado
- * pelo idRemoto, e o lugar de um lembrete por local vai copiado dentro dele (nome, ponto e raio),
- * para o cuidador o ver no mapa e o paciente o poder criar quando é o cuidador a escolhê-lo.
+ * Só usa Map, por isso dá para testar no PC.
+ * No Firestore o lembrete é identificado pelo idRemoto, e nos lembretes por local o lugar
+ * vai copiado lá dentro (nome, ponto e raio).
  */
 public final class ConversorRemoto {
 
-    // Quem fez a última alteração: o paciente só aplica o que vem do cuidador, e vice-versa
+    // Quem fez a última alteração: cada lado só aplica o que veio do outro
     public static final String AUTOR_PACIENTE = "paciente";
     public static final String AUTOR_CUIDADOR = "cuidador";
 
@@ -41,7 +39,7 @@ public final class ConversorRemoto {
     public static final String LUGAR_LONGITUDE = "lugarLongitude";
     public static final String LUGAR_RAIO = "lugarRaio";
     public static final String LUGAR_MORADA = "lugarMorada";
-    /** Marca de "eliminado pelo cuidador": o paciente apaga-o localmente e depois apaga o documento. */
+    /** Marcado quando o cuidador elimina: o paciente apaga o lembrete e depois o documento. */
     public static final String ELIMINADO = "eliminado";
 
     // Campos dos documentos de registos e alertas
@@ -82,10 +80,7 @@ public final class ConversorRemoto {
         return mapa;
     }
 
-    /**
-     * Copia os campos do documento para "destino" (um lembrete novo ou o que já existe na Room).
-     * O lugar não é copiado: nos lembretes por local continua o lugar que o paciente escolheu.
-     */
+    /** Copia os campos do documento para "destino". O lugar não é copiado, fica o que o paciente já tinha. */
     public static void copiarParaLembrete(Map<String, Object> mapa, String idRemoto, Lembrete destino) {
         destino.idRemoto = idRemoto;
         destino.titulo = texto(mapa.get(TITULO), "");
@@ -118,7 +113,7 @@ public final class ConversorRemoto {
         return booleano(mapa.get(ELIMINADO), false);
     }
 
-    /** O lugar copiado no documento (id 0, ainda sem estar na Room), ou null se não tiver. */
+    /** O lugar copiado no documento (ainda sem id), ou null se não houver. */
     public static Lugar lerLugar(Map<String, Object> mapa) {
         Object latitude = mapa.get(LUGAR_LATITUDE);
         Object longitude = mapa.get(LUGAR_LONGITUDE);
@@ -135,7 +130,7 @@ public final class ConversorRemoto {
         return lugar;
     }
 
-    /** Dois lugares são o mesmo se tiverem o mesmo nome e o mesmo ponto (com uma margem de ~10 m). */
+    /** Mesmo lugar = mesmo nome e mais ou menos o mesmo ponto (margem de ~10 m). */
     public static boolean mesmoLugar(Lugar a, Lugar b) {
         final double margem = 0.0001; // cerca de 10 metros
         return a.nome.equalsIgnoreCase(b.nome)
@@ -175,7 +170,7 @@ public final class ConversorRemoto {
         return mapa;
     }
 
-    // ---------- Leitura tolerante: o Firestore devolve números como Long ou Double ----------
+    // O Firestore devolve os números como Long ou Double, por isso lemos com cuidado
 
     static String texto(Object valor, String porOmissao) {
         return valor instanceof String ? (String) valor : porOmissao;

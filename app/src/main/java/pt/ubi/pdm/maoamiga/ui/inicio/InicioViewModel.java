@@ -21,10 +21,7 @@ import pt.ubi.pdm.maoamiga.dominio.Ocorrencia;
 
 import java.util.List;
 
-/**
- * Junta os lembretes e os registos de hoje numa AgendaDoDia, que o ecrã "Hoje" mostra.
- * Sempre que um deles muda na base de dados, a agenda é recalculada.
- */
+/** Junta os lembretes e os registos de hoje numa AgendaDoDia para o ecrã Hoje. */
 public class InicioViewModel extends AndroidViewModel {
 
     private final RegistoRepository registos;

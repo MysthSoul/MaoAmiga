@@ -26,10 +26,8 @@ import java.util.concurrent.TimeUnit;
 
 /**
  * Lado do paciente: ligar e desligar cuidadores.
- * <p>
- * O paciente não cria conta com email: na primeira ligação a app entra no Firebase com uma conta
- * anónima, que fica guardada no telemóvel. A ligação é feita com um código de 6 algarismos
- * (também mostrado em QR) que dura 10 minutos; o cuidador escreve-o e o paciente tem de aceitar.
+ * O paciente usa uma conta anónima do Firebase (não precisa de email). A ligação faz-se com um
+ * código de 6 algarismos (ou QR) que dura 10 minutos, e o paciente tem de aceitar.
  */
 public class LigacaoPaciente {
 
@@ -67,7 +65,7 @@ public class LigacaoPaciente {
         this.context = context.getApplicationContext();
     }
 
-    /** Entra com a conta anónima (só na primeira vez). O callback recebe o uid, ou null sem rede. */
+    /** Entra com a conta anónima (só da primeira vez). Recebe o uid, ou null se não houver rede. */
     private void garantirConta(Resposta<String> resposta) {
         FirebaseUser atual = CaminhosFirestore.utilizador();
         if (atual != null) {
@@ -82,7 +80,7 @@ public class LigacaoPaciente {
                 });
     }
 
-    /** Cria um código novo. O callback recebe o código, ou null se não foi possível (sem rede). */
+    /** Cria um código novo. Recebe null se não foi possível (sem rede). */
     public void criarCodigo(String nomePaciente, Resposta<String> resposta) {
         garantirConta(uid -> {
             if (uid == null) {
@@ -97,7 +95,7 @@ public class LigacaoPaciente {
             dadosCodigo.put(CaminhosFirestore.PACIENTE_ID, uid);
             dadosCodigo.put(CaminhosFirestore.NOME_PACIENTE, nomePaciente);
             dadosCodigo.put(CaminhosFirestore.ESTADO_CODIGO, CaminhosFirestore.CODIGO_ABERTO);
-            // Timestamp (e não um número) para as regras de segurança o compararem com a hora atual
+            // Timestamp para as regras conseguirem comparar com a hora atual
             dadosCodigo.put(CaminhosFirestore.EXPIRA_EM,
                     new Timestamp(new Date(System.currentTimeMillis() + VALIDADE_CODIGO_MS)));
 
@@ -140,7 +138,7 @@ public class LigacaoPaciente {
         }
         Map<String, Object> ligacao = new HashMap<>();
         ligacao.put(CaminhosFirestore.CUIDADORES, FieldValue.arrayUnion(pedido.uidCuidador));
-        // Com update(), um ponto no nome do campo indica um campo dentro do mapa
+        // No update() um ponto no nome do campo quer dizer um campo dentro do mapa
         ligacao.put(CaminhosFirestore.NOMES_CUIDADORES + "." + pedido.uidCuidador, pedido.nomeCuidador);
 
         WriteBatch escrita = CaminhosFirestore.bd().batch();
@@ -165,15 +163,12 @@ public class LigacaoPaciente {
                 .update(CaminhosFirestore.ESTADO_CODIGO, CaminhosFirestore.CODIGO_RECUSADO);
     }
 
-    /** O código só serve uma vez: apaga-se ao sair do ecrã. */
+    /** O código só serve uma vez, por isso apaga-se ao sair do ecrã. */
     public void apagarCodigo(String codigo) {
         CaminhosFirestore.codigo(codigo).delete();
     }
 
-    /**
-     * Cuidadores ligados, sempre atualizados (também quando um cuidador deixa de acompanhar).
-     * Devolve null se o paciente nunca entrou no Firebase (logo não tem cuidadores).
-     */
+    /** Lista de cuidadores, sempre atualizada. Devolve null se o paciente nunca entrou no Firebase. */
     public ListenerRegistration ouvirCuidadores(Resposta<List<Cuidador>> resposta) {
         String uid = CaminhosFirestore.uid();
         if (uid == null) {
@@ -231,7 +226,7 @@ public class LigacaoPaciente {
         Map<String, Object> alteracao = new HashMap<>();
         alteracao.put(CaminhosFirestore.CUIDADORES, new ArrayList<String>());
         alteracao.put(CaminhosFirestore.NOMES_CUIDADORES, new HashMap<String, String>());
-        // Só sai da conta depois de a alteração chegar ao servidor (ou falhar), senão perdia-se
+        // Só saímos da conta depois de a alteração chegar ao servidor, senão perdia-se
         CaminhosFirestore.paciente(uid).update(alteracao)
                 .addOnCompleteListener(tarefa -> FirebaseAuth.getInstance().signOut());
     }

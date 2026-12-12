@@ -4,7 +4,7 @@ import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 
 /**
  * Uma vez concreta em que um lembrete toca (ex.: "Tomar Brufen" hoje às 14:00).
- * Os lembretes por local não têm hora: nesse caso "instante" é 0.
+ * Nos lembretes por local o instante é 0.
  */
 public class Ocorrencia {
 

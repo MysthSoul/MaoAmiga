@@ -7,16 +7,15 @@ import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 /**
- * Onde fica cada coisa no Firestore. Estrutura:
+ * Caminhos no Firestore:
  * <pre>
  * pacientes/{uid do paciente}            nome, cuidadores[], nomesCuidadores{uid: nome}
  *     lembretes/{idRemoto}               cópia dos lembretes (ver ConversorRemoto)
  *     registos/{automático}              respostas "feito" / "adiado"
  *     alertas/{automático}               lembretes sem resposta 30 min depois
- * codigos/{6 algarismos}                 pedido de ligação temporário (10 minutos)
+ * codigos/{6 algarismos}                 pedido de ligação (dura 10 minutos)
  * </pre>
- * As regras de segurança (firestore.rules, na raiz do projeto) só deixam ler e escrever
- * os dados de um paciente ao próprio paciente e aos cuidadores que ele aceitou.
+ * As regras (firestore.rules) só deixam o paciente e os cuidadores aceites aceder aos dados dele.
  */
 public final class CaminhosFirestore {
 
@@ -39,7 +38,7 @@ public final class CaminhosFirestore {
     public static final String CUIDADOR_UID = "cuidadorUid";
     public static final String CUIDADOR_NOME = "cuidadorNome";
 
-    // Estados do código: aberto → pedido (o cuidador escreveu-o) → aceite ou recusado
+    // Estados do código: aberto, pedido (o cuidador escreveu-o), aceite ou recusado
     public static final String CODIGO_ABERTO = "aberto";
     public static final String CODIGO_PEDIDO = "pedido";
     public static final String CODIGO_ACEITE = "aceite";
@@ -52,7 +51,7 @@ public final class CaminhosFirestore {
         return FirebaseFirestore.getInstance();
     }
 
-    /** Utilizador com sessão iniciada neste telemóvel (anónimo no paciente, com email no cuidador). */
+    /** Utilizador com sessão iniciada (anónimo no paciente, com email no cuidador). */
     public static FirebaseUser utilizador() {
         return FirebaseAuth.getInstance().getCurrentUser();
     }

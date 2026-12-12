@@ -25,8 +25,8 @@ import pt.ubi.pdm.maoamiga.util.UtilInterface;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 /**
- * Ecrã de arranque da app. Na primeira vez pergunta para quem é a app (BoasVindasActivity);
- * o cuidador segue para a sua conta; o paciente entra com o PIN de 4 algarismos ou a impressão digital.
+ * Ecrã de arranque. Da primeira vez pergunta para quem é a app; depois o paciente entra com
+ * o PIN ou a impressão digital e o cuidador vai para a sua conta.
  */
 public class EntrarActivity extends AppCompatActivity {
 
@@ -36,7 +36,7 @@ public class EntrarActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // O mesmo ecrã de arranque serve os dois papéis: cada um segue para o seu lado da app
+        // Cada papel segue para o seu lado da app
         Papel.Tipo papel = Papel.obter(this);
         if (papel == Papel.Tipo.NENHUM) {
             abrir(BoasVindasActivity.class);
@@ -115,8 +115,8 @@ public class EntrarActivity extends AppCompatActivity {
     }
 
     /**
-     * Sem servidor não há recuperação por email: com impressão digital define-se um PIN novo;
-     * sem ela, a única saída é recomeçar (com confirmação, porque apaga tudo).
+     * Como não há servidor, não há recuperação por email: com impressão digital define-se um PIN
+     * novo; sem ela, a única hipótese é recomeçar (pede confirmação porque apaga tudo).
      */
     private void esqueciPin() {
         if (viewModel.isBiometriaAtiva() && Biometria.disponivel(this)) {

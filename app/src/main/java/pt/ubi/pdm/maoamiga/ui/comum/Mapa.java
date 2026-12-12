@@ -24,9 +24,8 @@ import java.io.File;
 import java.util.List;
 
 /**
- * Mapa OpenStreetMap (biblioteca osmdroid): não precisa de chave nem de conta.
- * As imagens do mapa precisam de internet, mas ficam em cache; sem rede o mapa
- * aparece cinzento e o resto da app continua a funcionar.
+ * Mapa do OpenStreetMap (osmdroid), não precisa de chave.
+ * Sem internet o mapa fica cinzento, mas o resto da app funciona.
  */
 public final class Mapa {
 
@@ -44,7 +43,7 @@ public final class Mapa {
         IConfigurationProvider configuracao = Configuration.getInstance();
         // O OpenStreetMap exige que cada app se identifique
         configuracao.setUserAgentValue(context.getPackageName());
-        // Cache dentro da pasta privada da app: não pede autorização de armazenamento
+        // A cache fica na pasta privada da app, assim não é preciso pedir autorização
         File base = new File(context.getCacheDir(), "osmdroid");
         configuracao.setOsmdroidBasePath(base);
         configuracao.setOsmdroidTileCache(new File(base, "tiles"));
@@ -53,14 +52,14 @@ public final class Mapa {
     @SuppressLint("ClickableViewAccessibility")
     public static void preparar(MapView mapa) {
         mapa.setTileSource(TileSourceFactory.MAPNIK);
-        // Aproximar/afastar: com dois dedos, com toque duplo ou com os botões + e −
+        // Dá para aproximar com dois dedos, com toque duplo ou com os botões + e -
         mapa.setMultiTouchControls(true);
         mapa.getZoomController().setVisibility(CustomZoomButtonsController.Visibility.ALWAYS);
         mapa.setMinZoomLevel(4.0);
         mapa.setMaxZoomLevel(19.0); // o OpenStreetMap não tem imagens com mais detalhe
         mapa.getController().setZoom(ZOOM_CIDADE);
         mapa.getController().setCenter(CENTRO_POR_OMISSAO);
-        // Dentro de um ecrã que faz scroll, o gesto de arrastar fica para o mapa
+        // Quando o mapa está dentro de um ScrollView, o arrastar fica para o mapa
         mapa.setOnTouchListener((vista, evento) -> {
             if (evento.getAction() == MotionEvent.ACTION_DOWN && vista.getParent() != null) {
                 vista.getParent().requestDisallowInterceptTouchEvent(true);

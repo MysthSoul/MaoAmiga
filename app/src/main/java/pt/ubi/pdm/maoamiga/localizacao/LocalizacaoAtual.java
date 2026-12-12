@@ -10,9 +10,7 @@ import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.location.Priority;
 import com.google.android.gms.tasks.CancellationTokenSource;
 
-/**
- * Obtém a posição atual do telemóvel (GPS), para criar um lugar sem precisar de mapa nem de internet.
- */
+/** Vai buscar a posição atual (GPS). Funciona sem internet. */
 public final class LocalizacaoAtual {
 
     private LocalizacaoAtual() {

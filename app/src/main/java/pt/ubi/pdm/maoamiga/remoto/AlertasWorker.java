@@ -16,9 +16,9 @@ import com.google.firebase.firestore.QuerySnapshot;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Cuidador: procura alertas novos de todos os pacientes que acompanha e mostra uma notificação
- * por cada um. Sem Cloud Functions (plano pago) não há notificações "push"; esta verificação
- * periódica é a alternativa gratuita.
+ * Cuidador: vê se há alertas novos dos pacientes e mostra uma notificação.
+ * Sem Cloud Functions (só no plano pago) não há notificações push, por isso
+ * verificamos de 15 em 15 minutos.
  */
 public class AlertasWorker extends Worker {
 

@@ -8,10 +8,7 @@ import com.google.zxing.WriterException;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 
-/**
- * Códigos QR da ligação paciente–cuidador. O QR leva só o código de 6 algarismos com um prefixo,
- * para a app reconhecer os seus próprios QR e ignorar outros.
- */
+/** QR da ligação paciente-cuidador. Leva o código com um prefixo para a app ignorar outros QR. */
 public final class Qr {
 
     private static final String PREFIXO = "helpinghand:";

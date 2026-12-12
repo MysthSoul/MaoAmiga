@@ -12,7 +12,7 @@ import java.util.Calendar;
 import java.util.TimeZone;
 
 /**
- * Testes unitários (correm no PC, sem emulador): botão direito na pasta "test" → Run Tests.
+ * Testes do cálculo das ocorrências. Correm no PC, sem emulador.
  */
 public class CalculadoraOcorrenciasTest {
 
@@ -137,7 +137,7 @@ public class CalculadoraOcorrenciasTest {
         assertEquals(-1, CalculadoraOcorrencias.proxima(l, inicio));
     }
 
-    /** Lembrete diário à 01:30: na noite da hora de verão a 01:30 não existe, mas nos dias seguintes volta à 01:30. */
+    /** Na noite da mudança para a hora de verão a 01:30 não existe; nos dias seguintes tem de voltar à 01:30. */
     @Test
     public void diario_depoisDaHoraQueNaoExiste_voltaAHoraCerta() {
         Lembrete l = lembrete(instante(2026, 3, 1, 1, 30), Lembrete.REPETE_DIARIO);

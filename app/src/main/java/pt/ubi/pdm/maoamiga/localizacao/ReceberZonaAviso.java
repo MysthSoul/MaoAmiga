@@ -16,9 +16,7 @@ import com.google.android.gms.location.GeofencingEvent;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Recebe do sistema o aviso de que a pessoa chegou a (ou saiu de) um lugar e mostra o lembrete.
- */
+/** Recebe o aviso do sistema quando a pessoa chega a um lugar ou sai dele, e mostra o lembrete. */
 public class ReceberZonaAviso extends BroadcastReceiver {
 
     private static final String TAG = "ReceberZonaAviso";

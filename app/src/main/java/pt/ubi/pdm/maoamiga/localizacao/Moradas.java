@@ -14,9 +14,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Converte entre nomes de ruas e pontos no mapa com o Geocoder do Android (não precisa de chave).
- * Precisa de internet: sem rede, ou se o telemóvel não tiver o serviço, devolve null e quem chama
- * mostra uma mensagem; nunca lança exceções para a interface.
+ * Converte nomes de ruas em pontos do mapa e vice-versa, com o Geocoder do Android.
+ * Precisa de internet; se falhar devolve null e quem chama mostra uma mensagem.
  */
 public final class Moradas {
 
@@ -61,8 +60,8 @@ public final class Moradas {
         }, resposta);
     }
 
-    // As versões síncronas estão marcadas como obsoletas a partir do Android 13, mas continuam a
-    // funcionar e são as únicas disponíveis no minSdk 29. Correm sempre fora da thread principal.
+    // Estes métodos estão obsoletos a partir do Android 13, mas são os únicos que há no minSdk 29.
+    // Correm sempre fora da thread principal.
     @SuppressWarnings("deprecation")
     @Nullable
     private static List<Address> pesquisarNome(Context context, String texto) {
@@ -94,7 +93,7 @@ public final class Moradas {
         return enderecos == null || enderecos.isEmpty() ? null : enderecos.get(0);
     }
 
-    /** "Rua X 12, Covilhã" — mais curto do que a linha completa, que inclui código postal e país. */
+    /** Ex.: "Rua X 12, Covilhã" (sem código postal nem país). */
     private static String descrever(Address endereco) {
         StringBuilder texto = new StringBuilder();
         if (endereco.getThoroughfare() != null) {

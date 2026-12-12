@@ -9,10 +9,7 @@ import pt.ubi.pdm.maoamiga.remoto.CuidadorRepository;
 
 import com.google.firebase.firestore.ListenerRegistration;
 
-/**
- * Pedido de ligação do cuidador: envia o código e espera pela resposta do paciente.
- * Fica no ViewModel para a espera não se perder ao rodar o ecrã.
- */
+/** Envia o código e espera pela resposta do paciente. Fica no ViewModel para não se perder ao rodar o ecrã. */
 public class LigarPacienteViewModel extends ViewModel {
 
     public enum Estado { INICIO, A_ENVIAR, A_ESPERA, ACEITE, RECUSADO, CANCELADO, NAO_EXISTE, EXPIRADO, SEM_INTERNET }

@@ -13,10 +13,7 @@ import pt.ubi.pdm.maoamiga.R;
 import pt.ubi.pdm.maoamiga.databinding.ItemPessoaBinding;
 import pt.ubi.pdm.maoamiga.util.Resposta;
 
-/**
- * Lista de pessoas com inicial, nome e botão de remover. Serve os cuidadores no Perfil do
- * paciente e os pacientes no ecrã do cuidador.
- */
+/** Lista de pessoas (inicial, nome e botão de remover). Usada para os cuidadores e para os pacientes. */
 public class PessoaAdapter extends ListAdapter<PessoaAdapter.Pessoa, PessoaAdapter.PessoaViewHolder> {
 
     public static final class Pessoa {

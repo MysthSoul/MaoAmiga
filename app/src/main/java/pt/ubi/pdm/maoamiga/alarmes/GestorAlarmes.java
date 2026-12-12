@@ -11,14 +11,10 @@ import pt.ubi.pdm.maoamiga.dominio.CalculadoraOcorrencias;
 import pt.ubi.pdm.maoamiga.ui.PrincipalActivity;
 
 /**
- * Agenda e cancela os alarmes dos lembretes por hora no AlarmManager.
- * <p>
- * Os lembretes em modo "Alarme com som" usam setAlarmClock(): o Android trata-os como o
- * despertador do telemóvel (ícone do relógio, toca em modo de poupança de energia e aparece
- * como "próximo alarme"). Os de "Notificação" usam um alarme exato normal.
- * <p>
- * Cada lembrete tem dois PendingIntent possíveis, o normal e o adiado, para que
- * "Adiar" não apague a repetição seguinte.
+ * Agenda e cancela os alarmes dos lembretes por hora.
+ * No modo "Alarme" usamos setAlarmClock(), que o Android trata como um despertador e deixa tocar
+ * mesmo em poupança de energia. No modo "Notificação" é um alarme exato normal.
+ * Cada lembrete tem dois PendingIntent (normal e adiado) para o "Adiar" não apagar a repetição seguinte.
  */
 public final class GestorAlarmes {
 
@@ -41,10 +37,7 @@ public final class GestorAlarmes {
         }
     }
 
-    /**
-     * Volta a avisar daqui a MINUTOS_ADIAR minutos. A ocorrência continua a ser a mesma
-     * ("previsto"), para que o "Já tomei" seguinte conte para a hora certa.
-     */
+    /** Volta a avisar daqui a MINUTOS_ADIAR minutos, mantendo a hora prevista para o registo ficar certo. */
     public static void adiar(Context context, Lembrete lembrete, long previsto) {
         long quando = System.currentTimeMillis() + MINUTOS_ADIAR * 60_000L;
         agendarEm(context, lembrete, quando, previsto, true);
@@ -57,10 +50,7 @@ public final class GestorAlarmes {
         alarmManager.cancel(criarPendingIntent(context, lembreteId, 0, true));
     }
 
-    /**
-     * Com cuidador ligado: daqui a MINUTOS_ATE_ALERTA minutos verifica se a ocorrência teve
-     * resposta; se não teve, o cuidador é avisado. Não precisa de ser exato (alarme normal).
-     */
+    /** Se houver cuidador, verifica daqui a 30 minutos se a pessoa respondeu. Não precisa de ser exato. */
     public static void agendarVerificacao(Context context, Lembrete lembrete, long previsto) {
         Intent intent = new Intent(context, ReceberVerificacao.class)
                 .putExtra(EXTRA_LEMBRETE_ID, lembrete.id)
@@ -83,7 +73,7 @@ public final class GestorAlarmes {
         PendingIntent pendingIntent = criarPendingIntent(context, lembrete.id, previsto, adiado);
 
         if (!podeAgendarExatos(context)) {
-            // Sem autorização de alarmes exatos (Android 12): toca, mas pode atrasar alguns minutos
+            // Sem permissão de alarmes exatos (Android 12) toca na mesma, mas pode atrasar uns minutos
             alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, quando, pendingIntent);
         } else if (lembrete.modoAlerta == Lembrete.ALERTA_ALARME) {
             AlarmManager.AlarmClockInfo info =

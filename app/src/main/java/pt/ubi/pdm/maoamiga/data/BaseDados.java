@@ -16,16 +16,13 @@ import pt.ubi.pdm.maoamiga.data.entity.Registo;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/**
- * Base de dados local (Room sobre SQLite). Os dados ficam no telemóvel e mantêm-se
- * depois de fechar a app ou de reiniciar o telemóvel.
- */
+/** Base de dados local (Room). */
 @Database(entities = {Lembrete.class, Lugar.class, Registo.class}, version = 4, exportSchema = false)
 public abstract class BaseDados extends RoomDatabase {
 
     private static final String NOME_FICHEIRO = "mao_amiga.db";
 
-    /** O Room não permite escrever na thread principal: as escritas são feitas aqui. */
+    /** Executor para as escritas, porque o Room não deixa escrever na thread principal. */
     public static final ExecutorService EXECUTOR = Executors.newFixedThreadPool(4);
 
     private static volatile BaseDados instancia;
@@ -42,8 +39,8 @@ public abstract class BaseDados extends RoomDatabase {
                 if (instancia == null) {
                     instancia = Room.databaseBuilder(context.getApplicationContext(),
                                     BaseDados.class, NOME_FICHEIRO)
-                            // Ainda não há versões publicadas: ao mudar o esquema recomeça-se do zero.
-                            // Numa versão publicada, isto seria substituído por migrações (Migration).
+                            // Como ainda não há versões publicadas, ao mudar o esquema a base de dados é recriada.
+                            // Numa versão publicada teríamos de escrever migrações.
                             .fallbackToDestructiveMigration()
                             .build();
                 }

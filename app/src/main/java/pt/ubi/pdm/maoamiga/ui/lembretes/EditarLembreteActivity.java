@@ -46,11 +46,9 @@ import java.util.Calendar;
 import java.util.List;
 
 /**
- * Criar (id = 0) ou editar um lembrete, num assistente de 3 passos (como nos wireframes):
- * 1. O quê (título, nota, categoria) → 2. Quando (hora ou local) → 3. Confirmar (resumo e como avisar).
- * Cada passo só avança se estiver válido; "voltar" recua um passo em vez de sair.
- * Também é usado pelo cuidador para os lembretes do paciente (criarIntentCuidador); aí os lugares
- * são os que o paciente já usa ou um novo marcado no mapa.
+ * Criar ou editar um lembrete, num assistente de 3 passos: O quê, Quando e Confirmar.
+ * Cada passo só avança se estiver válido, e o "voltar" recua um passo em vez de sair.
+ * O cuidador usa o mesmo ecrã para os lembretes do paciente (criarIntentCuidador).
  */
 public class EditarLembreteActivity extends AppCompatActivity {
 
@@ -70,7 +68,7 @@ public class EditarLembreteActivity extends AppCompatActivity {
         return new Intent(context, EditarLembreteActivity.class).putExtra(EXTRA_ID, id);
     }
 
-    /** Cuidador: criar (idRemoto == null) ou editar um lembrete por hora do paciente. */
+    /** Cuidador: criar (idRemoto == null) ou editar um lembrete do paciente. */
     public static Intent criarIntentCuidador(Context context, String pacienteId, String idRemoto) {
         return new Intent(context, EditarLembreteActivity.class)
                 .putExtra(EXTRA_PACIENTE_ID, pacienteId)
@@ -139,7 +137,7 @@ public class EditarLembreteActivity extends AppCompatActivity {
         configurarEventos();
         viewModel.getLugares().observe(this, this::atualizarLugares);
 
-        // Só lê da base de dados na primeira vez; ao rodar o ecrã as Views guardam o que foi escrito
+        // Só lemos da base de dados da primeira vez; ao rodar o ecrã as Views guardam o que já foi escrito
         if (aEditar && !viewModel.isCarregado()) {
             carregarLembrete();
         }
@@ -152,7 +150,7 @@ public class EditarLembreteActivity extends AppCompatActivity {
     @Override
     protected void onRestoreInstanceState(@NonNull Bundle savedInstanceState) {
         super.onRestoreInstanceState(savedInstanceState);
-        // Os botões e chips só repõem a escolha agora: os painéis têm de acompanhar
+        // Os botões e chips só repõem a escolha agora, por isso os painéis são atualizados aqui
         atualizarPaineis();
         if (viewModel.getPasso() == PASSO_CONFIRMAR) {
             preencherResumo();
@@ -234,7 +232,7 @@ public class EditarLembreteActivity extends AppCompatActivity {
         binding.botaoContinuar.setOnClickListener(v -> continuar());
     }
 
-    // ---------- Passos ----------
+    // Passos
 
     private void mostrarPasso(int passo) {
         viewModel.setPasso(passo);
@@ -279,7 +277,7 @@ public class EditarLembreteActivity extends AppCompatActivity {
         }
     }
 
-    // ---------- Validação ----------
+    // Validação
 
     private boolean validarOQue() {
         boolean temErros = UtilInterface.mostrarErro(binding.campoTitulo,
@@ -324,7 +322,7 @@ public class EditarLembreteActivity extends AppCompatActivity {
         Snackbar.make(binding.getRoot(), R.string.erro_corrigir_campos, Snackbar.LENGTH_SHORT).show();
     }
 
-    // ---------- Formulário ----------
+    // Formulário
 
     /** Copia os valores do lembrete guardado para o formulário. */
     private void preencher(Lembrete lembrete) {
@@ -348,10 +346,7 @@ public class EditarLembreteActivity extends AppCompatActivity {
         atualizarBotoesDataHora();
     }
 
-    /**
-     * Cria (ou atualiza) o lembrete a partir do que está no formulário.
-     * Usado no resumo do passo 3 e ao guardar, para os dois mostrarem exatamente o mesmo.
-     */
+    /** Lê o formulário e devolve o lembrete. Usado no resumo e ao guardar, para os dois baterem certo. */
     private Lembrete lerFormulario() {
         Lembrete lembrete = viewModel.getOriginal() != null ? viewModel.getOriginal() : new Lembrete();
         String descricao = UtilInterface.lerTexto(binding.campoDescricao);
@@ -366,8 +361,8 @@ public class EditarLembreteActivity extends AppCompatActivity {
             lembrete.lugarId = viewModel.getLugarSelecionado();
             lembrete.eventoLocal = binding.grupoEvento.getCheckedButtonId() == R.id.botao_ao_sair
                     ? Lembrete.EVENTO_SAIR : Lembrete.EVENTO_ENTRAR;
-            // Nos lembretes por local, "Sempre que lá passar" guarda-se como REPETE_DIARIO (repete);
-            // não há hora, por isso a CalculadoraOcorrencias não é usada para eles.
+            // Nos lembretes por local, "Sempre que lá passar" guarda-se como REPETE_DIARIO.
+            // Como não têm hora, a CalculadoraOcorrencias não é usada para eles.
             lembrete.repeticao = binding.grupoRepeticaoLocal.getCheckedChipId() == R.id.chip_local_sempre
                     ? Lembrete.REPETE_DIARIO : Lembrete.REPETE_NUNCA;
             lembrete.intervaloHoras = 0;

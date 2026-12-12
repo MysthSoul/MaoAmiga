@@ -20,10 +20,7 @@ import pt.ubi.pdm.maoamiga.util.FormatoLembrete;
 
 import java.util.Locale;
 
-/**
- * Ecrã de alarme em ecrã inteiro, como o despertador do telemóvel.
- * Aparece por cima do ecrã de bloqueio e não pede o PIN, para responder depressa.
- */
+/** Ecrã do alarme aparece por cima do ecrã de bloqueio e nao pede o PIN para se responder logo */
 public class AlarmeActivity extends AppCompatActivity {
 
     private static final String EXTRA_TITULO = "pt.ubi.pdm.maoamiga.EXTRA_TITULO";

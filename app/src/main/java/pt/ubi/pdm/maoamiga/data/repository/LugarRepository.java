@@ -38,10 +38,7 @@ public class LugarRepository {
         return dao.obterPorId(id);
     }
 
-    /**
-     * Guarda o lugar se não houver outro com o mesmo nome.
-     * O callback recebe true se guardou, false se o nome já existe.
-     */
+    /** Guarda o lugar se não houver outro com o mesmo nome (nesse caso o callback recebe false). */
     public void guardar(Lugar lugar, Resposta<Boolean> resultado) {
         BaseDados.EXECUTOR.execute(() -> {
             boolean nomeRepetido = dao.contarComNomeSync(lugar.nome, lugar.id) > 0;
@@ -51,7 +48,7 @@ public class LugarRepository {
                     lugar.id = dao.inserir(lugar);
                 } else {
                     dao.atualizar(lugar);
-                    // As zonas de aviso dos lembretes deste lugar têm de seguir as novas coordenadas
+                    // Se as coordenadas mudaram, as zonas dos lembretes deste lugar também têm de mudar
                     for (Lembrete lembrete : lembreteDao.obterPorLugarSync(lugar.id)) {
                         Agendador.atualizar(context, lembrete);
                     }

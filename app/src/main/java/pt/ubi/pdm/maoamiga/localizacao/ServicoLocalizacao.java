@@ -29,33 +29,27 @@ import pt.ubi.pdm.maoamiga.alarmes.Notificacoes;
 import pt.ubi.pdm.maoamiga.ui.entrada.EntrarActivity;
 
 /**
- * Serviço em primeiro plano que mantém um pedido de localização ativo enquanto existem lembretes
- * por local ativos (é o Agendador que o liga e desliga).
- * <p>
- * Porquê: o Android limita a localização das apps em segundo plano a poucas vezes por hora, e as zonas
- * de aviso (geofences) só são verificadas quando alguma app pede a localização. Sem este serviço, os
- * avisos só chegavam quando outra app (ex.: Google Maps) estava aberta.
- * <p>
- * A posição recebida não é usada, guardada nem enviada (nem para o Firebase): quem deteta a chegada ou a
- * saída continua a ser o geofencing, e quem mostra o aviso continua a ser o ReceberZonaAviso. Assim não há
- * avisos duplicados. A única notificação nova é a obrigatória do serviço, num canal silencioso.
+ * Serviço em primeiro plano que fica a pedir a localização enquanto houver lembretes por local.
+ * Sem isto, com a app fechada o Android quase não atualiza a localização e as geofences só
+ * disparavam quando outra app (por exemplo o Google Maps) estava aberta.
+ * A posição não é usada nem enviada para lado nenhum: quem deteta a entrada/saída é o geofencing.
  */
 public class ServicoLocalizacao extends Service {
 
     private static final String TAG = "ServicoLocalizacao";
-    /** Fora da gama dos ids dos lembretes, usados como ids das notificações dos avisos. */
+    /** Id alto para não chocar com os ids das notificações dos lembretes. */
     private static final int ID_NOTIFICACAO = Integer.MAX_VALUE - 1;
     private static final long INTERVALO_MS = 60_000L;
 
     private final LocationCallback ouvinte = new LocationCallback() {
         @Override
         public void onLocationResult(@NonNull LocationResult resultado) {
-            // Intencionalmente vazio: basta haver um pedido ativo para o sistema verificar as zonas
+            // Não fazemos nada com a posição, só precisamos que o pedido exista
         }
     };
     private boolean aPedir;
 
-    /** Arranca o serviço (se ainda não estiver a correr). Seguro de chamar várias vezes. */
+    /** Arranca o serviço. Pode ser chamado várias vezes sem problema. */
     public static void iniciar(Context context) {
         if (!PermissoesLocalizacao.temTodas(context)) {
             Log.i(TAG, "Sem autorização de localização: o serviço não arranca");
@@ -64,8 +58,8 @@ public class ServicoLocalizacao extends Service {
         try {
             ContextCompat.startForegroundService(context, new Intent(context, ServicoLocalizacao.class));
         } catch (IllegalStateException | SecurityException e) {
-            // Android 12+: não pode arrancar com a app em segundo plano. Arranca quando a app for aberta
-            // (Agendador.verificarAoAbrir); até lá, as zonas continuam registadas, só com mais atraso.
+            // A partir do Android 12 não dá para arrancar com a app em segundo plano.
+            // Nesse caso arranca da próxima vez que a app for aberta (Agendador.verificarAoAbrir).
             Log.w(TAG, "Não foi possível arrancar o serviço agora", e);
         }
     }
@@ -99,7 +93,7 @@ public class ServicoLocalizacao extends Service {
         LocationRequest pedido = new LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, INTERVALO_MS)
                 .setMinUpdateIntervalMillis(INTERVALO_MS / 2)
                 .build();
-        // Diagnóstico: avisa no Logcat se a localização do telemóvel estiver desligada ou sem precisão
+        // Só para diagnóstico: avisa no Logcat se a localização do telemóvel estiver desligada
         LocationServices.getSettingsClient(this)
                 .checkLocationSettings(new LocationSettingsRequest.Builder().addLocationRequest(pedido).build())
                 .addOnSuccessListener(r -> Log.i(TAG, "Definições de localização do telemóvel: OK"))

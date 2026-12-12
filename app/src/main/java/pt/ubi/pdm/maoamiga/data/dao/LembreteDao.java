@@ -12,9 +12,8 @@ import pt.ubi.pdm.maoamiga.data.entity.Lembrete;
 import java.util.List;
 
 /**
- * Acesso à tabela de lembretes.
- * Os métodos que devolvem LiveData correm em segundo plano automaticamente;
- * os métodos terminados em "Sync" têm de ser chamados fora da thread principal.
+ * Consultas da tabela de lembretes.
+ * Os métodos acabados em "Sync" têm de correr fora da thread principal.
  */
 @Dao
 public interface LembreteDao {

@@ -22,9 +22,8 @@ import com.google.mlkit.vision.codescanner.GmsBarcodeScannerOptions;
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning;
 
 /**
- * Cuidador: ligar-se a um paciente com o código de 6 algarismos, escrito ou lido do QR.
- * O leitor de QR é o do Google Play Services: abre a câmara num ecrã próprio, por isso a app
- * não precisa de pedir autorização para usar a câmara.
+ * Cuidador: ligar-se a um paciente com o código escrito ou lido do QR.
+ * O leitor do Play Services abre a câmara sozinho, por isso não pedimos autorização.
  */
 public class LigarPacienteActivity extends AppCompatActivity {
 

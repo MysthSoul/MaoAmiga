@@ -22,10 +22,8 @@ import java.util.Map;
 
 /**
  * O dia de um paciente visto pelo cuidador, em tempo real.
- * <p>
- * Os documentos do Firestore são convertidos para as mesmas classes da Room (Lembrete, Registo,
- * Lugar), para reutilizar a AgendaDoDia e os adapters do lado do paciente. Como estes objetos não
- * vêm da Room, recebem ids locais provisórios (1, 2, 3...) só para os ligar entre si.
+ * Os documentos do Firestore são convertidos para as classes da Room para reaproveitar a
+ * AgendaDoDia e os adapters. Como não vêm da Room, levam ids provisórios (1, 2, 3...).
  */
 public class PacienteViewModel extends ViewModel {
 
@@ -44,7 +42,7 @@ public class PacienteViewModel extends ViewModel {
     private final List<ListenerRegistration> ouvintes = new ArrayList<>();
 
     private String pacienteId;
-    /** idRemoto → id provisório. Nunca é limpo, para cada lembrete manter o mesmo id nas listas. */
+    /** idRemoto -> id provisório. Nunca se limpa, para cada lembrete manter o mesmo id. */
     private final Map<String, Long> idsLocais = new HashMap<>();
     private List<DocumentSnapshot> documentosRegistos = new ArrayList<>();
 
@@ -79,7 +77,7 @@ public class PacienteViewModel extends ViewModel {
             Lembrete lembrete = ConversorRemoto.mapaParaLembrete(dados, documento.getId(), id);
             Lugar lugar = lembrete.porLocal() ? ConversorRemoto.lerLugar(dados) : null;
             if (lugar != null) {
-                // Um "lugar" por lembrete, com o mesmo id provisório: é o que os adapters usam para o nome
+                // Um lugar por lembrete, com o mesmo id provisório (é o que os adapters usam para o nome)
                 lugar.id = id;
                 listaLugares.add(lugar);
                 lembrete.lugarId = id;

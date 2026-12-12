@@ -33,9 +33,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Perfil: alterar nome e PIN, impressão digital, cuidadores, histórico, aparência (clara/escura),
- * terminar sessão, mudar para o modo cuidador e apagar todos os dados.
- * As autorizações (notificações, alarmes, localização) são pedidas onde fazem falta, não aqui.
+ * Perfil: nome, PIN, impressão digital, cuidadores, histórico, aparência, terminar sessão,
+ * mudar para cuidador e apagar todos os dados.
  */
 public class PerfilFragment extends Fragment {
 

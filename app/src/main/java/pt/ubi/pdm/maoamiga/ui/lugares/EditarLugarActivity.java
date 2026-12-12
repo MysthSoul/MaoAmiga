@@ -37,10 +37,9 @@ import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.overlay.MapEventsOverlay;
 
 /**
- * Criar (id = 0) ou editar um lugar. No modo "escolher" (criarIntentEscolher) serve o cuidador:
- * marca-se o sítio no mapa e o lugar é devolvido, sem ficar guardado neste telemóvel. O sítio escolhe-se de três formas, sem nunca escrever
- * coordenadas: procurar a rua (precisa de internet), tocar no mapa ou "Usar a minha localização
- * atual" (funciona sem internet). O mapa mostra o círculo da zona de aviso com o raio escolhido.
+ * Criar ou editar um lugar. O sítio escolhe-se pesquisando a rua, tocando no mapa ou com a
+ * localização atual, sem nunca escrever coordenadas.
+ * No modo "escolher" (cuidador) o lugar não é guardado aqui, é devolvido a quem abriu o ecrã.
  */
 public class EditarLugarActivity extends AppCompatActivity {
 
@@ -51,7 +50,7 @@ public class EditarLugarActivity extends AppCompatActivity {
         return new Intent(context, EditarLugarActivity.class).putExtra(EXTRA_ID, id);
     }
 
-    // Modo "escolher" (usado pelo cuidador): não guarda na Room, devolve o lugar a quem abriu o ecrã
+    // Modo "escolher" (cuidador): não guarda na Room, devolve o lugar
     private static final String EXTRA_ESCOLHER = "pt.ubi.pdm.maoamiga.EXTRA_ESCOLHER_LUGAR";
     private static final String RESULTADO_NOME = "nome";
     private static final String RESULTADO_LATITUDE = "latitude";
@@ -147,7 +146,7 @@ public class EditarLugarActivity extends AppCompatActivity {
         });
     }
 
-    // ---------- As três formas de escolher o sítio ----------
+    // As três formas de escolher o sítio
 
     private void prepararPesquisa() {
         binding.campoRua.setEndIconOnClickListener(v -> procurarRua());
@@ -181,7 +180,7 @@ public class EditarLugarActivity extends AppCompatActivity {
             }
             mostrarProgresso(false);
             if (resultado == null) {
-                // O Geocoder não distingue "sem internet" de "não existe", por isso a mensagem sugere as duas saídas
+                // O Geocoder não distingue "sem internet" de "não existe", por isso a mensagem fala das duas
                 binding.campoRua.setError(getString(R.string.erro_rua_nao_encontrada));
                 return;
             }
@@ -232,7 +231,7 @@ public class EditarLugarActivity extends AppCompatActivity {
         Snackbar.make(binding.getRoot(), R.string.localizacao_obtida, Snackbar.LENGTH_SHORT).show();
     }
 
-    // ---------- Mostrar o sítio escolhido ----------
+    // Mostrar o sítio escolhido
 
     /** Guarda o ponto e vai buscar o nome da rua em segundo plano (se houver internet). */
     private void escolherSitio(double latitude, double longitude, boolean centrar) {
@@ -305,7 +304,7 @@ public class EditarLugarActivity extends AppCompatActivity {
         }
     }
 
-    // ---------- Ciclo de vida do mapa ----------
+    // Ciclo de vida do mapa
 
     @Override
     protected void onResume() {
@@ -333,7 +332,7 @@ public class EditarLugarActivity extends AppCompatActivity {
         }
     }
 
-    // ---------- Guardar e eliminar ----------
+    // Guardar e eliminar
 
     private void guardar() {
         String nome = UtilInterface.lerTexto(binding.campoNome);

@@ -22,10 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Lista "Mais tarde hoje": uma linha por ocorrência (por hora ou por local).
- * Também usada no ecrã do cuidador, com o estado de cada ocorrência (mostrarEstado).
- */
+/** Lista "Mais tarde hoje". Também é usada no ecrã do cuidador, com o estado de cada ocorrência. */
 public class OcorrenciaAdapter extends ListAdapter<Ocorrencia, OcorrenciaAdapter.OcorrenciaViewHolder> {
 
     private static final DiffUtil.ItemCallback<Ocorrencia> DIFERENCAS = new DiffUtil.ItemCallback<Ocorrencia>() {

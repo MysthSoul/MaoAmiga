@@ -66,9 +66,7 @@ public final class FormatoLembrete {
         return context.getString(R.string.saudacao_noite);
     }
 
-    /**
-     * @param nomeLugar nome do lugar associado (só nos lembretes por local); pode ser null
-     */
+    /** @param nomeLugar nome do lugar (só nos lembretes por local), pode ser null */
     public static String descreverGatilho(Context context, Lembrete lembrete, String nomeLugar) {
         if (lembrete.porLocal()) {
             String nome = nomeLugar != null ? nomeLugar : context.getString(R.string.lugar_desconhecido);

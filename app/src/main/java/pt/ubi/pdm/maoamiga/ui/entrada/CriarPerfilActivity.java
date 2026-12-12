@@ -19,10 +19,7 @@ import pt.ubi.pdm.maoamiga.util.Sessao;
 import pt.ubi.pdm.maoamiga.util.UtilInterface;
 import pt.ubi.pdm.maoamiga.util.Validacao;
 
-/**
- * Criar o perfil local (nome + PIN) na primeira utilização, ou alterar o PIN.
- * O mesmo ecrã serve os dois casos para não duplicar a validação do PIN.
- */
+/** Criar o perfil (nome e PIN) na primeira utilização, ou mudar o PIN. */
 public class CriarPerfilActivity extends AppCompatActivity {
 
     private static final String EXTRA_ALTERAR_PIN = "pt.ubi.pdm.maoamiga.EXTRA_ALTERAR_PIN";
