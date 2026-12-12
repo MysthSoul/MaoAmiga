@@ -110,4 +110,43 @@ public class ValidacaoTest {
         assertEquals(R.string.erro_codigo_invalido, Validacao.validarCodigoLigacao("48291"));
         assertEquals(R.string.erro_codigo_invalido, Validacao.validarCodigoLigacao("48291a"));
     }
+
+    @Test
+    public void descricao_opcionalEComLimite() {
+        assertEquals(0, Validacao.validarDescricao(null));
+        assertEquals(0, Validacao.validarDescricao(repetir('a', Validacao.MAX_DESCRICAO)));
+        assertEquals(R.string.erro_descricao_longa,
+                Validacao.validarDescricao(repetir('a', Validacao.MAX_DESCRICAO + 1)));
+    }
+
+    @Test
+    public void nomeLugar_obrigatorioEComLimite() {
+        assertEquals(R.string.erro_nome_lugar_obrigatorio, Validacao.validarNomeLugar(null));
+        assertEquals(0, Validacao.validarNomeLugar(repetir('a', Validacao.MAX_NOME_LUGAR)));
+        assertEquals(R.string.erro_nome_lugar_longo,
+                Validacao.validarNomeLugar(repetir('a', Validacao.MAX_NOME_LUGAR + 1)));
+    }
+
+    @Test
+    public void coordenadas_limitesGeograficos() {
+        assertEquals(0, Validacao.validarSitio(-90.0, -180.0));
+        assertEquals(0, Validacao.validarSitio(90.0, 180.0));
+        assertEquals(R.string.erro_sitio_invalido, Validacao.validarSitio(-90.01, 0.0));
+        assertEquals(R.string.erro_sitio_invalido, Validacao.validarSitio(0.0, 180.01));
+        assertEquals(R.string.erro_sitio_obrigatorio, Validacao.validarSitio(0.0, null));
+    }
+
+    @Test
+    public void intervaloEValorExcessivo_naoCausamExcecao() {
+        assertEquals(R.string.erro_intervalo_invalido, Validacao.validarIntervalo("999999999999"));
+        assertEquals(R.string.erro_raio_invalido, Validacao.validarRaio("999999999999"));
+    }
+
+    @Test
+    public void lembreteUnico_naoAceitaHoraIgualAoPresente() {
+        long agora = 1_000_000L;
+        assertEquals(R.string.erro_data_passado,
+                Validacao.validarDataHora(agora, Lembrete.REPETE_NUNCA, agora));
+        assertEquals(0, Validacao.validarDataHora(agora + 1, Lembrete.REPETE_NUNCA, agora));
+    }
 }
